@@ -1,0 +1,973 @@
+{
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "delete": "Supprimer",
+    "create": "Créer",
+    "edit": "Modifier",
+    "rename": "Renommer",
+    "archive": "Archiver",
+    "unarchive": "Désarchiver",
+    "confirm": "Confirmer",
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue",
+    "retry": "Réessayer",
+    "search": "Rechercher",
+    "none": "Aucun",
+    "name": "Nom",
+    "description": "Description",
+    "color": "Couleur",
+    "icon": "Icône",
+    "today": "Aujourd'hui",
+    "comingSoon": "Cette section arrive bientôt.",
+    "ai": "IA",
+    "notes": "Notes",
+    "tasks": "Tâches"
+  },
+  "nav": {
+    "today": "Ma journée",
+    "dashboard": "Tableau de bord",
+    "planning": "Planning global",
+    "kanban": "Kanban global",
+    "audio": "Bibliothèque audio",
+    "search": "Recherche",
+    "projects": "Projets",
+    "settings": "Paramètres",
+    "newProject": "Nouveau projet",
+    "mainNav": "Navigation principale"
+  },
+  "status": {
+    "proposed": "Proposée",
+    "todo": "À faire",
+    "in_progress": "En cours",
+    "blocked": "Bloquée",
+    "done": "Terminée",
+    "cancelled": "Annulée"
+  },
+  "priority": {
+    "1": "Urgente",
+    "2": "Haute",
+    "3": "Normale",
+    "4": "Faible"
+  },
+  "noteStatus": {
+    "recording": "Enregistrement",
+    "saved": "Enregistrée",
+    "transcribing": "Transcription…",
+    "transcribed": "Transcrite",
+    "analyzing": "Analyse…",
+    "analyzed": "Analysée",
+    "error_stt": "Erreur de transcription",
+    "error_llm": "Erreur d'analyse"
+  },
+  "projects": {
+    "title": "Projet",
+    "defaultBadge": "Par défaut",
+    "tabs": {
+      "dashboard": "Tableau de bord",
+      "planning": "Planning",
+      "notes": "Notes",
+      "tasks": "Tâches",
+      "kanban": "Kanban",
+      "settings": "Paramètres"
+    },
+    "create": {
+      "title": "Nouveau projet",
+      "namePlaceholder": "Nom du projet"
+    },
+    "settings": {
+      "general": "Général",
+      "favorite": "Projet favori (touches 1 à 9 dans le widget)",
+      "favoriteLimit": "Maximum 9 projets favoris.",
+      "archiveTitle": "Archiver le projet",
+      "archiveHelp": "Un projet archivé disparaît de la barre latérale et du widget. Ses notes et tâches sont conservées.",
+      "defaultProtected": "Le projet par défaut peut être renommé mais ni archivé ni supprimé.",
+      "deleteTitle": "Supprimer le projet",
+      "deleteHelp": "Choisissez ce que deviennent les notes et tâches du projet.",
+      "deleteTrash": "Les envoyer à la corbeille (30 jours)",
+      "deleteMove": "Les déplacer vers un autre projet",
+      "moveTarget": "Projet de destination",
+      "deleteConfirm": "Supprimer le projet",
+      "saved": "Projet enregistré",
+      "archived": "Projet archivé",
+      "deleted": "Projet supprimé"
+    },
+    "notFound": "Projet introuvable."
+  },
+  "pages": {
+    "today": "Ma journée",
+    "dashboard": "Tableau de bord",
+    "planning": "Planning global",
+    "kanban": "Kanban global",
+    "audio": "Bibliothèque audio",
+    "search": "Recherche",
+    "note": "Note",
+    "settings": "Paramètres",
+    "onboarding": "Bienvenue dans ai-note"
+  },
+  "theme": {
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "today": "Aujourd'hui",
+    "overdue": "En retard",
+    "recentAi": "Créées par l'IA récemment",
+    "recentNotes": "Dernières notes",
+    "errorNotes": "Notes en erreur IA",
+    "progress": "Avancement",
+    "progressOf": "{{done}} sur {{total}} tâches terminées",
+    "emptyToday": "Rien de prévu aujourd'hui. Planifiez une tâche ou profitez-en.",
+    "emptyOverdue": "Aucun retard.",
+    "emptyRecentAi": "Aucune tâche créée par l'IA ces 7 derniers jours.",
+    "emptyNotes": "Aucune note pour l'instant. Enregistrez-en une avec le widget ou Ctrl+Alt+N.",
+    "emptyErrors": "Aucune erreur d'analyse.",
+    "viewAll": "Tout voir",
+    "stats": {
+      "title": "Statistiques",
+      "donePerWeek": "Tâches terminées par semaine",
+      "notesPerProject": "Notes par projet",
+      "audioPerLanguage": "Minutes d'audio par langue",
+      "empty": "Pas encore de données.",
+      "weekOf": "Semaine du {{date}}",
+      "minutes": "{{n}} min"
+    },
+    "day": {
+      "title": "Ma journée",
+      "prev": "Jour précédent",
+      "next": "Jour suivant",
+      "backToToday": "Aujourd'hui",
+      "viewDay": "Jour",
+      "viewWeek": "Semaine",
+      "planned": "Prévu ce jour",
+      "overdue": "En retard",
+      "empty": "Journée libre. Ajoutez une tâche pour la remplir.",
+      "addExisting": "Ajouter une tâche existante",
+      "addTitle": "Ajouter à cette journée",
+      "addEmpty": "Aucune tâche disponible à ajouter.",
+      "add": "Ajouter",
+      "added": "Tâche ajoutée à la journée",
+      "weekEmpty": "Rien",
+      "taskCount_one": "{{count}} tâche",
+      "taskCount_other": "{{count}} tâches"
+    }
+  },
+  "tasks": {
+    "title": "Tâches",
+    "new": "Tâche",
+    "newTitle": "Nouvelle tâche",
+    "detail": "Détail de la tâche",
+    "titleField": "Titre",
+    "titlePlaceholder": "Que faut-il faire ?",
+    "description": "Description",
+    "project": "Projet",
+    "status": "Statut",
+    "priority": "Priorité",
+    "due": "Échéance",
+    "planned": "Date planifiée",
+    "estimate": "Durée estimée (min)",
+    "tags": "Étiquettes",
+    "tagsHint": "Séparées par des virgules",
+    "subtasks": "Sous-tâches",
+    "addSubtask": "Ajouter une sous-tâche",
+    "subtaskPlaceholder": "Nouvelle sous-tâche",
+    "removeSubtask": "Supprimer la sous-tâche",
+    "sourceNote": "Note source",
+    "linkedNotes": "Notes liées",
+    "reasoning": "Justification de l'IA",
+    "aiBadge": "IA",
+    "aiHint": "Créée par l'IA",
+    "edited": "Modifiée par vous : une ré-analyse ne la remplacera pas.",
+    "markDone": "Marquer comme terminée",
+    "reopen": "Rouvrir la tâche",
+    "delete": "Supprimer la tâche",
+    "deleted": "Tâche supprimée",
+    "undo": "Annuler",
+    "saved": "Tâche enregistrée",
+    "created": "Tâche créée",
+    "empty": "Aucune tâche ne correspond.",
+    "emptyHint": "Créez une tâche à la main ou laissez l'IA en extraire de vos notes.",
+    "createFirst": "Créer une tâche",
+    "filters": {
+      "allPriorities": "Toutes priorités",
+      "allTags": "Toutes étiquettes",
+      "allOrigins": "Toutes origines",
+      "allStatuses": "Tous statuts",
+      "allDues": "Toutes échéances",
+      "origin": {
+        "ai": "Créées par l'IA",
+        "manual": "Manuelles"
+      },
+      "due": {
+        "overdue": "En retard",
+        "today": "Aujourd'hui",
+        "week": "Cette semaine",
+        "none": "Sans échéance"
+      },
+      "showDone": "Afficher les tâches terminées",
+      "reset": "Réinitialiser"
+    },
+    "sort": {
+      "label": "Tri",
+      "priority": "Priorité",
+      "due": "Échéance",
+      "position": "Manuel"
+    },
+    "count_one": "{{count}} tâche",
+    "count_other": "{{count}} tâches",
+    "dueOn": "Échéance {{date}}",
+    "plannedOn": "Prévue {{date}}",
+    "subtaskProgress": "{{done}}/{{total}} sous-tâches",
+    "openTask": "Ouvrir la tâche {{title}}",
+    "recentAiHint": "Cliquez pour modifier, ou supprimez ce qui ne vous convient pas."
+  },
+  "notes": {
+    "title": "Notes",
+    "untitled": "(sans titre)",
+    "empty": "Aucune note.",
+    "emptyHint": "Les notes enregistrées avec le widget apparaîtront ici, transcrites et analysées.",
+    "filters": {
+      "project": "Projet",
+      "allProjects": "Tous les projets",
+      "from": "Du",
+      "to": "Au",
+      "language": "Langue",
+      "allLanguages": "Toutes langues",
+      "category": "Catégorie",
+      "allCategories": "Toutes catégories",
+      "topic": "Sujet",
+      "kind": "Type",
+      "allKinds": "Tous types",
+      "status": "Statut IA",
+      "allStatuses": "Tous statuts",
+      "archived": "Archivées",
+      "reset": "Réinitialiser"
+    },
+    "kind": {
+      "voice": "Vocale",
+      "text": "Texte"
+    },
+    "lang": {
+      "fr": "Français",
+      "mg": "Malgache",
+      "en": "Anglais"
+    },
+    "verifiedBadge": "Vérifiée",
+    "archivedBadge": "Archivée",
+    "back": "Retour",
+    "notFound": "Note introuvable.",
+    "listen": "Écoute",
+    "transcription": "Transcription",
+    "transcriptionHint": "Lecture seule : la transcription brute n'est jamais modifiée. Corrigez dans la rédaction.",
+    "noTranscript": "Pas de transcription (note texte ou transcription en cours).",
+    "writing": "Rédaction",
+    "analysis": "Analyse IA",
+    "noAudio": "Aucun fichier audio pour cette note.",
+    "audioMissing": "Impossible de lire l'audio.",
+    "play": "Lire",
+    "pause": "Pause",
+    "speed": "Vitesse",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré",
+    "saveError": "Échec de l'enregistrement",
+    "history": "Historique",
+    "historyTitle": "Historique des versions",
+    "historyEmpty": "Aucune version antérieure.",
+    "restore": "Restaurer",
+    "restored": "Version restaurée",
+    "bold": "Gras",
+    "italic": "Italique",
+    "bulletList": "Liste à puces",
+    "orderedList": "Liste numérotée",
+    "heading": "Titre",
+    "summary": "Résumé",
+    "category": "Catégorie",
+    "topics": "Sujets",
+    "createdTasks": "Tâches créées",
+    "noTasks": "Aucune tâche liée à cette note.",
+    "openQuestions": "Questions ouvertes",
+    "noAnalysis": "Pas encore d'analyse.",
+    "aiStatus": "Statut IA",
+    "retry": "Relancer",
+    "reanalyze": "Ré-analyser",
+    "retryStarted": "Traitement relancé",
+    "reanalyzeStarted": "Ré-analyse lancée",
+    "verified": "Transcription vérifiée",
+    "verifiedHint": "Cochez quand la rédaction correspond exactement à l'audio.",
+    "language": "Langue",
+    "move": "Déplacer",
+    "moveTitle": "Déplacer la note",
+    "moveBody": "Choisissez le projet de destination.",
+    "moveTasks_one": "{{count}} tâche issue de cette note suivra la note.",
+    "moveTasks_other": "{{count}} tâches issues de cette note suivront la note.",
+    "moveNoTasks": "Aucune tâche ne sera déplacée.",
+    "moveConfirm": "Déplacer",
+    "moved": "Note déplacée",
+    "archive": "Archiver",
+    "unarchive": "Désarchiver",
+    "trash": "Corbeille",
+    "trashed": "Note mise à la corbeille",
+    "export": "Exporter en Markdown",
+    "exported": "Exporté : {{path}}",
+    "capturedAt": "Capturée le {{date}}",
+    "model": "Modèle : {{model}}",
+    "moreActions": "Plus d'actions"
+  },
+  "trash": {
+    "title": "Corbeille",
+    "hint": "Les notes restent ici jusqu'à ce que vous vidiez la corbeille. Rien n'est supprimé automatiquement.",
+    "empty": "La corbeille est vide.",
+    "daysInTrashToday": "Supprimée aujourd'hui",
+    "daysInTrash_one": "Supprimée depuis {{count}} jour",
+    "daysInTrash_other": "Supprimée depuis {{count}} jours",
+    "restore": "Restaurer",
+    "restored": "Note restaurée",
+    "emptyAction": "Vider la corbeille",
+    "confirmTitle": "Vider la corbeille ?",
+    "confirmBody": "Les notes ({{count}}) et leurs fichiers audio seront supprimés définitivement. Cette action est irréversible.",
+    "confirm": "Supprimer définitivement",
+    "done": "Corbeille vidée ({{notes}} notes, {{audio}} fichiers audio)"
+  },
+  "kanban": {
+    "title": "Kanban",
+    "globalTitle": "Kanban global",
+    "addColumn": "Colonne",
+    "newColumn": "Nouvelle colonne",
+    "columnName": "Nom de la colonne",
+    "linkedStatus": "Statut lié",
+    "linkedStatusHint": "Les tâches déposées dans cette colonne prennent ce statut.",
+    "columnMenu": "Menu de la colonne {{name}}",
+    "rename": "Renommer",
+    "hide": "Masquer",
+    "moveLeft": "Déplacer à gauche",
+    "moveRight": "Déplacer à droite",
+    "deleteColumn": "Supprimer la colonne",
+    "deleteConfirm": "Supprimer la colonne « {{name}} » ? Ses tâches passent dans une autre colonne du même statut.",
+    "hiddenColumns": "Colonnes masquées",
+    "show": "Afficher {{name}}",
+    "addTask": "Ajouter une tâche",
+    "emptyColumn": "Déposez une tâche ici",
+    "noColumns": "Aucune colonne.",
+    "drag": "Déplacer la carte",
+    "emptyProject": "Aucune tâche dans ce projet.",
+    "collapse": "Replier le projet",
+    "expand": "Déplier le projet",
+    "cardCount": "{{count}}"
+  },
+  "planning": {
+    "title": "Planning",
+    "globalTitle": "Planning global",
+    "calendar": "Calendrier",
+    "timeline": "Chronologie",
+    "views": {
+      "month": "Mois",
+      "week": "Semaine",
+      "day": "Jour",
+      "list": "Liste",
+      "today": "Aujourd'hui"
+    },
+    "layers": {
+      "label": "Calques",
+      "notes": "Notes",
+      "due": "Échéances",
+      "planned": "Tâches planifiées",
+      "done": "Tâches terminées"
+    },
+    "eventDue": "Échéance : {{title}}",
+    "typeNote": "Note",
+    "typeTask": "Tâche",
+    "timelineEmpty": "Rien sur cette période.",
+    "timelineEmptyHint": "Activez d'autres calques ou changez de période.",
+    "prev": "Période précédente",
+    "next": "Période suivante",
+    "moved": "Date planifiée mise à jour",
+    "dragHint": "Glissez une tâche planifiée sur un autre jour pour la reprogrammer."
+  },
+  "search": {
+    "title": "Recherche",
+    "placeholder": "Rechercher dans les notes et les tâches…",
+    "palette": "Recherche rapide",
+    "notes": "Notes",
+    "tasks": "Tâches",
+    "empty": "Aucun résultat pour « {{q}} ».",
+    "hint": "Tapez pour chercher dans les titres, rédactions, transcriptions et sujets.",
+    "scope": "Projet",
+    "allProjects": "Tous les projets",
+    "hintKeys": "↑↓ pour naviguer, Entrée pour ouvrir, Échap pour fermer"
+  },
+  "settings": {
+    "saved": "Enregistré",
+    "reset": "Rétablir la valeur par défaut",
+    "categoriesLabel": "Catégories de paramètres",
+    "categories": {
+      "general": "Général",
+      "capture": "Capture et raccourcis",
+      "widget": "Widget",
+      "ai": "IA",
+      "languages": "Langues",
+      "audio": "Audio",
+      "notifications": "Notifications",
+      "data": "Données",
+      "advanced": "Avancé"
+    },
+    "general": {
+      "appearance": "Apparence",
+      "startup": "Démarrage"
+    },
+    "update": {
+      "title": "Mises à jour",
+      "hint": "ai-note vérifie les nouvelles versions publiées sur GitHub Releases.",
+      "version": "Version installée : {{version}}",
+      "check": "Rechercher une mise à jour",
+      "checking": "Recherche en cours…",
+      "installing": "Installation en cours, l'application va redémarrer…",
+      "install": "Installer et redémarrer",
+      "upToDate": "Vous utilisez la dernière version.",
+      "unavailable": "Vérification indisponible (aucune clé de mise à jour configurée ou hors ligne).",
+      "available": "Nouvelle version {{version}} disponible. Paramètres → Général pour l'installer."
+    },
+    "widget": {
+      "recBanner": "Bandeau d'enregistrement",
+      "recBannerHint": "Affiche un bandeau rouge « REC » si le widget est masqué pendant un enregistrement.",
+      "autoHide": "Masquer le widget en plein écran"
+    },
+    "languages": {
+      "hint": "La langue de l'analyse IA s'applique aux titres, résumés et tâches générés."
+    },
+    "audio": {
+      "usage": "Espace disque",
+      "diskUsed": "{{count}} enregistrement(s) · {{size}}",
+      "diskFree": "{{size}} libres sur le disque de destination",
+      "openLibrary": "Ouvrir la bibliothèque audio",
+      "integrity": "Intégrité",
+      "integrityHint": "Détecte les fichiers audio manquants ou modifiés (empreinte SHA-256).",
+      "checkOnStart": "Vérifier au démarrage",
+      "checkNow": "Vérifier maintenant",
+      "check": "Lancer la vérification",
+      "allGood": "Tous les fichiers sont intacts.",
+      "problems": "{{count}} fichier(s) à vérifier.",
+      "problem": {
+        "missing": "Manquant",
+        "mismatch": "Modifié"
+      }
+    },
+    "advanced": {
+      "flags": "Feature flags",
+      "flagsHint": "Active ou désactive des fonctionnalités. Une valeur modifiée peut être réinitialisée.",
+      "default": "Par défaut",
+      "modified": "Modifié",
+      "transfer": "Paramètres",
+      "transferHint": "Export et import au format JSON. Les mots de passe et jetons ne sont jamais inclus.",
+      "exportSettings": "Exporter les paramètres",
+      "export": "Exporter",
+      "importSettings": "Importer des paramètres",
+      "import": "Importer",
+      "exported": "Paramètres exportés.",
+      "imported": "{{applied}} paramètre(s) appliqué(s), {{skipped}} ignoré(s).",
+      "about": "À propos",
+      "version": "Version",
+      "dataDir": "Dossier de données",
+      "mode": "Mode",
+      "normal": "Normal",
+      "wizard": "Assistant de premier lancement",
+      "wizardHint": "Revoir les étapes de configuration.",
+      "wizardOpen": "Ouvrir l'assistant"
+    },
+    "smtp": {
+      "title": "E-mail",
+      "hint": "Utilisé pour envoyer le récapitulatif quotidien. Le mot de passe est stocké dans le Gestionnaire d'identifiants Windows.",
+      "preset": "Préréglage",
+      "presetHint": "Renseigne le serveur, le port et le chiffrement pour Gmail.",
+      "gmailApplied": "Préréglage Gmail appliqué (smtp.gmail.com, 587, STARTTLS).",
+      "password": "Mot de passe",
+      "passwordField": "Mot de passe d'application",
+      "passwordStored": "Un mot de passe est enregistré.",
+      "passwordMissing": "Aucun mot de passe enregistré.",
+      "passwordSaved": "Mot de passe enregistré.",
+      "passwordDelete": "Supprimer le mot de passe",
+      "gmailHelpTitle": "Comment obtenir un mot de passe d'application Gmail ?",
+      "gmailStep1": "Sur votre compte Google, activez la validation en deux étapes.",
+      "gmailStep2": "Sur myaccount.google.com → Sécurité → Mots de passe des applications, créez un mot de passe pour « ai-note » et copiez les 16 caractères.",
+      "gmailStep3": "Cliquez sur « Gmail » ci-dessus, saisissez votre adresse Gmail comme identifiant, puis collez le mot de passe d'application.",
+      "gmailStep4": "Cliquez sur « Envoyer un e-mail de test ». Le mot de passe habituel du compte ne fonctionne pas.",
+      "test": "Envoyer un e-mail de test",
+      "testHint": "Utilise les réglages ci-dessus et le destinataire du récapitulatif.",
+      "testSent": "E-mail de test envoyé à {{to}}."
+    },
+    "digest": {
+      "title": "Récapitulatif quotidien",
+      "hint": "Un seul e-mail par jour. Si l'ordinateur était éteint, il part au prochain démarrage avant l'heure limite de rattrapage.",
+      "enabled": "Envoyer le récapitulatif quotidien",
+      "sections": "Sections incluses",
+      "sectionsHint": "Les sections vides sont toujours masquées.",
+      "projects": "Projets inclus",
+      "projectsHint": "Par défaut, tous les projets.",
+      "section": {
+        "overdue": "Tâches en retard",
+        "today": "Tâches du jour",
+        "upcoming": "Échéances des 7 jours",
+        "ai_created": "Tâches créées par l'IA",
+        "notes_yesterday": "Notes de la veille",
+        "errors": "Notes en erreur IA",
+        "stats": "Statistiques de la veille"
+      }
+    },
+    "toasts": {
+      "title": "Notifications Windows",
+      "hint": "Pendant la plage « Ne pas déranger », aucune notification Windows n'est affichée.",
+      "enabled": "Afficher les notifications Windows"
+    },
+    "data": {
+      "backup": "Sauvegarde et restauration",
+      "backupHint": "Une copie de la base est faite chaque jour (7 conservées).",
+      "quick": "Sauvegarde rapide de la base",
+      "quickBtn": "Sauvegarder maintenant",
+      "last": "Dernière sauvegarde : {{date}}",
+      "never": "Aucune sauvegarde pour l'instant.",
+      "backupDone": "Sauvegarde effectuée.",
+      "zip": "Sauvegarde complète (.zip)",
+      "zipHint": "Base de données et paramètres, sans les mots de passe. L'audio est optionnel.",
+      "includeAudio": "Inclure l'audio",
+      "zipBtn": "Créer le .zip",
+      "zipDone": "Sauvegarde créée.",
+      "restore": "Restaurer une sauvegarde",
+      "restoreHint": "Remplace les données actuelles. L'application redémarre.",
+      "restoreBtn": "Choisir un .zip",
+      "restoreConfirmTitle": "Restaurer cette sauvegarde ?",
+      "restoreConfirm": "Les données actuelles seront remplacées au redémarrage. Une copie de la base actuelle est conservée dans le dossier des sauvegardes.",
+      "audioDir": "Dossier audio",
+      "audioDirHint": "Déplacez les enregistrements vers un autre disque. Les fichiers sont copiés et vérifiés avant suppression des originaux.",
+      "currentDir": "Dossier actuel",
+      "moveBtn": "Déplacer…",
+      "moving": "Déplacement…",
+      "moveConfirmTitle": "Déplacer le dossier audio ?",
+      "moveConfirm": "Tous les enregistrements seront copiés vers ce dossier puis supprimés de l'ancien emplacement. Évitez d'enregistrer pendant l'opération.",
+      "moveDone": "{{moved}} fichier(s) déplacé(s), {{missing}} introuvable(s).",
+      "folders": "Dossiers",
+      "folder": {
+        "data": "Données",
+        "logs": "Journaux",
+        "audio": "Audio",
+        "backups": "Sauvegardes"
+      },
+      "open": "Ouvrir"
+    },
+    "k": {
+      "app_ui_language": {
+        "label": "Langue de l'interface",
+        "values": {
+          "fr": "Français",
+          "en": "English"
+        }
+      },
+      "app_theme": {
+        "label": "Thème",
+        "values": {
+          "system": "Système",
+          "light": "Clair",
+          "dark": "Sombre"
+        }
+      },
+      "app_autostart": {
+        "label": "Lancer au démarrage de Windows",
+        "hint": "ai-note démarre réduit dans la zone de notification."
+      },
+      "widget_visible": {
+        "label": "Afficher le widget"
+      },
+      "widget_expanded": {
+        "label": "Widget déployé par défaut"
+      },
+      "widget_opacity": {
+        "label": "Opacité du widget"
+      },
+      "ai_analysis_language": {
+        "label": "Langue de l'analyse IA",
+        "hint": "Titres, résumés et tâches générés.",
+        "values": {
+          "fr": "Français",
+          "en": "Anglais",
+          "mg": "Malgache",
+          "same_as_note": "Langue de la note"
+        }
+      },
+      "ai_stt_profile": {
+        "label": "Profil de transcription"
+      },
+      "ai_llm_profile": {
+        "label": "Profil d'analyse"
+      },
+      "capture_forced_language": {
+        "label": "Langue de transcription",
+        "hint": "« Auto » détecte la langue de chaque note.",
+        "values": {
+          "auto": "Détection auto",
+          "fr": "Français",
+          "mg": "Malgache",
+          "en": "Anglais"
+        }
+      },
+      "capture_max_duration_min": {
+        "label": "Durée maximale d'un enregistrement (min)"
+      },
+      "capture_reset_project_after_note": {
+        "label": "Revenir au projet par défaut après chaque note"
+      },
+      "capture_sounds": {
+        "label": "Sons de début et de fin"
+      },
+      "capture_auto_expand_widget": {
+        "label": "Déployer le widget à l'enregistrement"
+      },
+      "capture_mic_device": {
+        "label": "Micro",
+        "hint": "Vide = micro par défaut de Windows."
+      },
+      "hotkey_voice_toggle": {
+        "label": "Raccourci : note vocale"
+      },
+      "hotkey_text_note": {
+        "label": "Raccourci : note texte"
+      },
+      "hotkey_toggle_widget": {
+        "label": "Raccourci : afficher/masquer le widget"
+      },
+      "hotkey_open_app": {
+        "label": "Raccourci : ouvrir ai-note"
+      },
+      "audio_low_disk_threshold_gb": {
+        "label": "Alerte d'espace disque (Go)",
+        "hint": "Une notification s'affiche sous ce seuil. 0 = désactivé."
+      },
+      "digest_recipient": {
+        "label": "Destinataire",
+        "hint": "Vide = l'adresse du compte e-mail."
+      },
+      "digest_time": {
+        "label": "Heure d'envoi"
+      },
+      "digest_skip_if_empty": {
+        "label": "Ne pas envoyer si le récapitulatif est vide"
+      },
+      "digest_catchup_until": {
+        "label": "Rattrapage jusqu'à",
+        "hint": "Si l'ordinateur était éteint, l'e-mail part au démarrage avant cette heure."
+      },
+      "notifications_dnd_enabled": {
+        "label": "Ne pas déranger"
+      },
+      "notifications_dnd_start": {
+        "label": "Début"
+      },
+      "notifications_dnd_end": {
+        "label": "Fin"
+      },
+      "smtp_host": {
+        "label": "Serveur SMTP"
+      },
+      "smtp_port": {
+        "label": "Port"
+      },
+      "smtp_security": {
+        "label": "Chiffrement",
+        "values": {
+          "starttls": "STARTTLS",
+          "tls": "SSL/TLS",
+          "none": "Aucun"
+        }
+      },
+      "smtp_username": {
+        "label": "Adresse e-mail (identifiant)"
+      },
+      "smtp_from": {
+        "label": "Expéditeur",
+        "hint": "Vide = l'identifiant."
+      }
+    }
+  },
+  "digest": {
+    "preview": "Aperçu",
+    "sendNow": "Envoyer maintenant",
+    "sending": "Envoi…",
+    "sent": "Récapitulatif envoyé.",
+    "skippedEmpty": "Rien à envoyer : le récapitulatif est vide.",
+    "subject": "Objet :",
+    "empty": "Vide",
+    "previewTitle": "Aperçu du récapitulatif",
+    "previewSection": "Aperçu et envoi",
+    "logTitle": "Journal des envois",
+    "logHint": "Succès et échecs, avec le message d'erreur SMTP.",
+    "logEmpty": "Aucun envoi pour l'instant.",
+    "logDate": "Date",
+    "logStatus": "Statut",
+    "logDetail": "Détail",
+    "status": {
+      "sent": "Envoyé",
+      "error": "Échec",
+      "skipped": "Ignoré"
+    }
+  },
+  "audioLibrary": {
+    "title": "Bibliothèque audio",
+    "subtitle": "Tous vos enregistrements, conservés sans perte (FLAC).",
+    "integrity": "Vérifier l'intégrité",
+    "export": "Exporter le dataset",
+    "statCount": "Enregistrements",
+    "statDuration": "Durée totale",
+    "statDisk": "Espace utilisé",
+    "statFree": "Espace libre",
+    "problems": "{{count}} fichier(s) manquant(s) ou modifié(s).",
+    "allGood": "Tous les fichiers sont intacts.",
+    "filters": "Filtres",
+    "language": "Langue",
+    "all": "Toutes",
+    "lang": {
+      "fr": "Français",
+      "mg": "Malgache",
+      "en": "Anglais"
+    },
+    "project": "Projet",
+    "durationLabel": "Durée",
+    "duration": {
+      "any": "Toutes",
+      "short": "Moins de 30 s",
+      "medium": "30 s à 2 min",
+      "long": "Plus de 2 min"
+    },
+    "from": "Du",
+    "to": "Au",
+    "verifiedOnly": "Transcription vérifiée",
+    "clear": "Effacer les filtres",
+    "noMatch": "Aucun enregistrement ne correspond aux filtres.",
+    "empty": "Aucun enregistrement pour l'instant.",
+    "emptyHint": "Vos notes vocales apparaîtront ici avec leur audio.",
+    "play": "Lecture",
+    "colNote": "Note",
+    "size": "Taille",
+    "status": "État",
+    "stop": "Arrêter la lecture",
+    "playNamed": "Écouter « {{title}} »",
+    "untitled": "Sans titre",
+    "verified": "Vérifiée",
+    "fileProblem": "Fichier à vérifier",
+    "playError": "Lecture impossible : fichier introuvable ou hors du dossier autorisé.",
+    "exported": "{{exported}} fichier(s) exporté(s), {{skipped}} ignoré(s).",
+    "exportTitle": "Exporter le dataset",
+    "exportBody": "{{count}} enregistrement(s) selon les filtres actuels seront exportés avec leur transcription.",
+    "exportFormat": "Format compatible Hugging Face (audiofolder) : dossier data/ + metadata.csv + metadata.jsonl.",
+    "exportZip": "Créer un fichier .zip au lieu d'un dossier",
+    "exportChoose": "Choisir la destination…"
+  },
+  "onboarding": {
+    "welcome": "Bienvenue dans ai-note",
+    "progress": "Progression de l'assistant",
+    "done": "Terminé",
+    "back": "Retour",
+    "next": "Continuer",
+    "skip": "Passer",
+    "finish": "Terminer et afficher le widget",
+    "languages": {
+      "title": "Vos langues",
+      "intro": "Choisissez la langue de l'interface et celle de l'analyse IA. Modifiable dans Paramètres → Langues."
+    },
+    "mic": {
+      "title": "Votre micro",
+      "intro": "Choisissez le micro et parlez pour vérifier le niveau.",
+      "later": "Le test du micro est disponible dans Paramètres → Capture et raccourcis."
+    },
+    "ai": {
+      "title": "Intelligence artificielle",
+      "intro": "ai-note utilise Hugging Face pour transcrire et analyser vos notes.",
+      "step1": "Créez un jeton sur",
+      "step2": "Donnez-lui le droit « Make calls to Inference Providers », puis collez-le ci-dessous.",
+      "token": "Jeton Hugging Face",
+      "test": "Enregistrer et tester",
+      "testing": "Test en cours…",
+      "stt": "Transcription :",
+      "llm": "Analyse :",
+      "ok": "fonctionne.",
+      "privacy": "Le jeton est stocké dans le Gestionnaire d'identifiants Windows. L'audio part vers le fournisseur de transcription, le texte vers celui d'analyse."
+    },
+    "hotkeys": {
+      "title": "Raccourcis",
+      "intro": "Ces raccourcis fonctionnent partout dans Windows.",
+      "voice": "Démarrer / arrêter une note vocale",
+      "text": "Nouvelle note texte",
+      "widget": "Afficher / masquer le widget",
+      "app": "Ouvrir ai-note",
+      "change": "Vous pourrez les modifier dans Paramètres → Capture et raccourcis."
+    },
+    "project": {
+      "title": "Projet par défaut",
+      "intro": "Vos notes vont dans ce projet tant que vous n'en choisissez pas un autre.",
+      "name": "Nom du projet par défaut",
+      "hint": "Vous pourrez créer d'autres projets depuis la barre latérale."
+    },
+    "email": {
+      "title": "Récapitulatif par e-mail (facultatif)",
+      "intro": "Recevez chaque matin vos tâches du jour. Vous pouvez configurer cela plus tard dans Paramètres → Notifications."
+    }
+  },
+  "capture": {
+    "banner": {
+      "rec": "REC"
+    },
+    "quick": {
+      "title": "Note rapide",
+      "placeholder": "Écrivez votre note…  Ctrl+Entrée pour enregistrer, Échap pour fermer.",
+      "save": "Enregistrer",
+      "close": "Fermer",
+      "project": "Projet de destination"
+    },
+    "hotkeys": "Raccourcis globaux",
+    "hotkeysHint": "Un modificateur (Ctrl, Alt, Maj) plus une touche. Le changement s'applique immédiatement.",
+    "hk": {
+      "voice_toggle": "Démarrer / arrêter une note vocale",
+      "text_note": "Note texte rapide",
+      "toggle_widget": "Afficher / masquer le widget",
+      "open_app": "Ouvrir ai-note"
+    },
+    "change": "Modifier",
+    "cancel": "Annuler",
+    "pressKeys": "Appuyez sur la combinaison…",
+    "needModifier": "Ajoutez au moins un modificateur (Ctrl, Alt ou Maj).",
+    "hotkeyApplied": "Raccourci appliqué : {{combo}}",
+    "hotkeyReset": "Raccourci rétabli.",
+    "resetHotkey": "Rétablir le raccourci par défaut",
+    "micSection": "Microphone",
+    "mic": "Microphone",
+    "micDefault": "Microphone par défaut du système",
+    "micMissing": "indisponible",
+    "systemDefault": "par défaut",
+    "refresh": "Actualiser",
+    "micTestStart": "Tester le niveau",
+    "micTestStop": "Arrêter le test",
+    "micTestIdle": "Le micro n'est ouvert que pendant le test.",
+    "micTestHint": "Parlez : la barre doit bouger.",
+    "micLevel": "Niveau du microphone",
+    "behaviour": "Enregistrement",
+    "maxDuration": "Durée maximale d'une note (minutes)",
+    "maxDurationRange": "La durée doit être comprise entre 1 et 120 minutes.",
+    "forcedLanguage": "Langue des notes vocales",
+    "langAuto": "Détection automatique",
+    "sounds": "Sons de début et de fin d'enregistrement",
+    "autoExpand": "Déployer le widget pendant l'enregistrement",
+    "resetProject": "Revenir au projet par défaut après chaque note"
+  },
+  "widget": {
+    "rec": "REC",
+    "record": "Enregistrer",
+    "stop": "Arrêter l'enregistrement",
+    "micIdle": "Micro inactif",
+    "cancel": "Annuler l'enregistrement",
+    "cancelConfirm": "Confirmer l'annulation",
+    "nearMax": "Fin dans 30 s",
+    "destination": "Destination",
+    "favorites": "Favoris",
+    "otherProjects": "Autres projets",
+    "projects": "Projets",
+    "language": "Langue de la note",
+    "langAuto": "Auto",
+    "textNote": "Note texte",
+    "openApp": "Ouvrir ai-note",
+    "expand": "Agrandir le widget",
+    "collapse": "Réduire le widget",
+    "menu": "Menu du widget",
+    "hide": "Masquer",
+    "resetPosition": "Réinitialiser la position",
+    "opacity": "Opacité",
+    "savedIn": "Enregistrée dans {{project}}",
+    "changeProject": "Changer de projet",
+    "aiStatus": "Analyse IA",
+    "noNotes": "Aucune note récente",
+    "untitled": "Note vocale",
+    "nextTasks": "Prochaines tâches",
+    "noTasks": "Rien de prévu aujourd'hui",
+    "status": {
+      "recording": "Enregistrement",
+      "saved": "En file",
+      "transcribing": "Transcription…",
+      "transcribed": "À analyser",
+      "analyzing": "Analyse…",
+      "analyzed": "Terminée",
+      "error_stt": "Erreur de transcription",
+      "error_llm": "Erreur d'analyse"
+    }
+  },
+  "ai": {
+    "keyConfigured": "Clé configurée",
+    "keyMissing": "Clé manquante",
+    "profiles": "Profils IA",
+    "profilesHint": "Un profil = un fournisseur, un modèle et ses paramètres. Changer de modèle ne demande aucune modification de code.",
+    "addProfile": "+ Profil",
+    "editProfile": "Modifier le profil",
+    "confirmDelete": "Supprimer le profil « {{id}} » ?",
+    "step": "Étape",
+    "stepStt": "Transcription (STT)",
+    "stepLlm": "Analyse (LLM)",
+    "kind": "Type de fournisseur",
+    "kinds": {
+      "hf_asr": "Hugging Face ASR",
+      "openai_compatible_chat": "API compatible OpenAI (chat)",
+      "openai_compatible_stt": "API compatible OpenAI (transcription)",
+      "anthropic": "Anthropic"
+    },
+    "model": "Modèle",
+    "baseUrl": "URL de base",
+    "secretName": "Nom du secret (Gestionnaire d'identifiants)",
+    "apiKey": "Clé API",
+    "apiKeyPlaceholder": "Laisser vide pour conserver la clé actuelle",
+    "apiKeyHint": "La clé n'est jamais affichée ni exportée.",
+    "secretNameRequired": "Indiquez le nom du secret avant d'enregistrer une clé.",
+    "fallback": "Profil de secours",
+    "params": "Paramètres (JSON)",
+    "paramsInvalid": "Les paramètres doivent être un objet JSON valide.",
+    "test": "Tester",
+    "testing": "Test…",
+    "testOk": "OK",
+    "testFail": "Échec",
+    "latency": "{{ms}} ms",
+    "active": "Profils actifs",
+    "activeHint": "Le changement s'applique aux notes suivantes.",
+    "activeStt": "Profil de transcription",
+    "activeLlm": "Profil d'analyse",
+    "sttForLang": "Transcription pour le {{lang}}",
+    "sttForLangHint": "Utile pour un modèle Whisper spécialisé en malgache (utilisé quand la langue de la note est connue).",
+    "sttDefault": "Profil de transcription par défaut",
+    "analysisLanguage": "Langue de l'analyse",
+    "analysisLanguageHint": "Titres de tâches, résumés et catégories suivent cette langue.",
+    "lang": {
+      "fr": "français",
+      "en": "anglais",
+      "mg": "malgache",
+      "same_as_note": "Même langue que la note"
+    },
+    "dictionary": "Dictionnaire personnel",
+    "dictionaryHint": "Noms propres, jargon, termes malgaches : un terme par ligne. Transmis à la transcription (si le fournisseur le permet) et à l'analyse.",
+    "dictionaryPlaceholder": "Rakoto\nVoanjo\nAntananarivo",
+    "prompt": "Prompt d'analyse",
+    "promptHint": "Consignes envoyées au modèle d'analyse. Modifiez avec précaution : la sortie doit rester un JSON conforme.",
+    "promptDefault": "Prompt d'origine",
+    "promptCustom": "Prompt modifié",
+    "promptReset": "Restaurer le prompt d'origine",
+    "promptResetConfirm": "Remplacer votre prompt par le prompt d'origine ?",
+    "privacy": {
+      "title": "Où vont mes données",
+      "intro": "Tout reste sur ce poste, sauf ce qui est listé ci-dessous.",
+      "leaves": "Quitte le poste",
+      "stays": "Reste sur le poste",
+      "audio": "Audio de vos notes vocales (transcription)",
+      "text": "Texte de la note, nom et description du projet, titres des tâches ouvertes, dictionnaire (analyse)",
+      "digest": "Récapitulatif quotidien par e-mail",
+      "notes": "Notes, audio, tâches, paramètres, base de données",
+      "keys": "Clés API et mots de passe",
+      "providerDefault": "fournisseur par défaut",
+      "local": "Dossier local : {{dir}}",
+      "keysWhere": "Gestionnaire d'identifiants Windows",
+      "never": "L'audio n'est jamais envoyé au modèle d'analyse. Aucune télémétrie. Les journaux ne contiennent ni vos notes ni votre audio."
+    }
+  }
+}

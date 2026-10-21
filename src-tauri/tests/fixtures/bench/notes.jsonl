@@ -1,0 +1,30 @@
+{"id":"fr-01","lang":"fr","text":"Demain il faut que j'appelle le plombier pour la fuite de la cuisine. Et n'oublie pas d'acheter du lait.","expected":[{"kw":["plombier"],"due":"2026-10-22"},{"kw":["lait"],"due":null}]}
+{"id":"fr-02","lang":"fr","text":"Réunion d'équipe jeudi à 14h, je dois préparer le bilan trimestriel avant.","expected":[{"kw":["bilan"],"due":"2026-10-22"}]}
+{"id":"fr-03","lang":"fr","text":"Idée : et si on ajoutait un mode sombre à l'application ? Je réfléchis encore à la meilleure façon de le faire.","expected":[]}
+{"id":"fr-04","lang":"fr","text":"Il faut envoyer la facture à Dupont avant vendredi. Je dois aussi renouveler mon abonnement internet.","expected":[{"kw":["facture","dupont"],"due":"2026-10-23"},{"kw":["abonnement","internet"],"due":null}]}
+{"id":"fr-05","lang":"fr","text":"Aujourd'hui j'ai bien avancé sur le projet, je suis content du résultat. Fatigué mais satisfait.","expected":[]}
+{"id":"fr-06","lang":"fr","text":"Penser à réserver le billet de train pour Lyon avant le 27 octobre.","expected":[{"kw":["billet","train","lyon"],"due":"2026-10-27"}]}
+{"id":"fr-07","lang":"fr","text":"Pagination de l'API clients : ajouter page et limit sur GET /clients, avec le total dans la réponse, avant vendredi. Se demander quelle taille de page par défaut.","expected":[{"kw":["pagination","clients"],"due":"2026-10-23"}]}
+{"id":"fr-08","lang":"fr","text":"Appeler maman ce soir, et planifier le dîner de samedi avec les Martin.","expected":[{"kw":["maman"],"due":"2026-10-21"},{"kw":["dîner","diner","martin"],"due":null}]}
+{"id":"fr-09","lang":"fr","text":"Compte rendu du call client : ils veulent une démo la semaine prochaine. Je dois préparer la démo et envoyer l'ordre du jour à Sophie.","expected":[{"kw":["démo","demo"],"due":null},{"kw":["ordre du jour","sophie"],"due":null}]}
+{"id":"fr-10","lang":"fr","text":"Courses : pommes, pain, café. Penser à passer à la pharmacie demain matin.","expected":[{"kw":["courses","pain","pommes"],"due":null},{"kw":["pharmacie"],"due":"2026-10-22"}]}
+{"id":"mg-01","lang":"mg","text":"Rahampitso tsy maintsy miantso an'i Rakoto aho momba ny fivoriana.","expected":[{"kw":["rakoto"],"due":"2026-10-22"}]}
+{"id":"mg-02","lang":"mg","text":"Mila mividy mofo sy ronono aho anio.","expected":[{"kw":["pain","lait","acheter"],"due":"2026-10-21"}]}
+{"id":"mg-03","lang":"mg","text":"Tsy maintsy alefako any amin'ny banky ny taratasy alohan'ny Zoma.","expected":[{"kw":["banque","papier","documents"],"due":"2026-10-23"}]}
+{"id":"mg-04","lang":"mg","text":"Eritreritra fotsiny: mety ho tsara raha mianatra mitondra fiara aho any aoriana any.","expected":[]}
+{"id":"mg-05","lang":"mg","text":"Androany maraina nandeha nitsangantsangana tany an-tsaha aho, nahafinaritra be ny andro.","expected":[]}
+{"id":"mg-06","lang":"mg","text":"Alatsinainy ho avy izao dia tsy maintsy mandefa mailaka any amin'i Rasoa aho momba ny lahatsoratra.","expected":[{"kw":["rasoa"],"due":"2026-10-26"}]}
+{"id":"mg-07","lang":"mg","text":"Rahampitso maraina mila mamaky ny tatitra aho, ary rehefa avy eo dia manoratra ny famintinana.","expected":[{"kw":["rapport","lire"],"due":"2026-10-22"},{"kw":["résumé","resume","synthèse","rédiger"],"due":null}]}
+{"id":"mg-08","lang":"mg","text":"Aza adino ny mandoa ny hetra amin'ny Alakamisy.","expected":[{"kw":["impôt","impôts","taxe","payer"],"due":"2026-10-22"}]}
+{"id":"mg-09","lang":"mg","text":"Ny Zoma no fivoriana lehibe. Mila manomana ny lahateny aho alohan'izay.","expected":[{"kw":["discours","présentation","exposé","préparer"],"due":"2026-10-23"}]}
+{"id":"mg-10","lang":"mg","text":"Nahita hevitra vaovao aho: mety ho tsara ny manao rindranasa ho an'ny mpiasa any an-tanàna.","expected":[]}
+{"id":"en-01","lang":"en","text":"Remind me to submit the expense report by Thursday and email Anna about the budget.","expected":[{"kw":["frais","expense","dépenses"],"due":"2026-10-22"},{"kw":["anna"],"due":null}]}
+{"id":"en-02","lang":"en","text":"Had a good brainstorm on the onboarding flow. Maybe simplify to three steps. No action yet.","expected":[]}
+{"id":"en-03","lang":"en","text":"Tomorrow: pick up the package at the post office and call the landlord about the heating.","expected":[{"kw":["colis","package"],"due":"2026-10-22"},{"kw":["propriétaire","landlord","chauffage"],"due":null}]}
+{"id":"en-04","lang":"en","text":"Next Monday start the migration to the new database. Need to backup everything first.","expected":[{"kw":["migration"],"due":"2026-10-26"},{"kw":["sauvegarde","backup","sauvegarder"],"due":null}]}
+{"id":"en-05","lang":"en","text":"What if we offered a free tier? Not sure about pricing yet.","expected":[]}
+{"id":"mixed-01","lang":"mixed","text":"Demain, mila miantso an'i Rakoto aho, et lui dire que la livraison est prête.","expected":[{"kw":["rakoto"],"due":"2026-10-22"}]}
+{"id":"mixed-02","lang":"mixed","text":"Raha vita ny rapport dia alefaso any amin'ny boss before Friday, merci.","expected":[{"kw":["rapport","report"],"due":"2026-10-23"}]}
+{"id":"mixed-03","lang":"mixed","text":"Today I finished the invoice, tsara be izany. Nothing else to do.","expected":[]}
+{"id":"mixed-04","lang":"mixed","text":"Rahampitso morning, réserver la salle de réunion, and buy coffee for the team.","expected":[{"kw":["salle"],"due":"2026-10-22"},{"kw":["café","coffee"],"due":null}]}
+{"id":"mixed-05","lang":"mixed","text":"Anio tsy maintsy mandefa devis any amin'ny client aho, sinon on perd le contrat.","expected":[{"kw":["devis","quote"],"due":"2026-10-21"}]}

@@ -1,0 +1,11 @@
+node_modules
+dist
+target
+src-tauri/gen
+*.db
+*.db-wal
+*.db-shm
+*.flac
+.env
+*.log
+.vite

@@ -1,0 +1,39 @@
+name: Release
+
+# Un tag vX.Y.Z construit l'installeur NSIS, signe les paquets de mise a jour et publie la GitHub Release
+# avec latest.json (manifeste lu par tauri-plugin-updater). Voir README, section "Publier une version".
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: ai-note ${{ github.ref_name }}
+          releaseBody: "Installeur Windows (NSIS). Voir le README pour l'avertissement SmartScreen."
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: true
+          # createUpdaterArtifacts est false dans tauri.conf.json tant qu'aucune cle n'existe ; on l'active ici.
+          args: --config "{\"bundle\":{\"createUpdaterArtifacts\":true}}"

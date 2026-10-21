@@ -1,0 +1,973 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "create": "Create",
+    "edit": "Edit",
+    "rename": "Rename",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "confirm": "Confirm",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "search": "Search",
+    "none": "None",
+    "name": "Name",
+    "description": "Description",
+    "color": "Color",
+    "icon": "Icon",
+    "today": "Today",
+    "comingSoon": "This section is coming soon.",
+    "ai": "AI",
+    "notes": "Notes",
+    "tasks": "Tasks"
+  },
+  "nav": {
+    "today": "My day",
+    "dashboard": "Dashboard",
+    "planning": "Global planning",
+    "kanban": "Global kanban",
+    "audio": "Audio library",
+    "search": "Search",
+    "projects": "Projects",
+    "settings": "Settings",
+    "newProject": "New project",
+    "mainNav": "Main navigation"
+  },
+  "status": {
+    "proposed": "Proposed",
+    "todo": "To do",
+    "in_progress": "In progress",
+    "blocked": "Blocked",
+    "done": "Done",
+    "cancelled": "Cancelled"
+  },
+  "priority": {
+    "1": "Urgent",
+    "2": "High",
+    "3": "Normal",
+    "4": "Low"
+  },
+  "noteStatus": {
+    "recording": "Recording",
+    "saved": "Saved",
+    "transcribing": "Transcribing…",
+    "transcribed": "Transcribed",
+    "analyzing": "Analyzing…",
+    "analyzed": "Analyzed",
+    "error_stt": "Transcription error",
+    "error_llm": "Analysis error"
+  },
+  "projects": {
+    "title": "Project",
+    "defaultBadge": "Default",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "planning": "Planning",
+      "notes": "Notes",
+      "tasks": "Tasks",
+      "kanban": "Kanban",
+      "settings": "Settings"
+    },
+    "create": {
+      "title": "New project",
+      "namePlaceholder": "Project name"
+    },
+    "settings": {
+      "general": "General",
+      "favorite": "Favorite project (keys 1 to 9 in the widget)",
+      "favoriteLimit": "At most 9 favorite projects.",
+      "archiveTitle": "Archive project",
+      "archiveHelp": "An archived project disappears from the sidebar and the widget. Its notes and tasks are kept.",
+      "defaultProtected": "The default project can be renamed but neither archived nor deleted.",
+      "deleteTitle": "Delete project",
+      "deleteHelp": "Choose what happens to the project's notes and tasks.",
+      "deleteTrash": "Send them to the trash (30 days)",
+      "deleteMove": "Move them to another project",
+      "moveTarget": "Target project",
+      "deleteConfirm": "Delete project",
+      "saved": "Project saved",
+      "archived": "Project archived",
+      "deleted": "Project deleted"
+    },
+    "notFound": "Project not found."
+  },
+  "pages": {
+    "today": "My day",
+    "dashboard": "Dashboard",
+    "planning": "Global planning",
+    "kanban": "Global kanban",
+    "audio": "Audio library",
+    "search": "Search",
+    "note": "Note",
+    "settings": "Settings",
+    "onboarding": "Welcome to ai-note"
+  },
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "today": "Today",
+    "overdue": "Overdue",
+    "recentAi": "Recently created by AI",
+    "recentNotes": "Latest notes",
+    "errorNotes": "Notes with AI errors",
+    "progress": "Progress",
+    "progressOf": "{{done}} of {{total}} tasks done",
+    "emptyToday": "Nothing planned today. Schedule a task or enjoy the calm.",
+    "emptyOverdue": "Nothing overdue.",
+    "emptyRecentAi": "No AI-created tasks in the last 7 days.",
+    "emptyNotes": "No notes yet. Record one with the widget or Ctrl+Alt+N.",
+    "emptyErrors": "No analysis errors.",
+    "viewAll": "View all",
+    "stats": {
+      "title": "Statistics",
+      "donePerWeek": "Tasks completed per week",
+      "notesPerProject": "Notes per project",
+      "audioPerLanguage": "Audio minutes per language",
+      "empty": "No data yet.",
+      "weekOf": "Week of {{date}}",
+      "minutes": "{{n}} min"
+    },
+    "day": {
+      "title": "My day",
+      "prev": "Previous day",
+      "next": "Next day",
+      "backToToday": "Today",
+      "viewDay": "Day",
+      "viewWeek": "Week",
+      "planned": "Planned for this day",
+      "overdue": "Overdue",
+      "empty": "A free day. Add a task to fill it.",
+      "addExisting": "Add an existing task",
+      "addTitle": "Add to this day",
+      "addEmpty": "No task available to add.",
+      "add": "Add",
+      "added": "Task added to the day",
+      "weekEmpty": "Nothing",
+      "taskCount_one": "{{count}} task",
+      "taskCount_other": "{{count}} tasks"
+    }
+  },
+  "tasks": {
+    "title": "Tasks",
+    "new": "Task",
+    "newTitle": "New task",
+    "detail": "Task details",
+    "titleField": "Title",
+    "titlePlaceholder": "What needs to be done?",
+    "description": "Description",
+    "project": "Project",
+    "status": "Status",
+    "priority": "Priority",
+    "due": "Due date",
+    "planned": "Planned date",
+    "estimate": "Estimate (min)",
+    "tags": "Tags",
+    "tagsHint": "Comma-separated",
+    "subtasks": "Subtasks",
+    "addSubtask": "Add a subtask",
+    "subtaskPlaceholder": "New subtask",
+    "removeSubtask": "Delete subtask",
+    "sourceNote": "Source note",
+    "linkedNotes": "Linked notes",
+    "reasoning": "AI reasoning",
+    "aiBadge": "AI",
+    "aiHint": "Created by AI",
+    "edited": "Edited by you: a re-analysis will not replace it.",
+    "markDone": "Mark as done",
+    "reopen": "Reopen task",
+    "delete": "Delete task",
+    "deleted": "Task deleted",
+    "undo": "Undo",
+    "saved": "Task saved",
+    "created": "Task created",
+    "empty": "No matching tasks.",
+    "emptyHint": "Create a task by hand or let the AI extract some from your notes.",
+    "createFirst": "Create a task",
+    "filters": {
+      "allPriorities": "All priorities",
+      "allTags": "All tags",
+      "allOrigins": "All origins",
+      "allStatuses": "All statuses",
+      "allDues": "Any due date",
+      "origin": {
+        "ai": "Created by AI",
+        "manual": "Manual"
+      },
+      "due": {
+        "overdue": "Overdue",
+        "today": "Today",
+        "week": "This week",
+        "none": "No due date"
+      },
+      "showDone": "Show completed tasks",
+      "reset": "Reset"
+    },
+    "sort": {
+      "label": "Sort",
+      "priority": "Priority",
+      "due": "Due date",
+      "position": "Manual"
+    },
+    "count_one": "{{count}} task",
+    "count_other": "{{count}} tasks",
+    "dueOn": "Due {{date}}",
+    "plannedOn": "Planned {{date}}",
+    "subtaskProgress": "{{done}}/{{total}} subtasks",
+    "openTask": "Open task {{title}}",
+    "recentAiHint": "Click to edit, or delete what does not fit."
+  },
+  "notes": {
+    "title": "Notes",
+    "untitled": "(untitled)",
+    "empty": "No notes.",
+    "emptyHint": "Notes recorded with the widget will show up here, transcribed and analyzed.",
+    "filters": {
+      "project": "Project",
+      "allProjects": "All projects",
+      "from": "From",
+      "to": "To",
+      "language": "Language",
+      "allLanguages": "All languages",
+      "category": "Category",
+      "allCategories": "All categories",
+      "topic": "Topic",
+      "kind": "Type",
+      "allKinds": "All types",
+      "status": "AI status",
+      "allStatuses": "All statuses",
+      "archived": "Archived",
+      "reset": "Reset"
+    },
+    "kind": {
+      "voice": "Voice",
+      "text": "Text"
+    },
+    "lang": {
+      "fr": "French",
+      "mg": "Malagasy",
+      "en": "English"
+    },
+    "verifiedBadge": "Verified",
+    "archivedBadge": "Archived",
+    "back": "Back",
+    "notFound": "Note not found.",
+    "listen": "Listen",
+    "transcription": "Transcription",
+    "transcriptionHint": "Read-only: the raw transcript is never modified. Fix things in the write-up.",
+    "noTranscript": "No transcript (text note or transcription in progress).",
+    "writing": "Write-up",
+    "analysis": "AI analysis",
+    "noAudio": "No audio file for this note.",
+    "audioMissing": "Cannot play the audio.",
+    "play": "Play",
+    "pause": "Pause",
+    "speed": "Speed",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "saveError": "Save failed",
+    "history": "History",
+    "historyTitle": "Version history",
+    "historyEmpty": "No earlier versions.",
+    "restore": "Restore",
+    "restored": "Version restored",
+    "bold": "Bold",
+    "italic": "Italic",
+    "bulletList": "Bullet list",
+    "orderedList": "Numbered list",
+    "heading": "Heading",
+    "summary": "Summary",
+    "category": "Category",
+    "topics": "Topics",
+    "createdTasks": "Created tasks",
+    "noTasks": "No task linked to this note.",
+    "openQuestions": "Open questions",
+    "noAnalysis": "No analysis yet.",
+    "aiStatus": "AI status",
+    "retry": "Retry",
+    "reanalyze": "Re-analyze",
+    "retryStarted": "Processing restarted",
+    "reanalyzeStarted": "Re-analysis started",
+    "verified": "Transcription verified",
+    "verifiedHint": "Tick when the write-up matches the audio exactly.",
+    "language": "Language",
+    "move": "Move",
+    "moveTitle": "Move note",
+    "moveBody": "Choose the destination project.",
+    "moveTasks_one": "{{count}} task created from this note will follow it.",
+    "moveTasks_other": "{{count}} tasks created from this note will follow it.",
+    "moveNoTasks": "No task will be moved.",
+    "moveConfirm": "Move",
+    "moved": "Note moved",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "trash": "Move to trash",
+    "trashed": "Note moved to trash",
+    "export": "Export as Markdown",
+    "exported": "Exported: {{path}}",
+    "capturedAt": "Captured {{date}}",
+    "model": "Model: {{model}}",
+    "moreActions": "More actions"
+  },
+  "trash": {
+    "title": "Trash",
+    "hint": "Notes stay here until you empty the trash. Nothing is deleted automatically.",
+    "empty": "The trash is empty.",
+    "daysInTrashToday": "Deleted today",
+    "daysInTrash_one": "Deleted {{count}} day ago",
+    "daysInTrash_other": "Deleted {{count}} days ago",
+    "restore": "Restore",
+    "restored": "Note restored",
+    "emptyAction": "Empty trash",
+    "confirmTitle": "Empty the trash?",
+    "confirmBody": "{{count}} notes and their audio files will be permanently deleted. This cannot be undone.",
+    "confirm": "Delete permanently",
+    "done": "Trash emptied ({{notes}} notes, {{audio}} audio files)"
+  },
+  "kanban": {
+    "title": "Kanban",
+    "globalTitle": "Global kanban",
+    "addColumn": "Column",
+    "newColumn": "New column",
+    "columnName": "Column name",
+    "linkedStatus": "Linked status",
+    "linkedStatusHint": "Tasks dropped in this column take this status.",
+    "columnMenu": "Menu for column {{name}}",
+    "rename": "Rename",
+    "hide": "Hide",
+    "moveLeft": "Move left",
+    "moveRight": "Move right",
+    "deleteColumn": "Delete column",
+    "deleteConfirm": "Delete column \"{{name}}\"? Its tasks move to another column with the same status.",
+    "hiddenColumns": "Hidden columns",
+    "show": "Show {{name}}",
+    "addTask": "Add a task",
+    "emptyColumn": "Drop a task here",
+    "noColumns": "No columns.",
+    "drag": "Move card",
+    "emptyProject": "No tasks in this project.",
+    "collapse": "Collapse project",
+    "expand": "Expand project",
+    "cardCount": "{{count}}"
+  },
+  "planning": {
+    "title": "Planning",
+    "globalTitle": "Global planning",
+    "calendar": "Calendar",
+    "timeline": "Timeline",
+    "views": {
+      "month": "Month",
+      "week": "Week",
+      "day": "Day",
+      "list": "List",
+      "today": "Today"
+    },
+    "layers": {
+      "label": "Layers",
+      "notes": "Notes",
+      "due": "Due dates",
+      "planned": "Planned tasks",
+      "done": "Completed tasks"
+    },
+    "eventDue": "Due: {{title}}",
+    "typeNote": "Note",
+    "typeTask": "Task",
+    "timelineEmpty": "Nothing in this period.",
+    "timelineEmptyHint": "Turn on other layers or change the period.",
+    "prev": "Previous period",
+    "next": "Next period",
+    "moved": "Planned date updated",
+    "dragHint": "Drag a planned task onto another day to reschedule it."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search notes and tasks…",
+    "palette": "Quick search",
+    "notes": "Notes",
+    "tasks": "Tasks",
+    "empty": "No results for \"{{q}}\".",
+    "hint": "Type to search titles, write-ups, transcripts and topics.",
+    "scope": "Project",
+    "allProjects": "All projects",
+    "hintKeys": "↑↓ to navigate, Enter to open, Esc to close"
+  },
+  "settings": {
+    "saved": "Saved",
+    "reset": "Restore default value",
+    "categoriesLabel": "Settings categories",
+    "categories": {
+      "general": "General",
+      "capture": "Capture and shortcuts",
+      "widget": "Widget",
+      "ai": "AI",
+      "languages": "Languages",
+      "audio": "Audio",
+      "notifications": "Notifications",
+      "data": "Data",
+      "advanced": "Advanced"
+    },
+    "general": {
+      "appearance": "Appearance",
+      "startup": "Startup"
+    },
+    "update": {
+      "title": "Updates",
+      "hint": "ai-note checks for new versions published on GitHub Releases.",
+      "version": "Installed version: {{version}}",
+      "check": "Check for updates",
+      "checking": "Checking…",
+      "installing": "Installing, the app will restart…",
+      "install": "Install and restart",
+      "upToDate": "You are on the latest version.",
+      "unavailable": "Update check unavailable (no update key configured, or offline).",
+      "available": "New version {{version}} available. Settings → General to install it."
+    },
+    "widget": {
+      "recBanner": "Recording banner",
+      "recBannerHint": "Shows a red \"REC\" banner if the widget is hidden while recording.",
+      "autoHide": "Hide the widget in fullscreen"
+    },
+    "languages": {
+      "hint": "The AI analysis language applies to generated titles, summaries and tasks."
+    },
+    "audio": {
+      "usage": "Disk space",
+      "diskUsed": "{{count}} recording(s) · {{size}}",
+      "diskFree": "{{size}} free on the destination drive",
+      "openLibrary": "Open the audio library",
+      "integrity": "Integrity",
+      "integrityHint": "Detects missing or modified audio files (SHA-256 fingerprint).",
+      "checkOnStart": "Check at startup",
+      "checkNow": "Check now",
+      "check": "Run the check",
+      "allGood": "All files are intact.",
+      "problems": "{{count}} file(s) to review.",
+      "problem": {
+        "missing": "Missing",
+        "mismatch": "Modified"
+      }
+    },
+    "advanced": {
+      "flags": "Feature flags",
+      "flagsHint": "Turn features on or off. A modified value can be reset.",
+      "default": "Default",
+      "modified": "Modified",
+      "transfer": "Settings",
+      "transferHint": "Export and import as JSON. Passwords and tokens are never included.",
+      "exportSettings": "Export settings",
+      "export": "Export",
+      "importSettings": "Import settings",
+      "import": "Import",
+      "exported": "Settings exported.",
+      "imported": "{{applied}} setting(s) applied, {{skipped}} skipped.",
+      "about": "About",
+      "version": "Version",
+      "dataDir": "Data folder",
+      "mode": "Mode",
+      "normal": "Normal",
+      "wizard": "First-run wizard",
+      "wizardHint": "Go through the setup steps again.",
+      "wizardOpen": "Open the wizard"
+    },
+    "smtp": {
+      "title": "E-mail",
+      "hint": "Used to send the daily digest. The password is stored in the Windows Credential Manager.",
+      "preset": "Preset",
+      "presetHint": "Fills in server, port and encryption for Gmail.",
+      "gmailApplied": "Gmail preset applied (smtp.gmail.com, 587, STARTTLS).",
+      "password": "Password",
+      "passwordField": "App password",
+      "passwordStored": "A password is saved.",
+      "passwordMissing": "No password saved.",
+      "passwordSaved": "Password saved.",
+      "passwordDelete": "Delete the password",
+      "gmailHelpTitle": "How do I get a Gmail app password?",
+      "gmailStep1": "On your Google account, turn on 2-step verification.",
+      "gmailStep2": "At myaccount.google.com → Security → App passwords, create a password for \"ai-note\" and copy the 16 characters.",
+      "gmailStep3": "Click \"Gmail\" above, enter your Gmail address as the username, then paste the app password.",
+      "gmailStep4": "Click \"Send a test e-mail\". Your regular account password does not work.",
+      "test": "Send a test e-mail",
+      "testHint": "Uses the settings above and the digest recipient.",
+      "testSent": "Test e-mail sent to {{to}}."
+    },
+    "digest": {
+      "title": "Daily digest",
+      "hint": "One e-mail per day. If the computer was off, it is sent at the next startup before the catch-up cutoff.",
+      "enabled": "Send the daily digest",
+      "sections": "Included sections",
+      "sectionsHint": "Empty sections are always hidden.",
+      "projects": "Included projects",
+      "projectsHint": "All projects by default.",
+      "section": {
+        "overdue": "Overdue tasks",
+        "today": "Today's tasks",
+        "upcoming": "Deadlines in 7 days",
+        "ai_created": "Tasks created by AI",
+        "notes_yesterday": "Yesterday's notes",
+        "errors": "Notes with AI errors",
+        "stats": "Yesterday's stats"
+      }
+    },
+    "toasts": {
+      "title": "Windows notifications",
+      "hint": "During the \"Do not disturb\" range, no Windows notification is shown.",
+      "enabled": "Show Windows notifications"
+    },
+    "data": {
+      "backup": "Backup and restore",
+      "backupHint": "A copy of the database is made every day (7 kept).",
+      "quick": "Quick database backup",
+      "quickBtn": "Back up now",
+      "last": "Last backup: {{date}}",
+      "never": "No backup yet.",
+      "backupDone": "Backup done.",
+      "zip": "Full backup (.zip)",
+      "zipHint": "Database and settings, without passwords. Audio is optional.",
+      "includeAudio": "Include audio",
+      "zipBtn": "Create .zip",
+      "zipDone": "Backup created.",
+      "restore": "Restore a backup",
+      "restoreHint": "Replaces the current data. The app restarts.",
+      "restoreBtn": "Choose a .zip",
+      "restoreConfirmTitle": "Restore this backup?",
+      "restoreConfirm": "Current data will be replaced at restart. A copy of the current database is kept in the backups folder.",
+      "audioDir": "Audio folder",
+      "audioDirHint": "Move recordings to another drive. Files are copied and verified before the originals are deleted.",
+      "currentDir": "Current folder",
+      "moveBtn": "Move…",
+      "moving": "Moving…",
+      "moveConfirmTitle": "Move the audio folder?",
+      "moveConfirm": "All recordings will be copied to this folder, then removed from the old location. Avoid recording during the operation.",
+      "moveDone": "{{moved}} file(s) moved, {{missing}} not found.",
+      "folders": "Folders",
+      "folder": {
+        "data": "Data",
+        "logs": "Logs",
+        "audio": "Audio",
+        "backups": "Backups"
+      },
+      "open": "Open"
+    },
+    "k": {
+      "app_ui_language": {
+        "label": "Interface language",
+        "values": {
+          "fr": "Français",
+          "en": "English"
+        }
+      },
+      "app_theme": {
+        "label": "Theme",
+        "values": {
+          "system": "System",
+          "light": "Light",
+          "dark": "Dark"
+        }
+      },
+      "app_autostart": {
+        "label": "Start with Windows",
+        "hint": "ai-note starts minimized in the notification area."
+      },
+      "widget_visible": {
+        "label": "Show the widget"
+      },
+      "widget_expanded": {
+        "label": "Widget expanded by default"
+      },
+      "widget_opacity": {
+        "label": "Widget opacity"
+      },
+      "ai_analysis_language": {
+        "label": "AI analysis language",
+        "hint": "Generated titles, summaries and tasks.",
+        "values": {
+          "fr": "French",
+          "en": "English",
+          "mg": "Malagasy",
+          "same_as_note": "Same as the note"
+        }
+      },
+      "ai_stt_profile": {
+        "label": "Transcription profile"
+      },
+      "ai_llm_profile": {
+        "label": "Analysis profile"
+      },
+      "capture_forced_language": {
+        "label": "Transcription language",
+        "hint": "\"Auto\" detects each note's language.",
+        "values": {
+          "auto": "Auto-detect",
+          "fr": "French",
+          "mg": "Malagasy",
+          "en": "English"
+        }
+      },
+      "capture_max_duration_min": {
+        "label": "Maximum recording length (min)"
+      },
+      "capture_reset_project_after_note": {
+        "label": "Return to the default project after each note"
+      },
+      "capture_sounds": {
+        "label": "Start and stop sounds"
+      },
+      "capture_auto_expand_widget": {
+        "label": "Expand the widget when recording"
+      },
+      "capture_mic_device": {
+        "label": "Microphone",
+        "hint": "Empty = Windows default microphone."
+      },
+      "hotkey_voice_toggle": {
+        "label": "Shortcut: voice note"
+      },
+      "hotkey_text_note": {
+        "label": "Shortcut: text note"
+      },
+      "hotkey_toggle_widget": {
+        "label": "Shortcut: show/hide the widget"
+      },
+      "hotkey_open_app": {
+        "label": "Shortcut: open ai-note"
+      },
+      "audio_low_disk_threshold_gb": {
+        "label": "Low disk space alert (GB)",
+        "hint": "A notification appears below this threshold. 0 = off."
+      },
+      "digest_recipient": {
+        "label": "Recipient",
+        "hint": "Empty = the e-mail account address."
+      },
+      "digest_time": {
+        "label": "Send time"
+      },
+      "digest_skip_if_empty": {
+        "label": "Do not send if the digest is empty"
+      },
+      "digest_catchup_until": {
+        "label": "Catch up until",
+        "hint": "If the computer was off, the e-mail is sent at startup before this time."
+      },
+      "notifications_dnd_enabled": {
+        "label": "Do not disturb"
+      },
+      "notifications_dnd_start": {
+        "label": "From"
+      },
+      "notifications_dnd_end": {
+        "label": "Until"
+      },
+      "smtp_host": {
+        "label": "SMTP server"
+      },
+      "smtp_port": {
+        "label": "Port"
+      },
+      "smtp_security": {
+        "label": "Encryption",
+        "values": {
+          "starttls": "STARTTLS",
+          "tls": "SSL/TLS",
+          "none": "None"
+        }
+      },
+      "smtp_username": {
+        "label": "E-mail address (username)"
+      },
+      "smtp_from": {
+        "label": "Sender",
+        "hint": "Empty = the username."
+      }
+    }
+  },
+  "digest": {
+    "preview": "Preview",
+    "sendNow": "Send now",
+    "sending": "Sending…",
+    "sent": "Digest sent.",
+    "skippedEmpty": "Nothing to send: the digest is empty.",
+    "subject": "Subject:",
+    "empty": "Empty",
+    "previewTitle": "Digest preview",
+    "previewSection": "Preview and send",
+    "logTitle": "Send log",
+    "logHint": "Successes and failures, with the SMTP error message.",
+    "logEmpty": "Nothing sent yet.",
+    "logDate": "Date",
+    "logStatus": "Status",
+    "logDetail": "Detail",
+    "status": {
+      "sent": "Sent",
+      "error": "Failed",
+      "skipped": "Skipped"
+    }
+  },
+  "audioLibrary": {
+    "title": "Audio library",
+    "subtitle": "All your recordings, stored losslessly (FLAC).",
+    "integrity": "Check integrity",
+    "export": "Export dataset",
+    "statCount": "Recordings",
+    "statDuration": "Total duration",
+    "statDisk": "Disk used",
+    "statFree": "Free space",
+    "problems": "{{count}} file(s) missing or modified.",
+    "allGood": "All files are intact.",
+    "filters": "Filters",
+    "language": "Language",
+    "all": "All",
+    "lang": {
+      "fr": "French",
+      "mg": "Malagasy",
+      "en": "English"
+    },
+    "project": "Project",
+    "durationLabel": "Duration",
+    "duration": {
+      "any": "Any",
+      "short": "Under 30 s",
+      "medium": "30 s to 2 min",
+      "long": "Over 2 min"
+    },
+    "from": "From",
+    "to": "To",
+    "verifiedOnly": "Verified transcription",
+    "clear": "Clear filters",
+    "noMatch": "No recording matches the filters.",
+    "empty": "No recordings yet.",
+    "emptyHint": "Your voice notes will appear here with their audio.",
+    "play": "Play",
+    "colNote": "Note",
+    "size": "Size",
+    "status": "Status",
+    "stop": "Stop playback",
+    "playNamed": "Play \"{{title}}\"",
+    "untitled": "Untitled",
+    "verified": "Verified",
+    "fileProblem": "File to check",
+    "playError": "Cannot play: file not found or outside the allowed folder.",
+    "exported": "{{exported}} file(s) exported, {{skipped}} skipped.",
+    "exportTitle": "Export dataset",
+    "exportBody": "{{count}} recording(s) matching the current filters will be exported with their transcription.",
+    "exportFormat": "Hugging Face compatible format (audiofolder): data/ folder + metadata.csv + metadata.jsonl.",
+    "exportZip": "Create a .zip file instead of a folder",
+    "exportChoose": "Choose destination…"
+  },
+  "onboarding": {
+    "welcome": "Welcome to ai-note",
+    "progress": "Wizard progress",
+    "done": "Done",
+    "back": "Back",
+    "next": "Continue",
+    "skip": "Skip",
+    "finish": "Finish and show the widget",
+    "languages": {
+      "title": "Your languages",
+      "intro": "Choose the interface language and the AI analysis language. You can change them in Settings → Languages."
+    },
+    "mic": {
+      "title": "Your microphone",
+      "intro": "Pick the microphone and speak to check the level.",
+      "later": "The microphone test is available in Settings → Capture and shortcuts."
+    },
+    "ai": {
+      "title": "Artificial intelligence",
+      "intro": "ai-note uses Hugging Face to transcribe and analyze your notes.",
+      "step1": "Create a token at",
+      "step2": "Give it the \"Make calls to Inference Providers\" permission, then paste it below.",
+      "token": "Hugging Face token",
+      "test": "Save and test",
+      "testing": "Testing…",
+      "stt": "Transcription:",
+      "llm": "Analysis:",
+      "ok": "works.",
+      "privacy": "The token is stored in the Windows Credential Manager. Audio goes to the transcription provider, text to the analysis provider."
+    },
+    "hotkeys": {
+      "title": "Shortcuts",
+      "intro": "These shortcuts work anywhere in Windows.",
+      "voice": "Start / stop a voice note",
+      "text": "New text note",
+      "widget": "Show / hide the widget",
+      "app": "Open ai-note",
+      "change": "You can change them in Settings → Capture and shortcuts."
+    },
+    "project": {
+      "title": "Default project",
+      "intro": "Your notes go to this project until you pick another one.",
+      "name": "Default project name",
+      "hint": "You can create more projects from the sidebar."
+    },
+    "email": {
+      "title": "E-mail digest (optional)",
+      "intro": "Get your tasks for the day every morning. You can set this up later in Settings → Notifications."
+    }
+  },
+  "capture": {
+    "banner": {
+      "rec": "REC"
+    },
+    "quick": {
+      "title": "Quick note",
+      "placeholder": "Write your note…  Ctrl+Enter to save, Esc to close.",
+      "save": "Save",
+      "close": "Close",
+      "project": "Destination project"
+    },
+    "hotkeys": "Global shortcuts",
+    "hotkeysHint": "A modifier (Ctrl, Alt, Shift) plus a key. Changes apply immediately.",
+    "hk": {
+      "voice_toggle": "Start / stop a voice note",
+      "text_note": "Quick text note",
+      "toggle_widget": "Show / hide the widget",
+      "open_app": "Open ai-note"
+    },
+    "change": "Change",
+    "cancel": "Cancel",
+    "pressKeys": "Press the combination…",
+    "needModifier": "Add at least one modifier (Ctrl, Alt or Shift).",
+    "hotkeyApplied": "Shortcut applied: {{combo}}",
+    "hotkeyReset": "Shortcut restored.",
+    "resetHotkey": "Restore the default shortcut",
+    "micSection": "Microphone",
+    "mic": "Microphone",
+    "micDefault": "System default microphone",
+    "micMissing": "unavailable",
+    "systemDefault": "default",
+    "refresh": "Refresh",
+    "micTestStart": "Test level",
+    "micTestStop": "Stop test",
+    "micTestIdle": "The microphone is only opened during the test.",
+    "micTestHint": "Speak: the bar should move.",
+    "micLevel": "Microphone level",
+    "behaviour": "Recording",
+    "maxDuration": "Maximum note length (minutes)",
+    "maxDurationRange": "Length must be between 1 and 120 minutes.",
+    "forcedLanguage": "Voice note language",
+    "langAuto": "Automatic detection",
+    "sounds": "Start and stop sounds",
+    "autoExpand": "Expand the widget while recording",
+    "resetProject": "Return to the default project after each note"
+  },
+  "widget": {
+    "rec": "REC",
+    "record": "Record",
+    "stop": "Stop recording",
+    "micIdle": "Mic idle",
+    "cancel": "Cancel recording",
+    "cancelConfirm": "Confirm cancellation",
+    "nearMax": "Ends in 30 s",
+    "destination": "Destination",
+    "favorites": "Favorites",
+    "otherProjects": "Other projects",
+    "projects": "Projects",
+    "language": "Note language",
+    "langAuto": "Auto",
+    "textNote": "Text note",
+    "openApp": "Open ai-note",
+    "expand": "Expand widget",
+    "collapse": "Collapse widget",
+    "menu": "Widget menu",
+    "hide": "Hide",
+    "resetPosition": "Reset position",
+    "opacity": "Opacity",
+    "savedIn": "Saved in {{project}}",
+    "changeProject": "Change project",
+    "aiStatus": "AI status",
+    "noNotes": "No recent notes",
+    "untitled": "Voice note",
+    "nextTasks": "Next tasks",
+    "noTasks": "Nothing planned today",
+    "status": {
+      "recording": "Recording",
+      "saved": "Queued",
+      "transcribing": "Transcribing…",
+      "transcribed": "To analyze",
+      "analyzing": "Analyzing…",
+      "analyzed": "Done",
+      "error_stt": "Transcription error",
+      "error_llm": "Analysis error"
+    }
+  },
+  "ai": {
+    "keyConfigured": "Key configured",
+    "keyMissing": "Key missing",
+    "profiles": "AI profiles",
+    "profilesHint": "A profile = a provider, a model and its parameters. Switching models needs no code change.",
+    "addProfile": "+ Profile",
+    "editProfile": "Edit profile",
+    "confirmDelete": "Delete profile \"{{id}}\"?",
+    "step": "Step",
+    "stepStt": "Transcription (STT)",
+    "stepLlm": "Analysis (LLM)",
+    "kind": "Provider type",
+    "kinds": {
+      "hf_asr": "Hugging Face ASR",
+      "openai_compatible_chat": "OpenAI-compatible API (chat)",
+      "openai_compatible_stt": "OpenAI-compatible API (transcription)",
+      "anthropic": "Anthropic"
+    },
+    "model": "Model",
+    "baseUrl": "Base URL",
+    "secretName": "Secret name (Credential Manager)",
+    "apiKey": "API key",
+    "apiKeyPlaceholder": "Leave empty to keep the current key",
+    "apiKeyHint": "The key is never displayed or exported.",
+    "secretNameRequired": "Enter the secret name before saving a key.",
+    "fallback": "Fallback profile",
+    "params": "Parameters (JSON)",
+    "paramsInvalid": "Parameters must be a valid JSON object.",
+    "test": "Test",
+    "testing": "Testing…",
+    "testOk": "OK",
+    "testFail": "Failed",
+    "latency": "{{ms}} ms",
+    "active": "Active profiles",
+    "activeHint": "The change applies to the next notes.",
+    "activeStt": "Transcription profile",
+    "activeLlm": "Analysis profile",
+    "sttForLang": "Transcription for {{lang}}",
+    "sttForLangHint": "Useful for a Whisper model specialised in Malagasy (used when the note language is known).",
+    "sttDefault": "Default transcription profile",
+    "analysisLanguage": "Analysis language",
+    "analysisLanguageHint": "Task titles, summaries and categories follow this language.",
+    "lang": {
+      "fr": "French",
+      "en": "English",
+      "mg": "Malagasy",
+      "same_as_note": "Same language as the note"
+    },
+    "dictionary": "Personal dictionary",
+    "dictionaryHint": "Proper names, jargon, Malagasy terms: one per line. Sent to transcription (when the provider supports it) and to the analysis.",
+    "dictionaryPlaceholder": "Rakoto\nVoanjo\nAntananarivo",
+    "prompt": "Analysis prompt",
+    "promptHint": "Instructions sent to the analysis model. Edit with care: the output must remain valid JSON.",
+    "promptDefault": "Original prompt",
+    "promptCustom": "Modified prompt",
+    "promptReset": "Restore the original prompt",
+    "promptResetConfirm": "Replace your prompt with the original one?",
+    "privacy": {
+      "title": "Where does my data go",
+      "intro": "Everything stays on this computer, except what is listed below.",
+      "leaves": "Leaves this PC",
+      "stays": "Stays on this PC",
+      "audio": "Audio of your voice notes (transcription)",
+      "text": "Note text, project name and description, open task titles, dictionary (analysis)",
+      "digest": "Daily e-mail digest",
+      "notes": "Notes, audio, tasks, settings, database",
+      "keys": "API keys and passwords",
+      "providerDefault": "default provider",
+      "local": "Local folder: {{dir}}",
+      "keysWhere": "Windows Credential Manager",
+      "never": "Audio is never sent to the analysis model. No telemetry. Logs never contain your notes or audio."
+    }
+  }
+}
