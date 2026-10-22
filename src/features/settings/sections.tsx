@@ -9,6 +9,7 @@ import { api } from "../../lib/api";
 import type { IntegrityIssue } from "../../lib/api";
 import { Badge, Button, toast } from "../../components/ui";
 import { Row, Section, SettingRow, Switch, ResetButton, FlagRow, Plugged, errMsg, useFlags, useSchema, hasPlugged } from "./settingsUi";
+import { McpSection } from "./McpSettings";
 import { checkForUpdate, installAndRestart } from "./updater";
 import type { UpdateCheck } from "./updater";
 import { formatBytes } from "./format";
@@ -223,6 +224,7 @@ export function AdvancedSection() {
           </Row>
         ))}
       </Section>
+      <McpSection />
       <Section title={t("settings.advanced.transfer")} description={t("settings.advanced.transferHint")}>
         <Row label={t("settings.advanced.exportSettings")}>
           <Button onClick={exportSettings}><Download size={14} aria-hidden /> {t("settings.advanced.export")}</Button>

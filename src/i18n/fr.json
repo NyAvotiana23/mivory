@@ -474,7 +474,25 @@
       "normal": "Normal",
       "wizard": "Assistant de premier lancement",
       "wizardHint": "Revoir les étapes de configuration.",
-      "wizardOpen": "Ouvrir l'assistant"
+      "wizardOpen": "Ouvrir l'assistant",
+      "mcp": {
+        "title": "Assistants IA (MCP)",
+        "hint": "Permet à Claude (et plus tard ChatGPT) de lire et modifier tes notes, tâches et projets via un serveur MCP local. Seul cet ordinateur peut se connecter, et chaque requête exige le jeton d'accès. Les assistants ne peuvent ni vider la corbeille, ni supprimer de projet, ni changer les paramètres.",
+        "url": "Adresse du serveur",
+        "token": "Jeton d'accès",
+        "tokenHint": "À garder secret comme un mot de passe. Régénère-le en cas de fuite.",
+        "copyToken": "Copier le jeton",
+        "regenerate": "Régénérer",
+        "regenerated": "Nouveau jeton créé. Mets à jour tes assistants.",
+        "copied": "Copié.",
+        "claudeCode": "Claude Code",
+        "claudeCodeHint": "Lance cette commande dans un terminal.",
+        "claudeDesktop": "Claude Desktop",
+        "claudeDesktopHint": "Colle dans %APPDATA%\\Claude\\claude_desktop_config.json, puis redémarre Claude Desktop. Nécessite Node.js.",
+        "copy": "Copier",
+        "restart": "Redémarrer maintenant",
+        "restartHint": "Ces réglages s'appliquent après redémarrage."
+      }
     },
     "smtp": {
       "title": "E-mail",
@@ -685,6 +703,14 @@
       "smtp_from": {
         "label": "Expéditeur",
         "hint": "Vide = l'identifiant."
+      },
+      "mcp_enabled": {
+        "label": "Activer l'accès des assistants IA",
+        "hint": "Pris en compte après redémarrage de l'application."
+      },
+      "mcp_port": {
+        "label": "Port",
+        "hint": "Pris en compte après redémarrage de l'application."
       }
     }
   },

@@ -7,6 +7,7 @@ pub mod db;
 pub mod error;
 pub mod jobs;
 pub mod mail;
+pub mod mcp;
 pub mod notify;
 pub mod scheduler;
 pub mod secrets;
@@ -82,6 +83,11 @@ pub fn run() {
             // File de jobs IA (transcription, analyse) ; pas en mode sans echec (--safe-mode).
             if !cli.safe_mode {
                 jobs::worker::spawn(handle.clone());
+            }
+
+            // Serveur MCP local pour Claude / ChatGPT ; pas en mode sans echec.
+            if !cli.safe_mode {
+                mcp::spawn(handle.clone());
             }
 
             system::tray::setup(&handle)?;
@@ -190,6 +196,8 @@ pub fn run() {
             commands::settings::secrets_set,
             commands::settings::secrets_delete,
             commands::settings::secrets_has,
+            commands::settings::mcp_token_get,
+            commands::settings::mcp_token_regenerate,
             commands::settings::app_runtime_info,
             commands::settings::backup_now,
             // recapitulatif, bibliotheque audio, donnees

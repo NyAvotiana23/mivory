@@ -89,6 +89,9 @@ pub static REGISTRY: LazyLock<Vec<SettingDef>> = LazyLock::new(|| {
         d("app.ui_language", "general", Enum { values: vec!["fr", "en"] }, json!("fr")),
         d("app.theme", "general", Enum { values: vec!["system", "light", "dark"] }, json!("system")),
         d("onboarding.done", "general", Bool, json!(false)),
+        // Acces des assistants IA (serveur MCP local) ; lu au demarrage.
+        d("mcp.enabled", "advanced", Bool, json!(false)),
+        d("mcp.port", "advanced", Int { min: 1024, max: 65535 }, json!(7878)),
         // Donnees
         d("backup.last_db_backup", "data", Str, json!("")),
     ]

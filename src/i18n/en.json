@@ -474,7 +474,25 @@
       "normal": "Normal",
       "wizard": "First-run wizard",
       "wizardHint": "Go through the setup steps again.",
-      "wizardOpen": "Open the wizard"
+      "wizardOpen": "Open the wizard",
+      "mcp": {
+        "title": "AI assistants (MCP)",
+        "hint": "Let Claude (and later ChatGPT) read and edit your notes, tasks and projects through a local MCP server. Only this computer can connect, and every request needs the access token. Assistants cannot empty the trash, delete projects, or change settings.",
+        "url": "Server address",
+        "token": "Access token",
+        "tokenHint": "Treat it like a password. Regenerate it if it leaks.",
+        "copyToken": "Copy token",
+        "regenerate": "Regenerate",
+        "regenerated": "New token created. Update your assistants.",
+        "copied": "Copied.",
+        "claudeCode": "Claude Code",
+        "claudeCodeHint": "Run this command in a terminal.",
+        "claudeDesktop": "Claude Desktop",
+        "claudeDesktopHint": "Paste into %APPDATA%\\Claude\\claude_desktop_config.json, then restart Claude Desktop. Needs Node.js.",
+        "copy": "Copy",
+        "restart": "Restart now",
+        "restartHint": "Changes to these settings apply after a restart."
+      }
     },
     "smtp": {
       "title": "E-mail",
@@ -685,6 +703,14 @@
       "smtp_from": {
         "label": "Sender",
         "hint": "Empty = the username."
+      },
+      "mcp_enabled": {
+        "label": "Enable AI assistant access",
+        "hint": "Applied after restarting the app."
+      },
+      "mcp_port": {
+        "label": "Port",
+        "hint": "Applied after restarting the app."
       }
     }
   },

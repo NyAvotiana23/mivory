@@ -114,6 +114,17 @@ pub fn secrets_has(key: String) -> AppResult<bool> {
     secrets::has(&key)
 }
 
+/// Jeton du serveur MCP : renvoye au frontend pour etre copie dans la config des clients (seule exception a la regle ci-dessus).
+#[tauri::command(rename_all = "snake_case")]
+pub fn mcp_token_get() -> AppResult<String> {
+    crate::mcp::token()
+}
+
+#[tauri::command(rename_all = "snake_case")]
+pub fn mcp_token_regenerate() -> AppResult<String> {
+    crate::mcp::regenerate_token()
+}
+
 #[tauri::command(rename_all = "snake_case")]
 pub fn app_runtime_info(state: State<'_, AppState>) -> RuntimeInfo {
     RuntimeInfo {

@@ -68,7 +68,7 @@ const SELECT: &str = "SELECT t.id, t.project_id, t.source_note_id, t.title, t.de
     p.name AS project_name, p.color AS project_color
     FROM tasks t JOIN projects p ON p.id = t.project_id";
 
-#[derive(Debug, Default, Deserialize)]
+#[derive(Debug, Default, Deserialize, schemars::JsonSchema)]
 pub struct TaskFilters {
     pub project_id: Option<String>,
     pub status: Option<Vec<String>>,
@@ -88,7 +88,7 @@ pub struct TaskFilters {
     pub limit: Option<i64>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct NewTask {
     pub project_id: String,
     pub title: String,
@@ -110,7 +110,7 @@ fn double_option<'de, T: Deserialize<'de>, D: Deserializer<'de>>(d: D) -> Result
 }
 
 /// Champ absent = inchange ; `null` = effacer.
-#[derive(Debug, Default, Deserialize)]
+#[derive(Debug, Default, Deserialize, schemars::JsonSchema)]
 pub struct TaskPatch {
     pub title: Option<String>,
     pub description: Option<String>,
@@ -126,7 +126,7 @@ pub struct TaskPatch {
     pub tags: Option<Vec<String>>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct MoveArgs {
     pub column_id: Option<String>,
     pub status: Option<String>,

@@ -373,6 +373,10 @@ export const api = {
     backupNow: () => invoke<string>("backup_now"),
     openFolder: (kind: "data" | "logs" | "audio" | "backups") => invoke<void>("app_open_folder", { kind }),
   },
+  mcp: {
+    tokenGet: () => invoke<string>("mcp_token_get"),
+    tokenRegenerate: () => invoke<string>("mcp_token_regenerate"),
+  },
   digest: {
     sendTest: () => invoke<string>("mail_send_test"),
     preview: () => invoke<Rendered>("digest_preview"),

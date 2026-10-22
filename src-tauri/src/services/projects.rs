@@ -32,7 +32,7 @@ pub const MAX_FAVORITES: i64 = 9;
 const PALETTE: [&str; 8] = ["#6366f1", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#ec4899", "#8b5cf6", "#14b8a6"];
 pub const STATUS_KEYS: [&str; 6] = ["proposed", "todo", "in_progress", "blocked", "done", "cancelled"];
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct NewProject {
     pub name: String,
     pub color: Option<String>,
@@ -40,7 +40,7 @@ pub struct NewProject {
     pub description: Option<String>,
 }
 
-#[derive(Debug, Default, Deserialize)]
+#[derive(Debug, Default, Deserialize, schemars::JsonSchema)]
 pub struct ProjectPatch {
     pub name: Option<String>,
     pub color: Option<String>,

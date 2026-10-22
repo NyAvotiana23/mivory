@@ -93,7 +93,7 @@ pub struct NoteVersion {
     pub created_at: String,
 }
 
-#[derive(Debug, Default, Deserialize)]
+#[derive(Debug, Default, Deserialize, schemars::JsonSchema)]
 pub struct NoteFilters {
     pub project_id: Option<String>,
     /// YYYY-MM-DD (inclus)
