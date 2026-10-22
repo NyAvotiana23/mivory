@@ -403,7 +403,7 @@ pub async fn my_day(db: &SqlitePool, date: &str, project_id: Option<&str>) -> Ap
         }
     };
     let today = run("(t.due_date = ?1 OR t.planned_date = ?1)").await?;
-    let overdue = run("(t.due_date < ?1 OR (t.due_date IS NULL AND t.planned_date < ?1)) AND NOT (t.due_date = ?1 OR t.planned_date = ?1)").await?;
+    let overdue = run("(t.due_date < ?1 OR (t.due_date IS NULL AND t.planned_date < ?1)) AND NOT (t.due_date IS ?1 OR t.planned_date IS ?1)").await?;
     Ok(MyDay { date: date.to_string(), today, overdue })
 }
 

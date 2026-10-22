@@ -50,7 +50,6 @@ where
     T: cpal::SizedSample,
     f32: cpal::FromSample<T>,
 {
-    use cpal::Sample;
     let mut mono: Vec<f32> = Vec::new();
     dev.build_input_stream(
         cfg,

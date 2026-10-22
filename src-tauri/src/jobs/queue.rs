@@ -128,7 +128,7 @@ mod tests {
             assert_eq!(fail(&db, &job, "boom", false).await.unwrap(), Failure::Retry);
             let (status, attempts, next) = row(&db, &job.id).await;
             assert_eq!((status.as_str(), attempts), ("pending", i as i64 + 1));
-            let wait = (chrono::DateTime::parse_from_rfc3339(&next).unwrap() - Utc::now()).num_seconds();
+            let wait = (chrono::DateTime::parse_from_rfc3339(&next).unwrap().signed_duration_since(Utc::now())).num_seconds();
             assert!((expect - 2..=*expect).contains(&wait), "wait {wait} vs {expect}");
             assert_ne!(next, prev);
             prev = next;
@@ -150,7 +150,7 @@ mod tests {
         }
         let (status, attempts, next) = row(&db, &job.id).await;
         assert_eq!((status.as_str(), attempts), ("pending", 0));
-        let wait = (chrono::DateTime::parse_from_rfc3339(&next).unwrap() - Utc::now()).num_seconds();
+        let wait = (chrono::DateTime::parse_from_rfc3339(&next).unwrap().signed_duration_since(Utc::now())).num_seconds();
         assert!((58..=60).contains(&wait));
     }
 

@@ -54,6 +54,7 @@ impl From<sqlx::Error> for JobError {
     }
 }
 
+#[derive(Debug)]
 pub struct Analyzed {
     pub tasks_created: usize,
 }

@@ -254,9 +254,9 @@ mod tests {
     #[test]
     fn french_subject() {
         let day = NaiveDate::from_ymd_opt(2026, 10, 21).unwrap();
-        assert_eq!(subject(day, 5, false), "ai-note — Ta journée du mardi 21 octobre 2026 (5 tâches)");
+        assert_eq!(subject(day, 5, false), "ai-note — Ta journée du mercredi 21 octobre 2026 (5 tâches)");
         assert!(subject(day, 1, false).ends_with("(1 tâche)"));
-        assert_eq!(subject(day, 2, true), "ai-note — Your day, Tuesday 21 October 2026 (2 tasks)");
+        assert_eq!(subject(day, 2, true), "ai-note — Your day, Wednesday 21 October 2026 (2 tasks)");
     }
 
     #[test]

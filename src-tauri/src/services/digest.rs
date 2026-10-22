@@ -243,7 +243,7 @@ mod tests {
         let db = connect_memory().await.unwrap();
         let settings = SettingsStore::load(db.clone()).await.unwrap();
         let paths = AppPaths::from_root(std::env::temp_dir().join("ai-note-test"), std::env::temp_dir().join("ai-note-test-logs"));
-        AppState { db, settings, paths, cli: Cli::default(), job_notify: Arc::new(tokio::sync::Notify::new()) }
+        AppState { recorder: Default::default(), db, settings, paths, cli: Cli::default(), job_notify: Arc::new(tokio::sync::Notify::new()) }
     }
 
     async fn task(db: &SqlitePool, title: &str, prio: i64, due: Option<&str>, planned: Option<&str>) {

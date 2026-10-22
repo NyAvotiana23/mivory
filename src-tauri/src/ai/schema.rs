@@ -23,8 +23,9 @@ pub static ANALYSIS_SCHEMA: LazyLock<Value> = LazyLock::new(|| {
                     "title": {"type": "string", "minLength": 1},
                     "description": nullable("string"),
                     "priority": {"type": ["integer", "null"], "minimum": 1, "maximum": 4},
-                    "due_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-                    "planned_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+                    // Pas de `pattern` : une date invalide est ignoree par `valid_date` plutot que de rejeter toute l'analyse.
+                    "due_date": {"type": ["string", "null"], "description": "YYYY-MM-DD"},
+                    "planned_date": {"type": ["string", "null"], "description": "YYYY-MM-DD"},
                     "estimate_min": {"type": ["integer", "null"], "minimum": 0},
                     "duplicate_of_task_id": nullable("string"),
                     "reasoning": nullable("string")
@@ -113,7 +114,7 @@ mod tests {
     fn validation() {
         assert_eq!(validate(&good()).unwrap().tasks.len(), 1);
         assert!(validate(&json!({"title": "t"})).is_err());
-        assert!(validate(&json!({"title": "t", "summary": "", "tasks": [{"title": "x", "due_date": "demain"}]})).is_err());
+        assert!(validate(&json!({"title": "t", "summary": "", "tasks": [{"title": "x", "due_date": "demain"}]})).is_ok(), "bad date dropped later by valid_date");
         assert!(validate(&json!({"title": "t", "summary": "", "tasks": [{"title": "x", "priority": 9}]})).is_err());
         assert!(validate(&json!({"title": "t", "summary": "", "tasks": [{"title": "x", "due_date": null, "planned_date": null}]})).is_ok());
     }

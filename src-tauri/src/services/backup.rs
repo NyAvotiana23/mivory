@@ -182,7 +182,7 @@ pub async fn finish_restore(state: &AppState) -> AppResult<()> {
         for i in 0..ar.len() {
             let mut f = ar.by_index(i).map_err(zerr)?;
             // Uniquement le nom de fichier : pas de traversee de dossiers depuis le zip.
-            let Some(name) = f.name().strip_prefix("audio/").and_then(|n| Path::new(n).file_name().map(|x| x.to_owned())) else { continue };
+            let Some(name) = f.name().map_err(zerr)?.strip_prefix("audio/").and_then(|n| Path::new(n).file_name().map(|x| x.to_owned())) else { continue };
             std::io::copy(&mut f, &mut fs::File::create(d.join(name))?)?;
         }
         Ok(())
