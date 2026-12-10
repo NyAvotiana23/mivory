@@ -37,5 +37,5 @@ jobs:
           includeUpdaterJson: true
           # F-DIST-01 : installeur publie sous le nom mivory-setup-x.y.z.exe.
           assetNamePattern: mivory-setup-[version][ext]
-          # createUpdaterArtifacts est false dans tauri.conf.json tant qu'aucune cle n'existe ; on l'active ici.
-          args: --config "{\"bundle\":{\"createUpdaterArtifacts\":true}}"
+          # ponytail: pas de cle de signature (F-DIST-05), donc pas d'artefacts updater. Une fois la cle dans
+          # les secrets, ajouter : args: --config "{\"bundle\":{\"createUpdaterArtifacts\":true}}"

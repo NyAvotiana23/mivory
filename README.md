@@ -27,9 +27,8 @@ npm run tauri build      # produit l'installeur NSIS (installation par utilisate
 
 ## Mises à jour
 
-L'updater lit `https://github.com/OWNER/mivory/releases/latest/download/latest.json`.
-Avant la première publication : remplacer `OWNER` (propriétaire du dépôt GitHub) dans `desktop/tauri.conf.json`,
-générer une clé avec `npx tauri signer generate` et renseigner `pubkey`. La clé privée va dans le secret GitHub `TAURI_SIGNING_PRIVATE_KEY`.
+L'updater lit `https://github.com/NyAvotiana23/mivory/releases/latest/download/latest.json`.
+Pour activer les mises à jour automatiques : générer une clé avec `npx tauri signer generate` et renseigner `pubkey`. La clé privée va dans le secret GitHub `TAURI_SIGNING_PRIVATE_KEY`.
 
 ## Installation (utilisateur)
 
@@ -87,7 +86,7 @@ Une seule fois :
 npx tauri signer generate -w ~/.tauri/mivory.key     # génère la clé de signature des mises à jour
 ```
 
-1. Coller la clé **publique** dans `plugins.updater.pubkey` de `desktop/tauri.conf.json` et remplacer `OWNER` dans `endpoints`.
+1. Coller la clé **publique** dans `plugins.updater.pubkey` de `desktop/tauri.conf.json`.
 2. Dans GitHub → Settings → Secrets : `TAURI_SIGNING_PRIVATE_KEY` (contenu du fichier `.key`) et `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. La clé privée ne va jamais dans le dépôt.
 
 À chaque version : mettre à jour `version` (`package.json`, `desktop/Cargo.toml`, `desktop/tauri.conf.json`), puis

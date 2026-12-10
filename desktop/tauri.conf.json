@@ -37,7 +37,7 @@
   "plugins": {
     "updater": {
       "pubkey": "",
-      "endpoints": ["https://github.com/OWNER/mivory/releases/latest/download/latest.json"]
+      "endpoints": ["https://github.com/NyAvotiana23/mivory/releases/latest/download/latest.json"]
     }
   }
 }

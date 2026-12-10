@@ -33,7 +33,7 @@ B1 à B4 résolus le 2026-10-22 : Build Tools réparés, `cargo check --all-targ
 
 | Réf. PRD | Écart | Proposition |
 |---|---|---|
-| F-DIST-05 | Updater inactif : `plugins.updater.pubkey` vide, `OWNER` à remplacer dans l'endpoint, `createUpdaterArtifacts=false`. | `npx tauri signer generate`, clé privée dans GitHub Secrets, mise à jour de `tauri.conf.json`. |
+| F-DIST-05 | Updater inactif : `plugins.updater.pubkey` vide, `createUpdaterArtifacts=false`. | `npx tauri signer generate`, clé privée dans GitHub Secrets, mise à jour de `tauri.conf.json`. |
 | F-AI-14 | Le dictionnaire n'est pas injecté dans le STT `hf_asr` : l'API n'a pas de paramètre `prompt`. Il l'est pour le STT compatible OpenAI et pour le LLM. | Limite de l'API, à documenter. |
 | 9.7 / D15 | Modèles LLM provisoires : `Qwen/Qwen2.5-72B-Instruct` (défaut) et `meta-llama/Llama-3.3-70B-Instruct` (secours). | Lancer `cargo run --bin llm-bench -- --profiles …` sur les 30 notes de `tests/fixtures/bench/notes.jsonl`. |
 | 8.2 | Pas de tauri-specta : les types TS de `src/lib/api.ts` sont écrits à la main. | Risque de dérive Rust ↔ TS, à surveiller. |
