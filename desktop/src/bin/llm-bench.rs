@@ -2,9 +2,9 @@
 //! `cargo run --bin llm-bench -- --profiles llm-default,llm-backup [--db <fichier>] [--fixtures <jsonl>] [--out rapport.md]`
 //! Lit les profils dans la base de l'application, rejoue les notes de `tests/fixtures/bench/notes.jsonl`
 //! (date de reference fixe : mercredi 2026-10-21 09:00 +03:00) et ecrit un rapport Markdown.
-use ai_note_lib::ai::schema::{validate, ANALYSIS_SCHEMA};
-use ai_note_lib::ai::{registry, LlmRequest};
-use ai_note_lib::ai::pipeline::{build_user_message, PromptCtx, DEFAULT_PROMPT};
+use mivory_lib::ai::schema::{validate, ANALYSIS_SCHEMA};
+use mivory_lib::ai::{registry, LlmRequest};
+use mivory_lib::ai::pipeline::{build_user_message, PromptCtx, DEFAULT_PROMPT};
 use chrono::DateTime;
 use serde::Deserialize;
 use std::path::PathBuf;
@@ -65,7 +65,7 @@ async fn main() {
         std::process::exit(2);
     }
     let db_path = arg("--db").map(PathBuf::from).unwrap_or_else(|| {
-        PathBuf::from(std::env::var("APPDATA").unwrap_or_default()).join("ai-note").join("data").join("ai-note.db")
+        PathBuf::from(std::env::var("APPDATA").unwrap_or_default()).join("mivory").join("data").join("mivory.db")
     });
     let fx_path = arg("--fixtures").unwrap_or_else(|| concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/bench/notes.jsonl").into());
     let limit: usize = arg("--limit").and_then(|l| l.parse().ok()).unwrap_or(usize::MAX);
@@ -76,7 +76,7 @@ async fn main() {
         .map(|l| serde_json::from_str(l).expect("bad fixture line"))
         .take(limit)
         .collect();
-    let db = ai_note_lib::db::pool::connect(&db_path).await.expect("cannot open database");
+    let db = mivory_lib::db::pool::connect(&db_path).await.expect("cannot open database");
     let now = DateTime::parse_from_rfc3339("2026-10-21T09:00:00+03:00").unwrap();
     let system = DEFAULT_PROMPT.to_string(); // prompt d'origine embarque
 

@@ -118,7 +118,7 @@ fn os_toast(app: &AppHandle, body: &str) {
     if st.cli.safe_mode || !st.settings.flag("notifications.toasts") || in_dnd(&st) {
         return;
     }
-    if let Err(e) = app.notification().builder().title("ai-note").body(body).show() {
+    if let Err(e) = app.notification().builder().title("Mivory").body(body).show() {
         tracing::warn!("os toast failed: {e}");
     }
 }
@@ -543,7 +543,7 @@ mod tests {
     #[tokio::test]
     async fn recovers_orphan_part_into_saved_note() {
         let db = crate::db::pool::connect_memory().await.unwrap();
-        let dir = std::env::temp_dir().join(format!("ainote-rec-{}", std::process::id())).join("2026").join("01");
+        let dir = std::env::temp_dir().join(format!("mivory-rec-{}", std::process::id())).join("2026").join("01");
         std::fs::create_dir_all(&dir).unwrap();
         let note_id = new_id();
         let part = dir.join(format!("{note_id}.pcm.part"));

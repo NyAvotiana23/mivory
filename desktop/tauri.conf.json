@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "ai-note",
+  "productName": "Mivory",
   "version": "0.1.0",
-  "identifier": "com.ainote.app",
+  "identifier": "com.mivory.app",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -12,15 +12,15 @@
   "app": {
     "withGlobalTauri": false,
     "windows": [
-      { "label": "main", "title": "ai-note", "url": "index.html", "width": 1200, "height": 800, "minWidth": 800, "minHeight": 560, "visible": false },
-      { "label": "widget", "title": "ai-note widget", "url": "index.html", "width": 320, "height": 400, "transparent": true, "decorations": false, "alwaysOnTop": true, "skipTaskbar": true, "resizable": false, "focus": false, "visible": false, "shadow": false },
+      { "label": "main", "title": "Mivory", "url": "index.html", "width": 1200, "height": 800, "minWidth": 800, "minHeight": 560, "visible": false },
+      { "label": "widget", "title": "Mivory widget", "url": "index.html", "width": 320, "height": 400, "transparent": true, "decorations": false, "alwaysOnTop": true, "skipTaskbar": true, "resizable": false, "focus": false, "visible": false, "shadow": false },
       { "label": "quick-note", "title": "Nouvelle note", "url": "index.html", "width": 560, "height": 320, "center": true, "decorations": false, "alwaysOnTop": true, "skipTaskbar": true, "resizable": false, "visible": false },
-      { "label": "rec-banner", "title": "ai-note REC", "url": "index.html", "width": 400, "height": 28, "transparent": true, "decorations": false, "alwaysOnTop": true, "skipTaskbar": true, "resizable": false, "focus": false, "visible": false, "shadow": false }
+      { "label": "rec-banner", "title": "Mivory REC", "url": "index.html", "width": 400, "height": 28, "transparent": true, "decorations": false, "alwaysOnTop": true, "skipTaskbar": true, "resizable": false, "focus": false, "visible": false, "shadow": false }
     ],
     "security": {
       "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: http://asset.localhost; media-src 'self' blob: asset: http://asset.localhost; connect-src ipc: http://ipc.localhost asset: http://asset.localhost; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
       "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: http://asset.localhost; media-src 'self' blob: asset: http://asset.localhost; connect-src ipc: http://ipc.localhost asset: http://asset.localhost ws://localhost:1420 http://localhost:1420; font-src 'self' data:",
-      "assetProtocol": { "enable": true, "scope": ["$DATA/ai-note/audio/**", "$RESOURCE/**"] }
+      "assetProtocol": { "enable": true, "scope": ["$DATA/mivory/audio/**", "$RESOURCE/**"] }
     }
   },
   "bundle": {
@@ -37,7 +37,7 @@
   "plugins": {
     "updater": {
       "pubkey": "",
-      "endpoints": ["https://github.com/OWNER/ai-note/releases/latest/download/latest.json"]
+      "endpoints": ["https://github.com/OWNER/mivory/releases/latest/download/latest.json"]
     }
   }
 }

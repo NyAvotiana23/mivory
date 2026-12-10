@@ -27,7 +27,7 @@ export function PrivacyPanel() {
     { what: t("ai.privacy.audio"), where: `${host(stt?.base_url, stt ? t("ai.privacy.providerDefault") : "—")} (${stt?.model ?? "—"})`, tone: "amber" },
     { what: t("ai.privacy.text"), where: `${host(llm?.base_url, llm?.kind === "anthropic" ? "api.anthropic.com" : "—")} (${llm?.model ?? "—"})`, tone: "amber" },
     { what: t("ai.privacy.digest"), where: smtp || "—", tone: "amber" },
-    { what: t("ai.privacy.notes"), where: t("ai.privacy.local", { dir: info?.data_dir ?? "%APPDATA%\\ai-note" }), tone: "green" },
+    { what: t("ai.privacy.notes"), where: t("ai.privacy.local", { dir: info?.data_dir ?? "%APPDATA%\\mivory" }), tone: "green" },
     { what: t("ai.privacy.keys"), where: t("ai.privacy.keysWhere"), tone: "green" },
   ];
 

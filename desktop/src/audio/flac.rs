@@ -166,7 +166,7 @@ mod tests {
         let mut rs = Resample16k::new(16_000).unwrap();
         let s = sine(16_000, 1);
         assert_eq!(rs.push(&s).len(), s.len());
-        let dir = std::env::temp_dir().join(format!("ainote-flac-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mivory-flac-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let pcm_path = dir.join("a.pcm.part");
         let bytes: Vec<u8> = s.iter().flat_map(|&x| to_i16(x).to_le_bytes()).collect();

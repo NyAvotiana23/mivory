@@ -1,4 +1,4 @@
-# ai-note — Reste à faire
+# Mivory — Reste à faire
 
 État au 2026-11-12 (branche `feat/mcp-server`). Référence : `PRD.md` v0.4.
 
@@ -45,7 +45,7 @@ B1 à B4 résolus le 2026-10-22 : Build Tools réparés, `cargo check --all-targ
 - F-TASK-04 : bouton « Annuler » dans le toast de suppression de tâche (`deleteTask` dans `features/tasks/hooks.ts`).
 - Tray et toasts du planificateur traduits selon `app.ui_language` (`desktop/src/i18n.rs`) ; le menu se retraduit quand le réglage change.
 - F-AUD-03 / S1 : le dossier audio effectif est ajouté au scope asset au démarrage et après un déplacement.
-- F-DIST-01 : `assetNamePattern: ai-note-setup-[version][ext]` dans `release.yml`.
+- F-DIST-01 : `assetNamePattern: mivory-setup-[version][ext]` dans `release.yml`.
 - Recherche de tâches et calque « Terminées » du planning filtrés en SQL (`TaskFilters.query`, `completed_from`, `completed_to`).
 - Déplacement du dossier audio refusé pendant un enregistrement.
 - Restauration d'une version de note : attend la sauvegarde automatique en cours.
@@ -97,9 +97,9 @@ B1 à B4 résolus le 2026-10-22 : Build Tools réparés, `cargo check --all-targ
 
 | # | Point | Gravité | Action |
 |---|---|---|---|
-| S1 | Scope asset : seul le dossier audio est servi (`$DATA/ai-note/audio/**` + ajout dynamique du dossier effectif). | Fait | — |
+| S1 | Scope asset : seul le dossier audio est servi (`$DATA/mivory/audio/**` + ajout dynamique du dossier effectif). | Fait | — |
 | S2 | Une capability par fenêtre : `main` complète, `widget` / `quick-note` / `rec-banner` minimales. `dialog:default` retiré. | Fait | — |
-| S3 | Les chemins viennent d'un dialogue ouvert côté Rust (`system/dialog.rs`) et sont à usage unique (`AppState.picked`). Les 7 commandes concernées refusent tout autre chemin. La restauration ne lit du zip que `manifest.json`, `ai-note.db` et le nom de fichier des entrées `audio/`. | Fait | — |
+| S3 | Les chemins viennent d'un dialogue ouvert côté Rust (`system/dialog.rs`) et sont à usage unique (`AppState.picked`). Les 7 commandes concernées refusent tout autre chemin. La restauration ne lit du zip que `manifest.json`, `mivory.db` et le nom de fichier des entrées `audio/`. | Fait | — |
 | S4 | CSP : `style-src 'unsafe-inline'`, requis par TipTap et FullCalendar. Le reste est strict (`script-src 'self'`, `object-src 'none'`). | Faible | Accepté. |
 | S5 | `mail/render.rs` : titres, sous-titres et date passent par `esc`, les couleurs par `safe_color`. | Vérifié | — |
 | S6 | `settings_export` et les sauvegardes ne contiennent que la table des paramètres ; les secrets restent dans le Gestionnaire d'identifiants. | Vérifié | — |

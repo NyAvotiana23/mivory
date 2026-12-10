@@ -87,9 +87,9 @@ fn short_date(iso: &str, en: bool) -> String {
 
 pub fn subject(d: NaiveDate, count: i64, en: bool) -> String {
     if en {
-        format!("ai-note — Your day, {} ({} task{})", long_date(d, true), count, if count == 1 { "" } else { "s" })
+        format!("Mivory — Your day, {} ({} task{})", long_date(d, true), count, if count == 1 { "" } else { "s" })
     } else {
-        format!("ai-note — Ta journée du {} ({} tâche{})", long_date(d, false), count, if count > 1 { "s" } else { "" })
+        format!("Mivory — Ta journée du {} ({} tâche{})", long_date(d, false), count, if count > 1 { "s" } else { "" })
     }
 }
 
@@ -181,7 +181,7 @@ pub fn render(d: &DigestData) -> Rendered {
 <body style=\"margin:0;padding:0;background:#f4f4f5;\">\
 <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f4f4f5;\"><tr><td align=\"center\" style=\"padding:24px 12px;\">\
 <table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:100%;max-width:600px;background:#ffffff;border:1px solid #e4e4e7;border-radius:12px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#18181b;\">\
-<tr><td style=\"padding:24px 28px 8px 28px;\"><div style=\"font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4f46e5;\">ai-note</div>\
+<tr><td style=\"padding:24px 28px 8px 28px;\"><div style=\"font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4f46e5;\">Mivory</div>\
 <div style=\"font-size:22px;font-weight:600;margin-top:6px;\">{}</div>\
 <div style=\"font-size:14px;color:#52525b;margin-top:4px;\">{}</div></td></tr>",
         if en { "en" } else { "fr" },
@@ -221,7 +221,7 @@ pub fn render(d: &DigestData) -> Rendered {
     }
     html.push_str(&format!(
         "<tr><td style=\"padding:24px 28px;font-size:11px;color:#a1a1aa;\">{}</td></tr></table></td></tr></table></body></html>",
-        if en { "Sent by ai-note. Change this digest in Settings → Notifications." } else { "Envoyé par ai-note. Réglages : Paramètres → Notifications." }
+        if en { "Sent by Mivory. Change this digest in Settings → Notifications." } else { "Envoyé par Mivory. Réglages : Paramètres → Notifications." }
     ));
 
     let mut text = format!("{}\n{}\n", subject, "=".repeat(subject.chars().count().min(60)));
@@ -254,9 +254,9 @@ mod tests {
     #[test]
     fn french_subject() {
         let day = NaiveDate::from_ymd_opt(2026, 10, 21).unwrap();
-        assert_eq!(subject(day, 5, false), "ai-note — Ta journée du mercredi 21 octobre 2026 (5 tâches)");
+        assert_eq!(subject(day, 5, false), "Mivory — Ta journée du mercredi 21 octobre 2026 (5 tâches)");
         assert!(subject(day, 1, false).ends_with("(1 tâche)"));
-        assert_eq!(subject(day, 2, true), "ai-note — Your day, Wednesday 21 October 2026 (2 tasks)");
+        assert_eq!(subject(day, 2, true), "Mivory — Your day, Wednesday 21 October 2026 (2 tasks)");
     }
 
     #[test]

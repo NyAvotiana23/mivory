@@ -57,7 +57,7 @@ pub fn normalize(combo: &str) -> Result<String, String> {
     Ok(s)
 }
 
-/// Normalise et refuse les combinaisons reservees ou deja prises par un autre raccourci d'ai-note.
+/// Normalise et refuse les combinaisons reservees ou deja prises par un autre raccourci de Mivory.
 pub fn validate(combo: &str, key: Option<&str>, get: impl Fn(&str) -> String) -> Result<String, String> {
     let norm = normalize(combo)?;
     if RESERVED.iter().any(|r| r.eq_ignore_ascii_case(&norm)) {
@@ -65,7 +65,7 @@ pub fn validate(combo: &str, key: Option<&str>, get: impl Fn(&str) -> String) ->
     }
     for other in KEYS.iter().filter(|k| Some(**k) != key) {
         if normalize(&get(other)).is_ok_and(|n| n.eq_ignore_ascii_case(&norm)) {
-            return Err(format!("{norm} est déjà utilisé par un autre raccourci d'ai-note."));
+            return Err(format!("{norm} est déjà utilisé par un autre raccourci de Mivory."));
         }
     }
     Ok(norm)

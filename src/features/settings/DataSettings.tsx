@@ -42,7 +42,7 @@ export function DataSection() {
   const zipBackup = () =>
     run("zip", async () => {
       const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-      const path = await api.dialog.save(`ai-note-backup-${stamp}.zip`, { name: "ZIP", extensions: ["zip"] });
+      const path = await api.dialog.save(`mivory-backup-${stamp}.zip`, { name: "ZIP", extensions: ["zip"] });
       if (!path) return;
       await api.data.backupCreate(path, includeAudio);
       toast("success", t("settings.data.zipDone"));

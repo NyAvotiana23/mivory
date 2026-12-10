@@ -30,12 +30,12 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: ai-note ${{ github.ref_name }}
+          releaseName: Mivory ${{ github.ref_name }}
           releaseBody: "Installeur Windows (NSIS). Voir le README pour l'avertissement SmartScreen."
           releaseDraft: false
           prerelease: false
           includeUpdaterJson: true
-          # F-DIST-01 : installeur publie sous le nom ai-note-setup-x.y.z.exe.
-          assetNamePattern: ai-note-setup-[version][ext]
+          # F-DIST-01 : installeur publie sous le nom mivory-setup-x.y.z.exe.
+          assetNamePattern: mivory-setup-[version][ext]
           # createUpdaterArtifacts est false dans tauri.conf.json tant qu'aucune cle n'existe ; on l'active ici.
           args: --config "{\"bundle\":{\"createUpdaterArtifacts\":true}}"

@@ -65,7 +65,7 @@ pub static REGISTRY: LazyLock<Vec<SettingDef>> = LazyLock::new(|| {
         // Profil STT par langue forcee : {"mg": "stt-mg"} (PRD 9.1)
         d("ai.stt_profile_by_lang", "ai", Object, json!({})),
         d("ai.analysis_language", "ai", Enum { values: vec!["fr", "en", "mg", "same_as_note"] }, json!("fr")),
-        // Audio ("" = dossier par defaut %APPDATA%\ai-note\audio)
+        // Audio ("" = dossier par defaut %APPDATA%\mivory\audio)
         d("audio.dir", "audio", Str, json!("")),
         d("audio.low_disk_threshold_gb", "audio", Int { min: 0, max: 10_000 }, json!(2)),
         // Notifications / recapitulatif

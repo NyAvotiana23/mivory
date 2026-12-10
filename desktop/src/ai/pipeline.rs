@@ -549,7 +549,7 @@ mod tests {
 
     #[test]
     fn prompt_falls_back_to_default() {
-        let dir = std::env::temp_dir().join(format!("ainote-prompt-{}", crate::db::new_id()));
+        let dir = std::env::temp_dir().join(format!("mivory-prompt-{}", crate::db::new_id()));
         std::fs::create_dir_all(&dir).unwrap();
         assert_eq!(load_prompt(&dir), DEFAULT_PROMPT);
         std::fs::write(prompt_path(&dir), "custom").unwrap();

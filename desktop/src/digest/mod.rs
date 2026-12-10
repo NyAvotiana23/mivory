@@ -215,9 +215,9 @@ pub async fn send_test(state: &AppState) -> AppResult<String> {
     let cfg = SmtpConfig::load(state)?;
     let en = state.settings.get::<String>("app.ui_language") == "en";
     let (subject, body) = if en {
-        ("ai-note — Test e-mail", "Your e-mail settings work. You will receive your daily digest here.")
+        ("Mivory — Test e-mail", "Your e-mail settings work. You will receive your daily digest here.")
     } else {
-        ("ai-note — E-mail de test", "Tes réglages e-mail fonctionnent. Tu recevras ton récapitulatif quotidien ici.")
+        ("Mivory — E-mail de test", "Tes réglages e-mail fonctionnent. Tu recevras ton récapitulatif quotidien ici.")
     };
     let html = format!("<p style=\"font-family:Segoe UI,Arial,sans-serif;font-size:14px;\">{body}</p>");
     smtp::send(&cfg, &to, subject, &html, body).await?;
@@ -244,7 +244,7 @@ mod tests {
     async fn state() -> AppState {
         let db = connect_memory().await.unwrap();
         let settings = SettingsStore::load(db.clone()).await.unwrap();
-        let paths = AppPaths::from_root(std::env::temp_dir().join("ai-note-test"), std::env::temp_dir().join("ai-note-test-logs"));
+        let paths = AppPaths::from_root(std::env::temp_dir().join("mivory-test"), std::env::temp_dir().join("mivory-test-logs"));
         AppState { picked: Default::default(), recorder: Default::default(), db, settings, paths, cli: Cli::default(), job_notify: Arc::new(tokio::sync::Notify::new()) }
     }
 

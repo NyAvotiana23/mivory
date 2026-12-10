@@ -83,7 +83,7 @@ async fn process(app: &AppHandle, state: &AppState, job: Job) {
 fn notify(app: &AppHandle, state: &AppState, kind: &str, message: &str, note_id: &str) {
     let _ = app.emit("toast://show", json!({ "kind": kind, "message": message, "note_id": note_id }));
     if state.settings.flag("notifications.toasts") && !in_dnd(state, Local::now().time()) {
-        let _ = app.notification().builder().title("ai-note").body(message).show();
+        let _ = app.notification().builder().title("Mivory").body(message).show();
     }
 }
 

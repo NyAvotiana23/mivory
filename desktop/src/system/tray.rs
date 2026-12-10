@@ -41,7 +41,7 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
 
     let tray = TrayIconBuilder::with_id("main")
         .icon(icon(false))
-        .tooltip("ai-note")
+        .tooltip("Mivory")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id().as_ref() {
@@ -91,7 +91,7 @@ pub fn set_tray_recording(app: &AppHandle, recording: bool, elapsed_ms: u64) {
     }
     let secs = if recording { elapsed_ms / 1000 } else { u64::MAX - 1 };
     if h.last_secs.swap(secs, Ordering::Relaxed) != secs {
-        let tip = if recording { tooltip(i18n::is_en(&app.state::<AppState>()), elapsed_ms) } else { "ai-note".to_string() };
+        let tip = if recording { tooltip(i18n::is_en(&app.state::<AppState>()), elapsed_ms) } else { "Mivory".to_string() };
         let _ = h.tray.set_tooltip(Some(tip));
     }
 }

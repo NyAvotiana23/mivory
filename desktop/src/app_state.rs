@@ -23,7 +23,7 @@ pub struct AppPaths {
 impl AppPaths {
     pub fn resolve(cli: &Cli) -> Self {
         let env_dir = |var: &str| {
-            std::env::var_os(var).map(PathBuf::from).unwrap_or_else(std::env::temp_dir).join("ai-note")
+            std::env::var_os(var).map(PathBuf::from).unwrap_or_else(std::env::temp_dir).join("mivory")
         };
         let (root, logs) = match &cli.data_dir {
             Some(d) => (d.clone(), d.join("logs")),
@@ -35,7 +35,7 @@ impl AppPaths {
     pub fn from_root(root: PathBuf, logs: PathBuf) -> Self {
         let data = root.join("data");
         Self {
-            db_file: data.join("ai-note.db"),
+            db_file: data.join("mivory.db"),
             backups: root.join("backups"),
             audio: root.join("audio"),
             prompts: root.join("prompts"),

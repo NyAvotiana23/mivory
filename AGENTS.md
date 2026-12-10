@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Project
 
-**ai-note**: a Windows desktop app (Tauri 2 + React 19). It captures a voice or text note in one keystroke, transcribes it (STT), analyzes it with an LLM, and creates tasks automatically. It also has projects, a kanban board, a planning calendar, a daily e-mail digest, an audio library, and backups.
+**Mivory**: a Windows desktop app (Tauri 2 + React 19). It captures a voice or text note in one keystroke, transcribes it (STT), analyzes it with an LLM, and creates tasks automatically. It also has projects, a kanban board, a planning calendar, a daily e-mail digest, an audio library, and backups.
 
 - Spec: `PRD.md` (v0.4). Requirement IDs (`F-CAP-05`, `L-07`, `D15`…) come from it. Cite them in comments when code implements one.
 - Status and open work: `RESTE_A_FAIRE.md`. Read it before starting. **The Rust backend has never been compiled or tested** (MSVC Build Tools incomplete on the dev machine). Frontend type checks, builds, and passes its tests.
@@ -87,7 +87,7 @@ desktop/                     Rust crate (Cargo requires the inner src/)
 
 ## Security rules (non-negotiable)
 
-- Secrets (HF token, SMTP password, API keys) live only in Windows Credential Manager via `keyring` (`src/secrets.rs`, service `ai-note`). Never put them in the DB, settings exports, backups, logs, or the repo.
+- Secrets (HF token, SMTP password, API keys) live only in Windows Credential Manager via `keyring` (`src/secrets.rs`, service `mivory`). Never put them in the DB, settings exports, backups, logs, or the repo.
 - Logs never contain note text, transcripts, or audio (L-07). Do not log `content`, `transcript`, or `text` fields.
 - AI providers: HTTPS required. Plain HTTP only for `localhost` / `127.0.0.1`.
 - File paths from the frontend: accept only paths chosen through `plugin-dialog`. Validate zip entries on restore (no `..`, no zip-slip).

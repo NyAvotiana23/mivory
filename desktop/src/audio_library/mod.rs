@@ -342,7 +342,7 @@ mod tests {
 
     #[test]
     fn dataset_folder_skips_missing_files() {
-        let tmp = std::env::temp_dir().join(format!("ai-note-ds-{}", crate::db::new_id()));
+        let tmp = std::env::temp_dir().join(format!("mivory-ds-{}", crate::db::new_id()));
         let audio = tmp.join("audio");
         fs::create_dir_all(&audio).unwrap();
         fs::write(audio.join("a.flac"), b"flac").unwrap();

@@ -29,8 +29,8 @@ pub fn is_en(state: &AppState) -> bool {
 pub fn text(en: bool, m: Msg) -> &'static str {
     use Msg::*;
     match (m, en) {
-        (TrayOpen, false) => "Ouvrir ai-note",
-        (TrayOpen, true) => "Open ai-note",
+        (TrayOpen, false) => "Ouvrir Mivory",
+        (TrayOpen, true) => "Open Mivory",
         (TrayVoiceStart, false) => "Démarrer une note vocale",
         (TrayVoiceStart, true) => "Start a voice note",
         (TrayVoiceStop, false) => "Arrêter la note vocale",

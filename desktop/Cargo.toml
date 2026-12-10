@@ -1,13 +1,13 @@
 [package]
-name = "ai-note"
+name = "mivory"
 version = "0.1.0"
-description = "ai-note: capture vocale, transcription et planification assistees par IA"
+description = "Mivory: capture vocale, transcription et planification assistees par IA"
 license = "MIT"
 edition = "2021"
-default-run = "ai-note"
+default-run = "mivory"
 
 [lib]
-name = "ai_note_lib"
+name = "mivory_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

@@ -20,7 +20,7 @@ function Wordmark() {
   return (
     <div className="flex h-8 items-center gap-2 px-2.5 text-[15px] font-medium text-ink">
       <span aria-hidden className="size-2.5 rounded-full bg-red-600 ring-2 ring-red-600/15" />
-      ai-note
+      Mivory
     </div>
   );
 }

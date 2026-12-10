@@ -42,7 +42,7 @@ struct LogGuard(#[allow(dead_code)] tracing_appender::non_blocking::WorkerGuard)
 fn init_logging(dir: &Path, level: Option<&str>) -> Option<LogGuard> {
     let appender = RollingBuilder::new()
         .rotation(Rotation::DAILY)
-        .filename_prefix("ai-note")
+        .filename_prefix("mivory")
         .filename_suffix("log")
         .max_log_files(14)
         .build(dir)
@@ -77,7 +77,7 @@ pub fn run() {
             if let Some(guard) = init_logging(&paths.logs, cli.log_level.as_deref()) {
                 app.manage(guard);
             }
-            tracing::info!("ai-note {} starting (safe_mode={})", env!("CARGO_PKG_VERSION"), cli.safe_mode);
+            tracing::info!("Mivory {} starting (safe_mode={})", env!("CARGO_PKG_VERSION"), cli.safe_mode);
 
             // Restauration demandee depuis les parametres : installee avant d'ouvrir la base (F-SET-09).
             backup::apply_pending_restore(&paths);
@@ -246,5 +246,5 @@ pub fn run() {
             ai::commands::jobs_status,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running ai-note");
+        .expect("error while running Mivory");
 }

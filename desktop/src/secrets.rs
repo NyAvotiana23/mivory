@@ -1,8 +1,8 @@
-//! Secrets dans le Gestionnaire d'identifiants Windows (service `ai-note`).
+//! Secrets dans le Gestionnaire d'identifiants Windows (service `mivory`).
 //! Les valeurs ne sont jamais loggees ni renvoyees au frontend.
 use crate::error::{AppError, AppResult};
 
-const SERVICE: &str = "ai-note";
+const SERVICE: &str = "mivory";
 
 fn entry(key: &str) -> AppResult<keyring::Entry> {
     keyring::Entry::new(SERVICE, key).map_err(|e| AppError::Other(format!("keyring: {e}")))

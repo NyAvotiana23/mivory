@@ -190,7 +190,7 @@ export function AdvancedSection() {
   const { data: info } = useQuery(q.settings.runtime());
 
   const exportSettings = async () => {
-    const path = await api.dialog.save("ai-note-settings.json", { name: "JSON", extensions: ["json"] });
+    const path = await api.dialog.save("mivory-settings.json", { name: "JSON", extensions: ["json"] });
     if (!path) return;
     try {
       await api.settings.exportTo(path);

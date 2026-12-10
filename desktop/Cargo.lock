@@ -32,52 +32,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ai-note"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "axum",
- "base64 0.22.1",
- "chrono",
- "claxon",
- "cpal",
- "csv",
- "flacenc",
- "hex",
- "hound",
- "jsonschema",
- "keyring",
- "lettre",
- "reqwest 0.12.28",
- "rmcp",
- "rubato",
- "schemars 1.2.3",
- "serde",
- "serde_json",
- "sha2",
- "sqlx",
- "tauri",
- "tauri-build",
- "tauri-plugin-autostart",
- "tauri-plugin-dialog",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tauri-plugin-process",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "uuid",
- "windows",
- "wiremock",
- "zip 9.0.5",
-]
-
-[[package]]
 name = "alloc-no-stdlib"
 version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3067,6 +3021,52 @@ dependencies = [
  "libc",
  "wasi",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "mivory"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "claxon",
+ "cpal",
+ "csv",
+ "flacenc",
+ "hex",
+ "hound",
+ "jsonschema",
+ "keyring",
+ "lettre",
+ "reqwest 0.12.28",
+ "rmcp",
+ "rubato",
+ "schemars 1.2.3",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-autostart",
+ "tauri-plugin-dialog",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tauri-plugin-process",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "uuid",
+ "windows",
+ "wiremock",
+ "zip 9.0.5",
 ]
 
 [[package]]

@@ -211,7 +211,7 @@ export function WidgetApp() {
     <div className="size-full p-1" style={{ opacity }} onContextMenu={openMenu}>
       <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-sunken text-ink shadow-lg">
         <div data-tauri-drag-region className="flex h-9 shrink-0 items-center justify-between pr-1.5 pl-3">
-          <span className="pointer-events-none text-xs font-medium text-ink-3">ai-note</span>
+          <span className="pointer-events-none text-xs font-medium text-ink-3">Mivory</span>
           <div className="flex">
             <IconButton label={t("widget.menu")} onClick={() => setMenu({ x: 130, y: 36 })}>
               <MoreHorizontal className="size-4" aria-hidden />

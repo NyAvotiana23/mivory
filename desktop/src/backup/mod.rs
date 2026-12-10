@@ -32,7 +32,7 @@ pub async fn daily_db_backup(state: &AppState) -> AppResult<()> {
 
 pub async fn backup_now(state: &AppState) -> AppResult<String> {
     std::fs::create_dir_all(&state.paths.backups)?;
-    let name = format!("ai-note-{}.db", chrono::Local::now().format("%Y%m%d-%H%M%S"));
+    let name = format!("mivory-{}.db", chrono::Local::now().format("%Y%m%d-%H%M%S"));
     let dest = state.paths.backups.join(&name);
     let sql = format!("VACUUM INTO '{}'", dest.to_string_lossy().replace('\'', "''"));
     sqlx::query(&sql).execute(&state.db).await?;
@@ -47,7 +47,7 @@ fn prune(dir: &Path, keep: usize) {
     let mut files: Vec<_> = rd
         .flatten()
         .map(|e| e.path())
-        .filter(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("ai-note-") && n.ends_with(".db")))
+        .filter(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("mivory-") && n.ends_with(".db")))
         .collect();
     files.sort(); // le nom contient la date : ordre chronologique
     let excess = files.len().saturating_sub(keep);
@@ -58,7 +58,7 @@ fn prune(dir: &Path, keep: usize) {
 
 // ---------------------------------------------------------------- zip complet + restauration
 
-const DB_ENTRY: &str = "ai-note.db";
+const DB_ENTRY: &str = "mivory.db";
 const MANIFEST: &str = "manifest.json";
 
 fn zerr(e: zip::result::ZipError) -> AppError {
@@ -88,7 +88,7 @@ pub async fn create_zip(state: &AppState, dest: &Path, include_audio: bool) -> A
         let deflate = SimpleFileOptions::default();
         let stored = deflate.compression_method(zip::CompressionMethod::Stored);
         zw.start_file(MANIFEST, deflate).map_err(zerr)?;
-        let manifest = json!({ "app": "ai-note", "version": env!("CARGO_PKG_VERSION"), "created_at": crate::db::now(), "include_audio": !audio.is_empty() });
+        let manifest = json!({ "app": "mivory", "version": env!("CARGO_PKG_VERSION"), "created_at": crate::db::now(), "include_audio": !audio.is_empty() });
         zw.write_all(manifest.to_string().as_bytes())?;
         zw.start_file("settings.json", deflate).map_err(zerr)?;
         zw.write_all(settings.as_bytes())?;
@@ -115,13 +115,13 @@ fn applying(paths: &AppPaths) -> PathBuf {
     paths.root.join("restore-applying.zip")
 }
 
-/// Valide le zip (manifeste ai-note + base) et le prepare pour le prochain demarrage.
+/// Valide le zip (manifeste Mivory + base) et le prepare pour le prochain demarrage.
 pub fn stage_restore(paths: &AppPaths, zip_path: &Path) -> AppResult<()> {
     let mut ar = zip::ZipArchive::new(fs::File::open(zip_path)?).map_err(zerr)?;
     let mut m = String::new();
     ar.by_name(MANIFEST).map_err(|_| AppError::invalid("sauvegarde invalide : manifest.json absent"))?.read_to_string(&mut m)?;
-    if serde_json::from_str::<serde_json::Value>(&m)?.get("app").and_then(|v| v.as_str()) != Some("ai-note") {
-        return Err(AppError::invalid("ce zip n'est pas une sauvegarde ai-note"));
+    if serde_json::from_str::<serde_json::Value>(&m)?.get("app").and_then(|v| v.as_str()) != Some("mivory") {
+        return Err(AppError::invalid("ce zip n'est pas une sauvegarde Mivory"));
     }
     let mut magic = [0u8; 15];
     ar.by_name(DB_ENTRY)
@@ -214,7 +214,7 @@ mod tests {
 
     #[test]
     fn stage_rejects_foreign_zip_and_apply_swaps_db() {
-        let root = std::env::temp_dir().join(format!("ai-note-bk-{}", crate::db::new_id()));
+        let root = std::env::temp_dir().join(format!("mivory-bk-{}", crate::db::new_id()));
         let paths = AppPaths::from_root(root.clone(), root.join("logs"));
         paths.create_all().unwrap();
 
@@ -231,10 +231,10 @@ mod tests {
         };
         let bad = mk("bad.zip", r#"{"app":"other"}"#, b"SQLite format 3\0xxxx");
         assert!(stage_restore(&paths, &bad).is_err());
-        let notdb = mk("notdb.zip", r#"{"app":"ai-note"}"#, b"garbage garbage garbage");
+        let notdb = mk("notdb.zip", r#"{"app":"mivory"}"#, b"garbage garbage garbage");
         assert!(stage_restore(&paths, &notdb).is_err());
 
-        let good = mk("good.zip", r#"{"app":"ai-note"}"#, b"SQLite format 3\0new-db-bytes");
+        let good = mk("good.zip", r#"{"app":"mivory"}"#, b"SQLite format 3\0new-db-bytes");
         fs::write(&paths.db_file, b"old").unwrap();
         stage_restore(&paths, &good).unwrap();
         assert!(apply_pending_restore(&paths));

@@ -226,7 +226,7 @@ function ExportDialog({ open: isOpen, onClose, filters, count }: { open: boolean
   const [busy, setBusy] = useState(false);
 
   const run = async () => {
-    const dest = asZip ? await api.dialog.save("ai-note-dataset.zip", { name: "ZIP", extensions: ["zip"] }) : await api.dialog.folder();
+    const dest = asZip ? await api.dialog.save("mivory-dataset.zip", { name: "ZIP", extensions: ["zip"] }) : await api.dialog.folder();
     if (!dest) return;
     setBusy(true);
     try {

@@ -17,8 +17,8 @@ export function McpSection() {
 
   const url = `http://127.0.0.1:${value<number>("mcp.port", 7878)}/mcp`;
   const auth = `Authorization: Bearer ${token ?? ""}`;
-  const claudeCode = `claude mcp add --transport http ai-note ${url} --header "${auth}"`;
-  const claudeDesktop = JSON.stringify({ mcpServers: { "ai-note": { command: "npx", args: ["-y", "mcp-remote", url, "--header", auth] } } }, null, 2);
+  const claudeCode = `claude mcp add --transport http mivory ${url} --header "${auth}"`;
+  const claudeDesktop = JSON.stringify({ mcpServers: { "mivory": { command: "npx", args: ["-y", "mcp-remote", url, "--header", auth] } } }, null, 2);
 
   const copy = (text: string) =>
     navigator.clipboard.writeText(text).then(

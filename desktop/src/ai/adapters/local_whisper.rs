@@ -62,8 +62,8 @@ impl SttProvider for LocalWhisper {
     async fn transcribe(&self, req: SttRequest) -> Result<Transcript, AiError> {
         let id = crate::db::new_id();
         let dir = std::env::temp_dir();
-        let script = TempFile(dir.join(format!("ai-note-whisper-{id}.py")));
-        let audio = TempFile(dir.join(format!("ai-note-whisper-{id}.flac")));
+        let script = TempFile(dir.join(format!("mivory-whisper-{id}.py")));
+        let audio = TempFile(dir.join(format!("mivory-whisper-{id}.flac")));
         let io = |e: std::io::Error| AiError::Config(format!("temp file: {}", e.kind()));
         tokio::fs::write(&script.0, SCRIPT).await.map_err(io)?;
         tokio::fs::write(&audio.0, &req.audio).await.map_err(io)?;

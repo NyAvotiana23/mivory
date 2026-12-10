@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permissions for the main ai-note window (full set)",
+  "description": "Permissions for the main Mivory window (full set)",
   "windows": ["main"],
   "permissions": [
     "core:default",

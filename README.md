@@ -1,4 +1,4 @@
-# ai-note
+# Mivory
 
 Application de bureau Windows (Tauri 2 + React) : capture vocale ou texte en une seconde, transcription et analyse IA, tâches créées automatiquement. Voir `PRD.md`.
 
@@ -27,30 +27,30 @@ npm run tauri build      # produit l'installeur NSIS (installation par utilisate
 
 ## Mises à jour
 
-L'updater lit `https://github.com/OWNER/ai-note/releases/latest/download/latest.json`.
+L'updater lit `https://github.com/OWNER/mivory/releases/latest/download/latest.json`.
 Avant la première publication : remplacer `OWNER` (propriétaire du dépôt GitHub) dans `desktop/tauri.conf.json`,
 générer une clé avec `npx tauri signer generate` et renseigner `pubkey`. La clé privée va dans le secret GitHub `TAURI_SIGNING_PRIVATE_KEY`.
 
 ## Installation (utilisateur)
 
-1. Télécharger `ai-note_x.y.z_x64-setup.exe` depuis les [Releases GitHub](../../releases) et le lancer. Aucun droit administrateur n'est demandé (installation par utilisateur) ; WebView2 s'installe automatiquement si besoin.
+1. Télécharger `mivory-setup-x.y.z.exe` depuis les [Releases GitHub](../../releases) et le lancer. Aucun droit administrateur n'est demandé (installation par utilisateur) ; WebView2 s'installe automatiquement si besoin.
 2. **SmartScreen** : l'exécutable n'est pas signé (Authenticode, P2). Si Windows affiche « Windows a protégé votre ordinateur » : cliquer sur **Informations complémentaires**, puis **Exécuter quand même**.
 3. Au premier lancement, un assistant guide la configuration (langues, micro, jeton Hugging Face, raccourcis, projet par défaut, e-mail).
 4. Mises à jour : **Paramètres → Général → Rechercher une mise à jour** (vérification aussi au démarrage), puis **Installer et redémarrer**. Sans clé de mise à jour configurée (voir plus bas), la vérification est simplement indisponible.
 
 ### Désinstallation
 
-Le désinstalleur propose la case **« Supprimer les données de l'application »**, **décochée par défaut** : les données sont donc conservées (équivalent de « Conserver mes données » coché). Cochée, elle supprime `%APPDATA%\ai-note` et `%LOCALAPPDATA%\ai-note` (voir `desktop/installer-hooks.nsh`). Un dossier audio déplacé hors de `%APPDATA%` n'est jamais supprimé.
+Le désinstalleur propose la case **« Supprimer les données de l'application »**, **décochée par défaut** : les données sont donc conservées (équivalent de « Conserver mes données » coché). Cochée, elle supprime `%APPDATA%\mivory` et `%LOCALAPPDATA%\mivory` (voir `desktop/installer-hooks.nsh`). Un dossier audio déplacé hors de `%APPDATA%` n'est jamais supprimé.
 
 ## Où vont mes données
 
 | Quoi | Où |
 |---|---|
-| Base SQLite, paramètres | `%APPDATA%\ai-note\data\` |
-| Audio (FLAC) | `%APPDATA%\ai-note\audio\` (déplaçable : Paramètres → Données) |
-| Sauvegardes (7 jours de base, `.zip` manuels) | `%APPDATA%\ai-note\backups\` |
-| Journaux (sans contenu de notes) | `%LOCALAPPDATA%\ai-note\logs\` |
-| Mots de passe et jetons (Hugging Face, SMTP) | Gestionnaire d'identifiants Windows, service `ai-note` — jamais dans les exports ni les sauvegardes |
+| Base SQLite, paramètres | `%APPDATA%\mivory\data\` |
+| Audio (FLAC) | `%APPDATA%\mivory\audio\` (déplaçable : Paramètres → Données) |
+| Sauvegardes (7 jours de base, `.zip` manuels) | `%APPDATA%\mivory\backups\` |
+| Journaux (sans contenu de notes) | `%LOCALAPPDATA%\mivory\logs\` |
+| Mots de passe et jetons (Hugging Face, SMTP) | Gestionnaire d'identifiants Windows, service `mivory` — jamais dans les exports ni les sauvegardes |
 
 `--data-dir <chemin>` remplace la racine. Réseau : l'audio part vers le fournisseur de transcription, le texte vers le fournisseur d'analyse, le récapitulatif vers votre serveur SMTP. Aucune télémétrie.
 
@@ -73,8 +73,8 @@ Sur la page d'une note, **Copier le prompt** met dans le presse-papiers les cons
 ## Récapitulatif quotidien par Gmail
 
 1. Activer la **validation en deux étapes** sur le compte Google.
-2. myaccount.google.com → Sécurité → **Mots de passe des applications** : en créer un pour « ai-note » (16 caractères).
-3. Dans ai-note : **Paramètres → Notifications → E-mail**, bouton **Gmail** (`smtp.gmail.com`, port 587, STARTTLS), saisir l'adresse Gmail, coller le mot de passe d'application, **Envoyer un e-mail de test**.
+2. myaccount.google.com → Sécurité → **Mots de passe des applications** : en créer un pour « Mivory » (16 caractères).
+3. Dans Mivory : **Paramètres → Notifications → E-mail**, bouton **Gmail** (`smtp.gmail.com`, port 587, STARTTLS), saisir l'adresse Gmail, coller le mot de passe d'application, **Envoyer un e-mail de test**.
 4. Régler l'heure (07:00 par défaut), les sections et les projets ; **Aperçu** et **Envoyer maintenant** pour vérifier.
 
 Le mot de passe normal du compte ne fonctionne pas.
@@ -84,7 +84,7 @@ Le mot de passe normal du compte ne fonctionne pas.
 Une seule fois :
 
 ```bash
-npx tauri signer generate -w ~/.tauri/ai-note.key     # génère la clé de signature des mises à jour
+npx tauri signer generate -w ~/.tauri/mivory.key     # génère la clé de signature des mises à jour
 ```
 
 1. Coller la clé **publique** dans `plugins.updater.pubkey` de `desktop/tauri.conf.json` et remplacer `OWNER` dans `endpoints`.

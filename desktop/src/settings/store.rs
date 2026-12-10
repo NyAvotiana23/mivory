@@ -178,13 +178,13 @@ impl SettingsStore {
             .collect();
         let flags: serde_json::Map<String, Value> =
             self.all_flags().into_iter().filter(|f| f.enabled != f.default).map(|f| (f.key.to_string(), json!(f.enabled))).collect();
-        json!({ "app": "ai-note", "version": 1, "settings": settings, "flags": flags })
+        json!({ "app": "mivory", "version": 1, "settings": settings, "flags": flags })
     }
 
     /// Retourne (appliques, ignores). Les valeurs invalides ou inconnues sont ignorees.
     pub async fn import(&self, data: &Value) -> AppResult<(usize, usize)> {
-        if data.get("app").and_then(Value::as_str) != Some("ai-note") {
-            return Err(AppError::invalid("not an ai-note settings file"));
+        if data.get("app").and_then(Value::as_str) != Some("mivory") {
+            return Err(AppError::invalid("not a Mivory settings file"));
         }
         let (mut ok, mut skipped) = (0, 0);
         if let Some(map) = data.get("settings").and_then(Value::as_object) {

@@ -51,7 +51,7 @@ async fn run(app: AppHandle) {
             let issues = audio_library::integrity_check(&state.db, &state.audio_dir()).await.unwrap_or_default();
             if !issues.is_empty() {
                 tracing::warn!("audio integrity: {} problem(s)", issues.len());
-                notify::toast(&app2, "ai-note", &i18n::text_n(i18n::is_en(&state), Msg::AudioIntegrity, issues.len()));
+                notify::toast(&app2, "Mivory", &i18n::text_n(i18n::is_en(&state), Msg::AudioIntegrity, issues.len()));
             }
         });
     }
@@ -77,14 +77,14 @@ async fn run(app: AppHandle) {
                 let _ = state.settings.set("digest.last_sent_date", serde_json::json!(today)).await;
             } else {
                 gave_up_on = today;
-                notify::toast(&app, "ai-note", i18n::text(i18n::is_en(&state), Msg::DigestFailed));
+                notify::toast(&app, "Mivory", i18n::text(i18n::is_en(&state), Msg::DigestFailed));
             }
         }
         startup = false;
 
         // F-NOTIF-01 : rappel des taches dont l'echeance (date + heure) tombe dans l'heure. Un rappel par echeance.
         match tasks::take_due_reminders(&state.db, Local::now().naive_local(), DUE_REMINDER_LEAD_MIN).await {
-            Ok(n) if n > 0 => notify::toast(&app, "ai-note", &i18n::text_n(i18n::is_en(&state), Msg::DueSoon, n)),
+            Ok(n) if n > 0 => notify::toast(&app, "Mivory", &i18n::text_n(i18n::is_en(&state), Msg::DueSoon, n)),
             Ok(_) => {}
             Err(e) => tracing::warn!("due reminders failed: {e}"),
         }
@@ -97,7 +97,7 @@ async fn run(app: AppHandle) {
             let gb: u64 = state.settings.get::<i64>("audio.low_disk_threshold_gb").max(0) as u64;
             let low = gb > 0 && audio_library::free_space(&state.audio_dir()).is_some_and(|f| f < gb * 1024 * 1024 * 1024);
             if low && !disk_warned {
-                notify::toast(&app, "ai-note", &i18n::text_n(i18n::is_en(&state), Msg::LowDisk, gb));
+                notify::toast(&app, "Mivory", &i18n::text_n(i18n::is_en(&state), Msg::LowDisk, gb));
             }
             disk_warned = low;
         }

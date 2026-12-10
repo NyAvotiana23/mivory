@@ -104,7 +104,7 @@
     "search": "Recherche",
     "note": "Note",
     "settings": "Paramètres",
-    "onboarding": "Bienvenue dans ai-note"
+    "onboarding": "Bienvenue dans Mivory"
   },
   "theme": {
     "system": "Système",
@@ -430,7 +430,7 @@
     },
     "update": {
       "title": "Mises à jour",
-      "hint": "ai-note vérifie les nouvelles versions publiées sur GitHub Releases.",
+      "hint": "Mivory vérifie les nouvelles versions publiées sur GitHub Releases.",
       "version": "Version installée : {{version}}",
       "check": "Rechercher une mise à jour",
       "checking": "Recherche en cours…",
@@ -519,7 +519,7 @@
       "passwordDelete": "Supprimer le mot de passe",
       "gmailHelpTitle": "Comment obtenir un mot de passe d'application Gmail ?",
       "gmailStep1": "Sur votre compte Google, activez la validation en deux étapes.",
-      "gmailStep2": "Sur myaccount.google.com → Sécurité → Mots de passe des applications, créez un mot de passe pour « ai-note » et copiez les 16 caractères.",
+      "gmailStep2": "Sur myaccount.google.com → Sécurité → Mots de passe des applications, créez un mot de passe pour « Mivory » et copiez les 16 caractères.",
       "gmailStep3": "Cliquez sur « Gmail » ci-dessus, saisissez votre adresse Gmail comme identifiant, puis collez le mot de passe d'application.",
       "gmailStep4": "Cliquez sur « Envoyer un e-mail de test ». Le mot de passe habituel du compte ne fonctionne pas.",
       "test": "Envoyer un e-mail de test",
@@ -602,7 +602,7 @@
       },
       "app_autostart": {
         "label": "Lancer au démarrage de Windows",
-        "hint": "ai-note démarre réduit dans la zone de notification."
+        "hint": "Mivory démarre réduit dans la zone de notification."
       },
       "widget_visible": {
         "label": "Afficher le widget"
@@ -665,7 +665,7 @@
         "label": "Raccourci : afficher/masquer le widget"
       },
       "hotkey_open_app": {
-        "label": "Raccourci : ouvrir ai-note"
+        "label": "Raccourci : ouvrir Mivory"
       },
       "audio_low_disk_threshold_gb": {
         "label": "Alerte d'espace disque (Go)",
@@ -799,7 +799,7 @@
     "exportChoose": "Choisir la destination…"
   },
   "onboarding": {
-    "welcome": "Bienvenue dans ai-note",
+    "welcome": "Bienvenue dans Mivory",
     "progress": "Progression de l'assistant",
     "done": "Terminé",
     "back": "Retour",
@@ -817,7 +817,7 @@
     },
     "ai": {
       "title": "Intelligence artificielle",
-      "intro": "ai-note utilise Hugging Face pour transcrire et analyser vos notes.",
+      "intro": "Mivory utilise Hugging Face pour transcrire et analyser vos notes.",
       "step1": "Créez un jeton sur",
       "step2": "Donnez-lui le droit « Make calls to Inference Providers », puis collez-le ci-dessous.",
       "token": "Jeton Hugging Face",
@@ -834,7 +834,7 @@
       "voice": "Démarrer / arrêter une note vocale",
       "text": "Nouvelle note texte",
       "widget": "Afficher / masquer le widget",
-      "app": "Ouvrir ai-note",
+      "app": "Ouvrir Mivory",
       "change": "Vous pourrez les modifier dans Paramètres → Capture et raccourcis."
     },
     "project": {
@@ -866,7 +866,7 @@
       "voice_toggle": "Démarrer / arrêter une note vocale",
       "text_note": "Note texte rapide",
       "toggle_widget": "Afficher / masquer le widget",
-      "open_app": "Ouvrir ai-note"
+      "open_app": "Ouvrir Mivory"
     },
     "change": "Modifier",
     "cancel": "Annuler",
@@ -910,7 +910,7 @@
     "language": "Langue de la note",
     "langAuto": "Auto",
     "textNote": "Note texte",
-    "openApp": "Ouvrir ai-note",
+    "openApp": "Ouvrir Mivory",
     "expand": "Agrandir le widget",
     "collapse": "Réduire le widget",
     "menu": "Menu du widget",

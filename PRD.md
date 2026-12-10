@@ -1,4 +1,4 @@
-# PRD — ai-note : planification assistée par IA (application de bureau Windows)
+# PRD — Mivory : planification assistée par IA (application de bureau Windows)
 
 | Champ | Valeur |
 |---|---|
@@ -6,7 +6,7 @@
 | Date | 2026-10-21 |
 | Statut | Choix structurants validés (section 18). Seul le modèle LLM reste à choisir, par banc d'essai pendant M2. |
 | Plateforme | Windows 10 (22H2) et Windows 11, x64. Application de bureau native. Pas de version web. |
-| Nom | **ai-note** |
+| Nom | **Mivory** |
 | Usage | Personnel, mais distribué sous forme d'installeur `.exe` installable sur d'autres postes Windows |
 | Périmètre de livraison | Périmètre 1.0 complet (toutes les fonctionnalités P0 et P1) |
 
@@ -18,12 +18,13 @@
 | 0.2 | Choix validés : Tauri (Rust + React). IA cloud via Hugging Face, couche fournisseurs générique et interchangeable. Projet par défaut obligatoire, pas de note « dispersée ». Système de paramètres et de feature flags. Raccourci bascule `Ctrl+Alt+N` configurable, indicateur d'enregistrement renforcé. Notes vocales et texte. Tâches IA ajoutées automatiquement. Langues FR / MG / EN. Audio conservé en permanence (bibliothèque audio, export de dataset). Un seul e-mail récapitulatif quotidien (07:00 par défaut, Gmail). Planning notes + tâches. Installeur pour d'autres postes. |
 | 0.3 | Nom de l'application : **ai-note**. Modèle LLM choisi par banc d'essai pendant M2. Analyse IA en français par défaut, langue choisie dans l'assistant de premier lancement. Le projet sélectionné dans le widget reste actif d'une note à l'autre. Dépôt GitHub public pour le code et les mises à jour. |
 | 0.4 | Projet par défaut nommé **ai-note**. Licence du dépôt public : **MIT**. |
+| 0.5 | Application renommée **Mivory** (identifiants techniques : `mivory`). |
 
 ---
 
 ## 1. Vision et résumé
 
-ai-note est une application de bureau Windows qui tourne en permanence en arrière-plan. Elle permet de **capturer une idée en une seconde**, par le raccourci `Ctrl+Alt+N` ou un clic sur un petit widget flottant, puis laisse l'IA faire le reste :
+Mivory est une application de bureau Windows qui tourne en permanence en arrière-plan. Elle permet de **capturer une idée en une seconde**, par le raccourci `Ctrl+Alt+N` ou un clic sur un petit widget flottant, puis laisse l'IA faire le reste :
 
 1. **Transcrire** la note vocale en texte (français, malgache ou anglais).
 2. **Analyser** la note : sujet, résumé, catégorie, tâches à faire, priorités, échéances.
@@ -86,7 +87,7 @@ L'utilisateur garde toujours la main. Il peut réécouter, corriger et compléte
 | **Rédaction** | Texte final de la note, initialisé avec la transcription, modifiable par l'utilisateur. |
 | **Analyse** | Résultat de l'IA de compréhension (LLM) : titre, résumé, catégorie, sujets, tâches. |
 | **Projet** | Conteneur de notes et de tâches. |
-| **Projet par défaut** | Projet créé à l'installation (nom par défaut : « ai-note »). Il reçoit toute note capturée sans changement de projet dans le widget. Il est renommable mais pas supprimable. |
+| **Projet par défaut** | Projet créé à l'installation (nom par défaut : « Mivory »). Il reçoit toute note capturée sans changement de projet dans le widget. Il est renommable mais pas supprimable. |
 | **Projet sélectionné** | Projet choisi dans le widget. Il reste sélectionné pour les captures suivantes jusqu'à un nouveau changement, y compris après un redémarrage de l'application. |
 | **Tâche** | Action à faire. Origine : `ai` (extraite d'une note) ou `manual` (créée par l'utilisateur). |
 | **Widget** | Petite fenêtre flottante, toujours visible, placée par défaut en bas à gauche de l'écran. |
@@ -299,7 +300,7 @@ L'audio est **toujours conservé**. Objectif : une base d'enregistrements propre
 
 | ID | Fonctionnalité | Priorité |
 |---|---|---|
-| F-DIST-01 | Installeur **NSIS** `ai-note-setup-x.y.z.exe`, installation par utilisateur (sans droits administrateur). | P0 |
+| F-DIST-01 | Installeur **NSIS** `mivory-setup-x.y.z.exe`, installation par utilisateur (sans droits administrateur). | P0 |
 | F-DIST-02 | Installation automatique de WebView2 si absent (bootstrapper intégré). | P0 |
 | F-DIST-03 | Désinstallation propre, avec choix « Conserver mes données » (coché par défaut). | P0 |
 | F-DIST-04 | Données de chaque utilisateur Windows isolées dans son profil. | P0 |
@@ -438,13 +439,13 @@ flowchart TB
 
 | Donnée | Emplacement |
 |---|---|
-| Base SQLite | `%APPDATA%\ai-note\data\ai-note.db` |
-| Sauvegardes automatiques | `%APPDATA%\ai-note\backups\` (7 dernières) |
-| Audio | `%APPDATA%\ai-note\audio\YYYY\MM\<note_id>.flac` (dossier déplaçable) |
-| Prompts personnalisés | `%APPDATA%\ai-note\prompts\` |
-| Logs | `%LOCALAPPDATA%\ai-note\logs\` |
+| Base SQLite | `%APPDATA%\mivory\data\mivory.db` |
+| Sauvegardes automatiques | `%APPDATA%\mivory\backups\` (7 dernières) |
+| Audio | `%APPDATA%\mivory\audio\YYYY\MM\<note_id>.flac` (dossier déplaçable) |
+| Prompts personnalisés | `%APPDATA%\mivory\prompts\` |
+| Logs | `%LOCALAPPDATA%\mivory\logs\` |
 | Paramètres et flags | tables `settings`, `feature_flags` |
-| Secrets | Gestionnaire d'identifiants Windows (service `ai-note`) |
+| Secrets | Gestionnaire d'identifiants Windows (service `mivory`) |
 
 ---
 
@@ -534,7 +535,7 @@ Règles :
 | `widget.opacity` | 0.3–1.0 | `1.0` |
 | `ai.stt_profile` / `ai.llm_profile` | id de profil | `stt-default` / `llm-default` |
 | `ai.analysis_language` | texte | `fr` |
-| `audio.dir` | chemin | `%APPDATA%\ai-note\audio` |
+| `audio.dir` | chemin | `%APPDATA%\mivory\audio` |
 | `audio.low_disk_threshold_gb` | entier | `2` |
 | `digest.time` | heure | `07:00` |
 | `digest.recipient` | e-mail | adresse Gmail configurée |
@@ -601,7 +602,7 @@ Règles :
 
 ### 9.5 Récapitulatif quotidien (e-mail)
 
-- **Objet** : `ai-note — Ta journée du mardi 21 octobre 2026 (5 tâches)`
+- **Objet** : `Mivory — Ta journée du mardi 21 octobre 2026 (5 tâches)`
 - **Format** : HTML compatible Gmail + version texte brut.
 - **Sections** (dans l'ordre, chacune masquée si vide) :
   1. Tâches en retard (par priorité).
@@ -729,7 +730,7 @@ Le modèle LLM n'est pas fixé. Il est choisi pendant M2 par un banc d'essai rep
 ## 10. Structure de l'application
 
 ```text
-ai-note/
+mivory/
 ├─ LICENSE                          # MIT
 ├─ README.md
 ├─ PRD.md
@@ -865,7 +866,7 @@ ai-note/
 
 ### 14.1 Installation
 
-1. Lancer `ai-note-setup-x.y.z.exe`.
+1. Lancer `mivory-setup-x.y.z.exe`.
 2. Si Windows affiche « Windows a protégé votre ordinateur » : cliquer sur **Informations complémentaires**, puis **Exécuter quand même**.
 3. Suivre l'installeur. Aucun droit administrateur n'est demandé. WebView2 s'installe automatiquement si besoin.
 
@@ -881,9 +882,9 @@ ai-note/
    3. Garder les modèles proposés ou en saisir d'autres.
    4. Cliquer sur **Tester** pour la transcription et pour l'analyse.
 4. **Raccourcis** : garder `Ctrl+Alt+N` (note vocale) et `Ctrl+Alt+T` (note texte), ou les changer.
-5. **Projet par défaut** : garder le nom « ai-note » ou le renommer. Créer d'autres projets si besoin.
+5. **Projet par défaut** : garder le nom « Mivory » ou le renommer. Créer d'autres projets si besoin.
 6. **E-mail** (facultatif, configurable plus tard) : voir 14.10.
-7. Le widget apparaît en bas à gauche. L'icône ai-note apparaît dans la zone de notification.
+7. Le widget apparaît en bas à gauche. L'icône Mivory apparaît dans la zone de notification.
 
 ### 14.3 Prendre une note vocale
 
@@ -941,8 +942,8 @@ Pour annuler un enregistrement : `Échap`.
 ### 14.10 Configurer le récapitulatif quotidien (Gmail)
 
 1. Sur le compte Google : activer la **validation en deux étapes**.
-2. Sur myaccount.google.com → Sécurité → **Mots de passe des applications** : créer un mot de passe pour « ai-note ». Copier les 16 caractères.
-3. Dans ai-note : **Paramètres → Notifications → E-mail**. Choisir le préréglage **Gmail**.
+2. Sur myaccount.google.com → Sécurité → **Mots de passe des applications** : créer un mot de passe pour « Mivory ». Copier les 16 caractères.
+3. Dans Mivory : **Paramètres → Notifications → E-mail**. Choisir le préréglage **Gmail**.
 4. Saisir l'adresse Gmail et coller le mot de passe d'application.
 5. Saisir le destinataire (par défaut : la même adresse).
 6. Cliquer sur **Envoyer un e-mail de test**.
@@ -961,7 +962,7 @@ Pour annuler un enregistrement : `Échap`.
 
 - **Paramètres → Avancé → Feature flags** : activer ou désactiver une fonctionnalité. Exemple : désactiver `tasks.auto_accept` pour valider les tâches IA à la main.
 - **Paramètres → Données** : sauvegarder, restaurer, déplacer le dossier audio, exporter les paramètres.
-- Lancement en mode dépannage : `ai-note.exe --safe-mode` (widget, raccourcis et IA désactivés).
+- Lancement en mode dépannage : `mivory.exe --safe-mode` (widget, raccourcis et IA désactivés).
 
 ### 14.13 Exporter la bibliothèque audio
 
@@ -1053,7 +1054,7 @@ Tous les raccourcis se changent dans **Paramètres → Capture et raccourcis**.
 | D15 | Modèle LLM | Pas encore choisi. Banc d'essai pendant M2. |
 | D16 | Langue de l'analyse | Français par défaut, choisie dans l'assistant de premier lancement, modifiable ensuite. |
 | D17 | Projet du widget | Le projet sélectionné reste actif d'une note à l'autre. |
-| D18 | Nom | **ai-note**. |
+| D18 | Nom | **Mivory**. |
 | D19 | Dépôt et mises à jour | GitHub public, mises à jour via GitHub Releases. |
-| D20 | Projet par défaut | Nommé **ai-note** (renommable, non supprimable). |
+| D20 | Projet par défaut | Nommé **Mivory** (renommable, non supprimable). |
 | D21 | Licence | MIT. |
