@@ -2,6 +2,11 @@
 // Ajouter ses propres wrappers a la suite (edition additive uniquement).
 import { invoke } from "@tauri-apps/api/core";
 
+/** Message lisible d'une erreur de commande (AppError arrive en string, une exception JS en Error). */
+export function errMsg(e: unknown): string {
+  return typeof e === "string" ? e : e instanceof Error ? e.message : JSON.stringify(e);
+}
+
 // ---------- Types partages ----------
 export type TaskStatus = "proposed" | "todo" | "in_progress" | "blocked" | "done" | "cancelled";
 export const TASK_STATUSES: TaskStatus[] = ["proposed", "todo", "in_progress", "blocked", "done", "cancelled"];
@@ -126,6 +131,8 @@ export interface Task {
   column_id: string | null;
   priority: Priority;
   due_date: string | null;
+  /** HH:MM (heure locale) ; seulement avec due_date. */
+  due_time: string | null;
   planned_date: string | null;
   estimate_min: number | null;
   origin: "ai" | "manual";
@@ -175,6 +182,11 @@ export interface TaskFilters {
   due_to?: string;
   planned_from?: string;
   planned_to?: string;
+  /** Jour local de fin (YYYY-MM-DD, inclus). */
+  completed_from?: string;
+  completed_to?: string;
+  /** Texte contenu dans le titre. */
+  query?: string;
   include_done?: boolean;
   note_id?: string;
   sort?: "priority" | "position" | "due";
@@ -188,13 +200,14 @@ export interface NewTask {
   status?: TaskStatus;
   priority?: number;
   due_date?: string | null;
+  due_time?: string | null;
   planned_date?: string | null;
   estimate_min?: number | null;
   tags?: string[];
   source_note_id?: string | null;
 }
 
-/** Champ absent = inchange ; null = effacer (dates, estimate_min). */
+/** Champ absent = inchange ; null = effacer (dates, due_time, estimate_min). */
 export interface TaskPatch {
   title?: string;
   description?: string;
@@ -202,6 +215,7 @@ export interface TaskPatch {
   status?: TaskStatus;
   priority?: number;
   due_date?: string | null;
+  due_time?: string | null;
   planned_date?: string | null;
   estimate_min?: number | null;
   tags?: string[];
@@ -278,6 +292,7 @@ export interface IntegrityIssue { note_id: string; path: string; problem: "missi
 export type ExportOpts = AudioFilters & { dest: string; zip: boolean };
 export interface ExportResult { exported: number; skipped: number; path: string }
 export interface MoveResult { moved: number; missing: number }
+export interface FileFilter { name: string; extensions: string[] }
 
 export const api = {
   projects: {
@@ -373,6 +388,10 @@ export const api = {
     backupNow: () => invoke<string>("backup_now"),
     openFolder: (kind: "data" | "logs" | "audio" | "backups") => invoke<void>("app_open_folder", { kind }),
   },
+  mcp: {
+    tokenGet: () => invoke<string>("mcp_token_get"),
+    tokenRegenerate: () => invoke<string>("mcp_token_regenerate"),
+  },
   digest: {
     sendTest: () => invoke<string>("mail_send_test"),
     preview: () => invoke<Rendered>("digest_preview"),
@@ -386,6 +405,16 @@ export const api = {
     exportDataset: (opts: ExportOpts) => invoke<ExportResult>("audio_export_dataset", { opts }),
     moveDir: (new_dir: string) => invoke<MoveResult>("audio_move_dir", { new_dir }),
   },
+  /**
+   * Dialogues natifs ouverts cote Rust (S3). Retournent le chemin choisi, ou null si annule.
+   * Les commandes d'export, d'import et de sauvegarde n'acceptent qu'un chemin obtenu ici, une seule fois.
+   */
+  dialog: {
+    save: (default_name: string, filter?: FileFilter) =>
+      invoke<string | null>("dialog_pick", { request: { kind: "save", default_name, filter } }),
+    open: (filter?: FileFilter) => invoke<string | null>("dialog_pick", { request: { kind: "open", filter } }),
+    folder: () => invoke<string | null>("dialog_pick", { request: { kind: "folder" } }),
+  },
   data: {
     backupCreate: (path: string, include_audio: boolean) => invoke<string>("backup_create", { path, include_audio }),
     /** Valide le zip ; la restauration s'applique au prochain demarrage (relancer l'appli ensuite). */
@@ -396,6 +425,10 @@ export const api = {
 // ---------- IA (commandes ajoutees par le chantier IA ; wrappers du chantier UI) ----------
 export const aiRetry = (note_id: string) => invoke<void>("ai_retry", { note_id });
 export const aiReanalyze = (note_id: string) => invoke<void>("ai_reanalyze", { note_id });
+/** Prompt complet (consignes + schema + note) a coller dans une IA externe. */
+export const aiManualPrompt = (note_id: string) => invoke<string>("ai_manual_prompt", { note_id });
+/** Applique la reponse JSON collee ; retourne le nombre de taches creees. */
+export const aiManualApply = (note_id: string, response: string) => invoke<number>("ai_manual_apply", { note_id, response });
 
 // ---------- Capture (chantier capture) ----------
 export interface InputDevice { name: string; is_default: boolean }
@@ -425,9 +458,9 @@ export const captureApi = {
 
 // ---------- Pipeline IA : profils, prompt, dictionnaire (chantier IA) ----------
 export type AiStep = "stt" | "llm";
-export type AiKind = "hf_asr" | "openai_compatible_chat" | "openai_compatible_stt" | "anthropic";
+export type AiKind = "hf_asr" | "openai_compatible_chat" | "openai_compatible_stt" | "local_whisper" | "anthropic";
 export const AI_KINDS: Record<AiStep, AiKind[]> = {
-  stt: ["hf_asr", "openai_compatible_stt"],
+  stt: ["local_whisper", "hf_asr", "openai_compatible_stt"],
   llm: ["openai_compatible_chat", "anthropic"],
 };
 export interface AiProfile {

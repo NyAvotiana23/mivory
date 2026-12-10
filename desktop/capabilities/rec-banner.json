@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "rec-banner",
+  "description": "Permissions for the REC banner window (display only; no window API calls)",
+  "windows": ["rec-banner"],
+  "permissions": [
+    "core:default"
+  ]
+}

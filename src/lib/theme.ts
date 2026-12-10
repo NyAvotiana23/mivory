@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { api } from "./api";
 import i18n from "../i18n";
+import { q } from "./queries";
 
 export type Theme = "system" | "light" | "dark";
 
@@ -12,7 +12,7 @@ export function applyTheme(theme: Theme) {
 
 /** Lit app.theme / app.ui_language et les applique (a monter dans chaque fenetre). */
 export function useAppearance() {
-  const { data } = useQuery({ queryKey: ["settings", "all"], queryFn: api.settings.getAll });
+  const { data } = useQuery(q.settings.all());
   const theme = ((data?.find((s) => s.key === "app.theme")?.value as Theme) ?? "system");
   const lang = (data?.find((s) => s.key === "app.ui_language")?.value as string) ?? "fr";
   useEffect(() => {
@@ -31,7 +31,7 @@ export function useAppearance() {
 
 /** Parametre simple lu depuis le cache partage. */
 export function useSetting<T>(key: string, fallback: T): T {
-  const { data } = useQuery({ queryKey: ["settings", "all"], queryFn: api.settings.getAll });
+  const { data } = useQuery(q.settings.all());
   const v = data?.find((s) => s.key === key)?.value;
   return (v === undefined ? fallback : v) as T;
 }

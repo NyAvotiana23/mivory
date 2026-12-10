@@ -2,10 +2,11 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { AI_KINDS, aiApi, api } from "../../lib/api";
-import type { AiKind, AiProfile, AiStep, AiTestResult } from "../../lib/api";
-import { Badge, Button, Dialog, Input, Select, Textarea, toast } from "../../components/ui";
-import { Row, Section, errMsg, useSaveSetting, useSettingEntries } from "./settingsUi";
+import { AI_KINDS, aiApi, api, errMsg } from "../../lib/api";
+import type { AiKind, AiProfile, AiStep, AiTestResult, AiPromptInfo } from "../../lib/api";
+import { Badge, Button, Dialog, Input, Select, Textarea, toast, toastError } from "../../components/ui";
+import { Row, Section, useSaveSetting, useSettingEntries } from "./settingsUi";
+import { q } from "../../lib/queries";
 
 const LANGS = ["fr", "mg", "en"] as const;
 
@@ -16,6 +17,9 @@ function preset(step: AiStep, kind: AiKind): AiProfile {
     case "hf_asr":
       return { ...base, base_url: "https://router.huggingface.co/hf-inference/models", model: "openai/whisper-large-v3", secret_ref: "hf_token",
         params: { timeout_s: 120, return_timestamps: true, language: "auto", chunk_30s: true } };
+    case "local_whisper":
+      return { ...base, base_url: null, model: "small", secret_ref: null,
+        params: { python: "python", device: "cpu", compute_type: "int8", language: "auto", timeout_s: 600 } };
     case "openai_compatible_stt":
       return { ...base, base_url: "https://api.openai.com/v1", model: "whisper-1", secret_ref: "openai_key", params: { timeout_s: 120, language: "auto" } };
     case "anthropic":
@@ -27,12 +31,12 @@ function preset(step: AiStep, kind: AiKind): AiProfile {
 }
 
 function useProfiles() {
-  return useQuery({ queryKey: ["settings", "ai-profiles"], queryFn: aiApi.profiles.list });
+  return useQuery(q.settings.aiProfiles());
 }
 
 function SecretBadge({ name }: { name: string | null }) {
   const { t } = useTranslation();
-  const { data } = useQuery({ queryKey: ["settings", "secret", name], queryFn: () => api.secrets.has(name!), enabled: !!name });
+  const { data } = useQuery(q.settings.hasSecret(name ?? ""));
   if (!name) return null;
   return data ? <Badge tone="green">{t("ai.keyConfigured")}</Badge> : <Badge tone="amber">{t("ai.keyMissing")}</Badge>;
 }
@@ -74,7 +78,7 @@ function ProfileDialog({ initial, profiles, onClose }: { initial: AiProfile | nu
       toast("success", t("settings.saved"));
       onClose();
     },
-    onError: (e) => toast("error", errMsg(e)),
+    onError: toastError,
   });
 
   const set = (patch: Partial<AiProfile>) => setP((cur) => (cur ? { ...cur, ...patch } : cur));
@@ -115,7 +119,7 @@ function ProfileDialog({ initial, profiles, onClose }: { initial: AiProfile | nu
               label={t("ai.apiKey")} type="password" autoComplete="off" value={apiKey} onChange={(e) => setApiKey(e.target.value)}
               placeholder={t("ai.apiKeyPlaceholder")}
             />
-            <div className="flex items-center gap-2 text-xs text-zinc-500"><SecretBadge name={p.secret_ref} /> {t("ai.apiKeyHint")}</div>
+            <div className="flex items-center gap-2 text-xs text-ink-3"><SecretBadge name={p.secret_ref} /> {t("ai.apiKeyHint")}</div>
           </div>
           <Select label={t("ai.fallback")} value={p.fallback_profile_id ?? ""} onChange={(e) => set({ fallback_profile_id: e.target.value || null })}>
             <option value="">{t("common.none")}</option>
@@ -151,9 +155,9 @@ function ProfileRow({ p, onEdit, onDelete }: { p: AiProfile; onEdit: () => void;
           <Button size="sm" variant="ghost" onClick={onDelete}>{t("common.delete")}</Button>
         </div>
       </div>
-      <div className="truncate font-mono text-xs text-zinc-500 dark:text-zinc-400">{p.model}</div>
+      <div className="truncate font-mono text-xs text-ink-3">{p.model}</div>
       {result && (
-        <div role="status" className="flex flex-col gap-1 rounded-lg bg-zinc-50 p-2 text-xs dark:bg-zinc-800/60">
+        <div role="status" className="flex flex-col gap-1 rounded-lg bg-sunken p-2 text-xs">
           <div className="flex items-center gap-2">
             <Badge tone={result.ok ? "green" : "red"}>{result.ok ? t("ai.testOk") : t("ai.testFail")}</Badge>
             <span>{t("ai.latency", { ms: result.latency_ms })}</span>
@@ -173,7 +177,7 @@ function ProfilesSection() {
   const del = useMutation({
     mutationFn: (id: string) => aiApi.profiles.delete(id),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["settings"] }),
-    onError: (e) => toast("error", errMsg(e)),
+    onError: toastError,
   });
   return (
     <Section title={t("ai.profiles")} description={t("ai.profilesHint")}>
@@ -242,16 +246,16 @@ function ActiveSection() {
 function DictionarySection() {
   const { t } = useTranslation();
   const qc = useQueryClient();
-  const { data } = useQuery({ queryKey: ["settings", "dictionary"], queryFn: aiApi.dictionary.list });
+  const { data } = useQuery(q.settings.dictionary());
   const [text, setText] = useState("");
   useEffect(() => setText((data ?? []).join("\n")), [data]);
   const save = useMutation({
     mutationFn: () => aiApi.dictionary.set(text.split("\n")),
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["settings", "dictionary"] });
+      qc.invalidateQueries(q.settings.dictionary());
       toast("success", t("settings.saved"));
     },
-    onError: (e) => toast("error", errMsg(e)),
+    onError: toastError,
   });
   return (
     <Section title={t("ai.dictionary")} description={t("ai.dictionaryHint")}>
@@ -268,15 +272,15 @@ function DictionarySection() {
 function PromptSection() {
   const { t } = useTranslation();
   const qc = useQueryClient();
-  const { data } = useQuery({ queryKey: ["settings", "ai-prompt"], queryFn: aiApi.prompt.get });
+  const { data } = useQuery(q.settings.aiPrompt());
   const [text, setText] = useState("");
   useEffect(() => data && setText(data.content), [data]);
-  const done = (info: unknown) => {
-    qc.setQueryData(["settings", "ai-prompt"], info);
+  const done = (info: AiPromptInfo) => {
+    qc.setQueryData(q.settings.aiPrompt().queryKey, info);
     toast("success", t("settings.saved"));
   };
-  const save = useMutation({ mutationFn: () => aiApi.prompt.set(text), onSuccess: done, onError: (e) => toast("error", errMsg(e)) });
-  const reset = useMutation({ mutationFn: aiApi.prompt.reset, onSuccess: done, onError: (e) => toast("error", errMsg(e)) });
+  const save = useMutation({ mutationFn: () => aiApi.prompt.set(text), onSuccess: done, onError: toastError });
+  const reset = useMutation({ mutationFn: aiApi.prompt.reset, onSuccess: done, onError: toastError });
   return (
     <Section title={t("ai.prompt")} description={t("ai.promptHint")}>
       <div className="flex flex-col gap-2 p-4">

@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
-import { api } from "../../lib/api";
 import { Badge, EmptyState, Tabs } from "../../components/ui";
 import { ProjectIcon } from "./projectUi";
 import ProjectSettingsTab from "./ProjectSettingsTab";
@@ -10,6 +9,7 @@ import ProjectPlanningTab from "../planning/ProjectPlanningTab";
 import ProjectNotesTab from "../notes/ProjectNotesTab";
 import ProjectTasksTab from "../tasks/ProjectTasksTab";
 import ProjectKanbanTab from "../kanban/ProjectKanbanTab";
+import { q } from "../../lib/queries";
 
 const TABS = ["dashboard", "planning", "notes", "tasks", "kanban", "settings"] as const;
 type Tab = (typeof TABS)[number];
@@ -20,21 +20,16 @@ export default function ProjectPage() {
   const navigate = useNavigate();
   const { id = "", "*": rest } = useParams();
   const tab: Tab = (TABS as readonly string[]).includes(rest ?? "") ? (rest as Tab) : "dashboard";
-  const { data: project, isLoading } = useQuery({
-    queryKey: ["projects", "get", id],
-    queryFn: () => api.projects.get(id),
-    enabled: !!id,
-    retry: false,
-  });
+  const { data: project, isLoading } = useQuery(q.projects.get(id));
 
-  if (isLoading) return <div className="p-6 text-zinc-500">{t("common.loading")}</div>;
+  if (isLoading) return <div className="p-6 text-ink-3">{t("common.loading")}</div>;
   if (!project) return <EmptyState title={t("projects.notFound")} />;
 
   return (
     <div className="flex h-full flex-col">
       <header className="flex items-center gap-3 px-6 pt-5">
         <ProjectIcon name={project.icon} size={20} color={project.color} />
-        <h1 className="text-xl font-semibold">{project.name}</h1>
+        <h1 className="text-xl font-medium">{project.name}</h1>
         {project.is_default && <Badge tone="accent">{t("projects.defaultBadge")}</Badge>}
         {project.is_archived && <Badge>{t("common.archive")}</Badge>}
       </header>

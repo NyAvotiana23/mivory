@@ -24,7 +24,7 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6 md:flex-row">
       <nav aria-label={t("settings.categoriesLabel")} className="flex shrink-0 gap-1 overflow-x-auto md:w-48 md:flex-col">
-        <h1 className="mb-2 hidden px-2.5 text-xl font-semibold md:block">{t("nav.settings")}</h1>
+        <h1 className="mb-2 hidden px-2.5 text-xl font-medium md:block">{t("nav.settings")}</h1>
         {CATEGORIES.map((c) => (
           <NavLink
             key={c.id}
@@ -33,8 +33,8 @@ export default function SettingsPage() {
               clsx(
                 "rounded-lg px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors",
                 isActive
-                  ? "bg-indigo-50 font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
-                  : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/70",
+                  ? "bg-accent-soft font-medium text-accent"
+                  : "text-ink-2 hover:bg-hover",
               )
             }
           >

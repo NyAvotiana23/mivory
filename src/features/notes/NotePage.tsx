@@ -1,33 +1,21 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
-import { Archive, ArchiveRestore, ArrowLeft, Download, FolderInput, History, RotateCw, Sparkles, Trash2 } from "lucide-react";
-import { aiReanalyze, aiRetry, api, type NoteDetail } from "../../lib/api";
+import { Archive, ArchiveRestore, ArrowLeft, ClipboardCopy, ClipboardPaste, Download, FolderInput, History, RotateCw, Sparkles, Trash2 } from "lucide-react";
+import { aiManualApply, aiManualPrompt, aiReanalyze, aiRetry, api, type NoteDetail } from "../../lib/api";
 import { EVT, useTauriEvent, type NoteStatusEvent } from "../../lib/events";
 import { formatDateTime } from "../../lib/dates";
-import { Badge, Button, Checkbox, Dialog, EmptyState, Select, toast } from "../../components/ui";
+import { Badge, Button, Checkbox, Dialog, EmptyState, Panel, Select, Textarea, toast, toastError } from "../../components/ui";
 import { TaskRow } from "../tasks/TaskRow";
 import { useProjects } from "../tasks/hooks";
 import { AudioPlayer } from "./AudioPlayer";
-import { NoteEditor } from "./NoteEditor";
+import { NoteEditor, noteSavesSettled } from "./NoteEditor";
 import { NoteStatusBadge } from "./noteUi";
 import { exportMarkdown } from "./exportMd";
+import { q } from "../../lib/queries";
 
 const LANGS = ["fr", "mg", "en"];
-
-function Panel({ title, hint, action, children }: { title: string; hint?: string; action?: ReactNode; children: ReactNode }) {
-  return (
-    <section aria-label={title} className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-      <div className="mb-2 flex items-center gap-2">
-        <h2 className="text-sm font-semibold">{title}</h2>
-        {hint && <span className="text-xs text-zinc-500">{hint}</span>}
-        <div className="ml-auto">{action}</div>
-      </div>
-      {children}
-    </section>
-  );
-}
 
 export default function NotePage() {
   const { t } = useTranslation();
@@ -37,10 +25,10 @@ export default function NotePage() {
   const [editorVersion, setEditorVersion] = useState(0);
   const [moving, setMoving] = useState(false);
   const [history, setHistory] = useState(false);
-  const { data, isLoading } = useQuery({ queryKey: ["notes", "detail", id], queryFn: () => api.notes.get(id), enabled: !!id, retry: false });
+  const { data, isLoading } = useQuery(q.notes.get(id));
   useTauriEvent<NoteStatusEvent>(EVT.noteStatus, (e) => e.note_id === id && qc.invalidateQueries({ queryKey: ["notes"] }));
 
-  const onError = (e: unknown) => toast("error", String(e));
+  const onError = toastError;
   const verified = useMutation({ mutationFn: (v: boolean) => api.notes.setVerified(id, v), onError });
   const language = useMutation({ mutationFn: (l: string) => api.notes.setLanguage(id, l), onError });
   const archive = useMutation({ mutationFn: (a: boolean) => api.notes.archive(id, a), onError });
@@ -55,26 +43,26 @@ export default function NotePage() {
   const retry = useMutation({ mutationFn: () => aiRetry(id), onSuccess: () => toast("info", t("notes.retryStarted")), onError });
   const reanalyze = useMutation({ mutationFn: () => aiReanalyze(id), onSuccess: () => toast("info", t("notes.reanalyzeStarted")), onError });
 
-  if (isLoading) return <div className="p-6 text-zinc-500">{t("common.loading")}</div>;
+  if (isLoading) return <div className="p-6 text-ink-3">{t("common.loading")}</div>;
   if (!data) return <EmptyState title={t("notes.notFound")} />;
-  const { note, audio, analysis, tasks } = data;
+  const { note, audio, tasks } = data;
   const isError = note.status === "error_stt" || note.status === "error_llm";
   const busy = note.status === "transcribing" || note.status === "analyzing";
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 pt-5 pb-10">
       <header className="flex flex-col gap-2">
-        <button type="button" onClick={() => navigate(-1)} className="flex w-fit items-center gap-1 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+        <button type="button" onClick={() => navigate(-1)} className="flex w-fit items-center gap-1 text-xs text-ink-3 hover:text-ink">
           <ArrowLeft size={14} /> {t("notes.back")}
         </button>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="min-w-0 flex-1 truncate text-xl font-semibold">{note.title || t("notes.untitled")}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-xl font-medium">{note.title || t("notes.untitled")}</h1>
           <Badge>{t(`notes.kind.${note.kind}`)}</Badge>
           <NoteStatusBadge status={note.status} />
           {note.archived_at && <Badge>{t("notes.archivedBadge")}</Badge>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-2 text-xs text-zinc-500">{t("notes.capturedAt", { date: formatDateTime(note.captured_at) })}</span>
+          <span className="mr-2 text-xs text-ink-3">{t("notes.capturedAt", { date: formatDateTime(note.captured_at) })}</span>
           <Button size="sm" onClick={() => setHistory(true)}><History size={14} /> {t("notes.history")}</Button>
           <Button size="sm" onClick={() => setMoving(true)}><FolderInput size={14} /> {t("notes.move")}</Button>
           <Button size="sm" onClick={() => exportMarkdown({ note_id: id }, note.title || "note")}><Download size={14} /> {t("notes.export")}</Button>
@@ -91,17 +79,17 @@ export default function NotePage() {
         <div className="flex min-w-0 flex-col gap-4">
           {note.kind === "voice" && (
             <Panel title={t("notes.listen")}>
-              {audio ? <AudioPlayer path={audio.path} /> : <p className="text-sm text-zinc-500">{t("notes.noAudio")}</p>}
+              {audio ? <AudioPlayer path={audio.path} /> : <p className="text-sm text-ink-3">{t("notes.noAudio")}</p>}
             </Panel>
           )}
 
           <Panel title={t("notes.transcription")} hint={t("notes.transcriptionHint")}>
             {note.transcript ? (
-              <div aria-readonly="true" tabIndex={0} className="max-h-56 overflow-y-auto rounded-lg bg-zinc-50 p-3 whitespace-pre-wrap text-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-300">
+              <div aria-readonly="true" tabIndex={0} className="max-h-56 overflow-y-auto rounded-lg bg-sunken p-3 whitespace-pre-wrap text-ink-2">
                 {note.transcript}
               </div>
             ) : (
-              <p className="text-sm text-zinc-500">{t("notes.noTranscript")}</p>
+              <p className="text-sm text-ink-3">{t("notes.noTranscript")}</p>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-4">
               <Select aria-label={t("notes.language")} className="w-auto!" value={note.language ?? ""} onChange={(e) => language.mutate(e.target.value)}>
@@ -110,7 +98,7 @@ export default function NotePage() {
               </Select>
               <div>
                 <Checkbox label={t("notes.verified")} checked={note.transcript_verified} onChange={(e) => verified.mutate(e.target.checked)} />
-                <p className="text-xs text-zinc-500">{t("notes.verifiedHint")}</p>
+                <p className="text-xs text-ink-3">{t("notes.verifiedHint")}</p>
               </div>
             </div>
           </Panel>
@@ -130,7 +118,7 @@ export default function NotePage() {
             pending={retry.isPending || reanalyze.isPending}
           />
           <Panel title={t("notes.createdTasks")}>
-            {tasks.length ? <div className="-mx-2 flex flex-col">{tasks.map((x) => <TaskRow key={x.id} task={x} />)}</div> : <p className="text-sm text-zinc-500">{t("notes.noTasks")}</p>}
+            {tasks.length ? <div className="-mx-2 flex flex-col">{tasks.map((x) => <TaskRow key={x.id} task={x} />)}</div> : <p className="text-sm text-ink-3">{t("notes.noTasks")}</p>}
           </Panel>
         </aside>
       </div>
@@ -157,42 +145,84 @@ function AnalysisPanel({ data, isError, busy, onRetry, onReanalyze, pending }: {
         )
       }
     >
-      <div className="mb-3 flex items-center gap-2 text-xs text-zinc-500">
+      <div className="mb-3 flex items-center gap-2 text-xs text-ink-3">
         {t("notes.aiStatus")} <NoteStatusBadge status={note.status} />
       </div>
       {isError && note.ai_error && (
         <p role="alert" className="mb-3 rounded-lg bg-red-50 p-2.5 text-sm text-red-800 dark:bg-red-950/50 dark:text-red-300">{note.ai_error}</p>
       )}
       {!analysis ? (
-        <p className="text-sm text-zinc-500">{t("notes.noAnalysis")}</p>
+        <p className="text-sm text-ink-3">{t("notes.noAnalysis")}</p>
       ) : (
         <div className="flex flex-col gap-3 text-sm">
           <div>
-            <h3 className="mb-0.5 text-xs font-medium text-zinc-500">{t("notes.summary")}</h3>
+            <h3 className="mb-0.5 text-xs font-medium text-ink-3">{t("notes.summary")}</h3>
             <p>{analysis.summary}</p>
           </div>
           {analysis.category && (
             <div>
-              <h3 className="mb-0.5 text-xs font-medium text-zinc-500">{t("notes.category")}</h3>
+              <h3 className="mb-0.5 text-xs font-medium text-ink-3">{t("notes.category")}</h3>
               <Badge tone="accent">{analysis.category}</Badge>
             </div>
           )}
           {analysis.topics.length > 0 && (
             <div>
-              <h3 className="mb-1 text-xs font-medium text-zinc-500">{t("notes.topics")}</h3>
+              <h3 className="mb-1 text-xs font-medium text-ink-3">{t("notes.topics")}</h3>
               <div className="flex flex-wrap gap-1">{analysis.topics.map((x) => <Badge key={x}>{x}</Badge>)}</div>
             </div>
           )}
           {analysis.open_questions.length > 0 && (
             <div>
-              <h3 className="mb-0.5 text-xs font-medium text-zinc-500">{t("notes.openQuestions")}</h3>
+              <h3 className="mb-0.5 text-xs font-medium text-ink-3">{t("notes.openQuestions")}</h3>
               <ul className="list-disc pl-4">{analysis.open_questions.map((q, i) => <li key={i}>{q}</li>)}</ul>
             </div>
           )}
-          {analysis.model && <p className="text-xs text-zinc-400">{t("notes.model", { model: analysis.model })}</p>}
+          {analysis.model && <p className="text-xs text-ink-3">{t("notes.model", { model: analysis.model })}</p>}
         </div>
       )}
+      <ManualAnalysis noteId={note.id} disabled={busy || note.status === "recording"} />
     </Panel>
+  );
+}
+
+/** Analyse via une IA externe : copier le prompt, coller la reponse JSON. */
+function ManualAnalysis({ noteId, disabled }: { noteId: string; disabled: boolean }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const copy = useMutation({
+    mutationFn: async () => navigator.clipboard.writeText(await aiManualPrompt(noteId)),
+    onSuccess: () => toast("info", t("notes.manualCopied")),
+    onError: toastError,
+  });
+  const apply = useMutation({
+    mutationFn: () => aiManualApply(noteId, text),
+    onSuccess: (count) => {
+      toast("success", t("notes.manualApplied", { count }));
+      setOpen(false);
+      setText("");
+    },
+    onError: toastError,
+  });
+  return (
+    <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
+      <Button size="sm" disabled={disabled || copy.isPending} onClick={() => copy.mutate()}><ClipboardCopy size={14} /> {t("notes.manualCopy")}</Button>
+      <Button size="sm" disabled={disabled} onClick={() => setOpen(true)}><ClipboardPaste size={14} /> {t("notes.manualPaste")}</Button>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t("notes.manualTitle")}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setOpen(false)}>{t("common.cancel")}</Button>
+            <Button variant="primary" disabled={!text.trim() || apply.isPending} onClick={() => apply.mutate()}>{t("notes.manualApply")}</Button>
+          </>
+        }
+      >
+        <p className="mb-2 text-sm text-ink-3">{t("notes.manualHint")}</p>
+        <Textarea aria-label={t("notes.manualTitle")} rows={12} className="font-mono text-xs" value={text} onChange={(e) => setText(e.target.value)} />
+      </Dialog>
+    </div>
   );
 }
 
@@ -208,7 +238,7 @@ function MoveDialog({ data, open, onClose }: { data: NoteDetail; open: boolean; 
       toast("success", t("notes.moved"));
       onClose();
     },
-    onError: (e) => toast("error", String(e)),
+    onError: toastError,
   });
   return (
     <Dialog
@@ -226,7 +256,7 @@ function MoveDialog({ data, open, onClose }: { data: NoteDetail; open: boolean; 
         <Select label={t("notes.moveBody")} value={dest} onChange={(e) => setTarget(e.target.value)}>
           {projects.filter((p) => p.id !== data.note.project_id).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </Select>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">{count ? t("notes.moveTasks", { count }) : t("notes.moveNoTasks")}</p>
+        <p className="text-sm text-ink-2">{count ? t("notes.moveTasks", { count }) : t("notes.moveNoTasks")}</p>
       </div>
     </Dialog>
   );
@@ -235,26 +265,27 @@ function MoveDialog({ data, open, onClose }: { data: NoteDetail; open: boolean; 
 function HistoryDialog({ noteId, open, onClose, onRestored }: { noteId: string; open: boolean; onClose: () => void; onRestored: () => void }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
-  const { data: versions = [] } = useQuery({ queryKey: ["notes", "versions", noteId], queryFn: () => api.notes.listVersions(noteId), enabled: open });
+  const { data: versions = [] } = useQuery({ ...q.notes.versions(noteId), enabled: open });
   const restore = useMutation({
-    mutationFn: (vid: number) => api.notes.restoreVersion(noteId, vid),
+    // Ouvrir ce dialogue fait perdre le focus a l'editeur, qui lance sa sauvegarde : on attend qu'elle finisse.
+    mutationFn: (vid: number) => noteSavesSettled().then(() => api.notes.restoreVersion(noteId, vid)),
     onSuccess: () => {
       toast("success", t("notes.restored"));
       qc.invalidateQueries({ queryKey: ["notes"] });
       onRestored();
       onClose();
     },
-    onError: (e) => toast("error", String(e)),
+    onError: toastError,
   });
   return (
     <Dialog open={open} onClose={onClose} title={t("notes.historyTitle")}>
       <div className="flex max-h-[60vh] flex-col gap-1 overflow-y-auto">
-        {versions.length === 0 && <p className="py-4 text-sm text-zinc-500">{t("notes.historyEmpty")}</p>}
+        {versions.length === 0 && <p className="py-4 text-sm text-ink-3">{t("notes.historyEmpty")}</p>}
         {versions.map((v) => (
-          <div key={v.id} className="flex items-start gap-3 rounded-lg px-2 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60">
+          <div key={v.id} className="flex items-start gap-3 rounded-lg px-2 py-2 hover:bg-hover">
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">{formatDateTime(v.created_at)}</p>
-              <p className="line-clamp-2 text-sm text-zinc-500">{v.content_md.slice(0, 160) || "—"}</p>
+              <p className="text-xs font-medium text-ink-2">{formatDateTime(v.created_at)}</p>
+              <p className="line-clamp-2 text-sm text-ink-3">{v.content_md.slice(0, 160) || "—"}</p>
             </div>
             <Button size="sm" disabled={restore.isPending} onClick={() => restore.mutate(v.id)}>{t("notes.restore")}</Button>
           </div>

@@ -3,8 +3,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { api, type DeleteMode, type Project } from "../../lib/api";
-import { Button, Card, Checkbox, Dialog, Input, Select, Textarea, toast } from "../../components/ui";
+import { Button, Card, Checkbox, Dialog, Input, Select, Textarea, toast, toastError } from "../../components/ui";
 import { ColorPicker, PROJECT_ICONS } from "./projectUi";
+import { q } from "../../lib/queries";
 
 export default function ProjectSettingsTab({ project }: { project: Project }) {
   const { t } = useTranslation();
@@ -16,13 +17,13 @@ export default function ProjectSettingsTab({ project }: { project: Project }) {
   const [target, setTarget] = useState("");
 
   useEffect(() => setForm(project), [project]);
-  const { data: all = [] } = useQuery({ queryKey: ["projects", "list"], queryFn: () => api.projects.list() });
+  const { data: all = [] } = useQuery(q.projects.list());
   const others = all.filter((p) => p.id !== project.id);
   useEffect(() => {
     if (!target && others.length) setTarget(others.find((p) => p.is_default)?.id ?? others[0].id);
   }, [others, target]);
 
-  const onError = (e: unknown) => toast("error", String(e));
+  const onError = toastError;
   const invalidate = () => qc.invalidateQueries({ queryKey: ["projects"] });
 
   const save = useMutation({
@@ -53,10 +54,10 @@ export default function ProjectSettingsTab({ project }: { project: Project }) {
   return (
     <div className="flex max-w-xl flex-col gap-6 py-6">
       <Card className="flex flex-col gap-4">
-        <h2 className="font-semibold">{t("projects.settings.general")}</h2>
+        <h2 className="font-medium">{t("projects.settings.general")}</h2>
         <Input label={t("common.name")} value={form.name} maxLength={80} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         <div className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">{t("common.color")}</span>
+          <span className="text-xs font-medium text-ink-2">{t("common.color")}</span>
           <ColorPicker value={form.color} onChange={(color) => setForm({ ...form, color })} label={t("common.color")} />
         </div>
         <Select label={t("common.icon")} value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })}>
@@ -70,8 +71,8 @@ export default function ProjectSettingsTab({ project }: { project: Project }) {
       </Card>
 
       <Card className="flex flex-col gap-3">
-        <h2 className="font-semibold">{t("projects.settings.archiveTitle")}</h2>
-        <p className="text-zinc-500">{project.is_default ? t("projects.settings.defaultProtected") : t("projects.settings.archiveHelp")}</p>
+        <h2 className="font-medium">{t("projects.settings.archiveTitle")}</h2>
+        <p className="text-ink-3">{project.is_default ? t("projects.settings.defaultProtected") : t("projects.settings.archiveHelp")}</p>
         <div>
           <Button disabled={project.is_default || archive.isPending} onClick={() => archive.mutate()}>
             {project.is_archived ? t("common.unarchive") : t("common.archive")}
@@ -80,8 +81,8 @@ export default function ProjectSettingsTab({ project }: { project: Project }) {
       </Card>
 
       <Card className="flex flex-col gap-3 border-red-300 dark:border-red-900">
-        <h2 className="font-semibold text-red-700 dark:text-red-400">{t("projects.settings.deleteTitle")}</h2>
-        <p className="text-zinc-500">{project.is_default ? t("projects.settings.defaultProtected") : t("projects.settings.deleteHelp")}</p>
+        <h2 className="font-medium text-red-700 dark:text-red-400">{t("projects.settings.deleteTitle")}</h2>
+        <p className="text-ink-3">{project.is_default ? t("projects.settings.defaultProtected") : t("projects.settings.deleteHelp")}</p>
         <div>
           <Button variant="danger" disabled={project.is_default} onClick={() => setConfirmDelete(true)}>{t("common.delete")}</Button>
         </div>
@@ -101,13 +102,13 @@ export default function ProjectSettingsTab({ project }: { project: Project }) {
         }
       >
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-2 text-zinc-500">{t("projects.settings.deleteHelp")}</legend>
+          <legend className="mb-2 text-ink-3">{t("projects.settings.deleteHelp")}</legend>
           <label className="flex items-center gap-2">
-            <input type="radio" name="delmode" className="accent-indigo-600" checked={mode === "trash"} onChange={() => setMode("trash")} />
+            <input type="radio" name="delmode" className="accent-accent" checked={mode === "trash"} onChange={() => setMode("trash")} />
             {t("projects.settings.deleteTrash")}
           </label>
           <label className="flex items-center gap-2">
-            <input type="radio" name="delmode" className="accent-indigo-600" checked={mode === "move_to"} onChange={() => setMode("move_to")} />
+            <input type="radio" name="delmode" className="accent-accent" checked={mode === "move_to"} onChange={() => setMode("move_to")} />
             {t("projects.settings.deleteMove")}
           </label>
           {mode === "move_to" && (

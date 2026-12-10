@@ -24,7 +24,7 @@ export function ColorPicker({ value, onChange, label }: { value: string; onChang
           aria-checked={value === c}
           aria-label={c}
           onClick={() => onChange(c)}
-          className="size-6 rounded-full ring-offset-2 ring-offset-white dark:ring-offset-zinc-900"
+          className="size-6 rounded-full ring-offset-2 ring-offset-surface"
           style={{ backgroundColor: c, boxShadow: value === c ? `0 0 0 2px var(--tw-ring-offset-color, #fff), 0 0 0 4px ${c}` : undefined }}
         />
       ))}

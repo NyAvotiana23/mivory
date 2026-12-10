@@ -3,14 +3,11 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Eye, Send } from "lucide-react";
-import { api } from "../../lib/api";
+import { api, errMsg } from "../../lib/api";
 import type { Rendered } from "../../lib/api";
-import { Badge, Button, toast } from "../../components/ui";
+import { Badge, Button, toast, toastError } from "../../components/ui";
 import { formatDateTime } from "../../lib/dates";
-
-function errMsg(e: unknown): string {
-  return typeof e === "string" ? e : e instanceof Error ? e.message : JSON.stringify(e);
-}
+import { q } from "../../lib/queries";
 
 export function DigestPreviewAndSend() {
   const { t } = useTranslation();
@@ -20,17 +17,17 @@ export function DigestPreviewAndSend() {
   const load = useMutation({
     mutationFn: api.digest.preview,
     onSuccess: setPreview,
-    onError: (e) => toast("error", errMsg(e)),
+    onError: toastError,
   });
   const send = useMutation({
     mutationFn: api.digest.sendNow,
     onSuccess: (r) => {
       toast(r.status === "sent" ? "success" : "info", r.status === "sent" ? t("digest.sent") : t("digest.skippedEmpty"));
-      qc.invalidateQueries({ queryKey: ["settings", "digest-log"] });
+      qc.invalidateQueries(q.settings.digestLog());
     },
     onError: (e) => {
       toast("error", errMsg(e));
-      qc.invalidateQueries({ queryKey: ["settings", "digest-log"] });
+      qc.invalidateQueries(q.settings.digestLog());
     },
   });
 
@@ -47,7 +44,7 @@ export function DigestPreviewAndSend() {
       {preview && (
         <div className="flex flex-col gap-2">
           <p className="text-sm">
-            <span className="text-zinc-500">{t("digest.subject")} </span>
+            <span className="text-ink-3">{t("digest.subject")} </span>
             <span className="font-medium">{preview.subject}</span>
             {preview.is_empty && <Badge tone="amber" className="ml-2">{t("digest.empty")}</Badge>}
           </p>
@@ -56,7 +53,7 @@ export function DigestPreviewAndSend() {
             title={t("digest.previewTitle")}
             sandbox=""
             srcDoc={preview.html}
-            className="h-[28rem] w-full rounded-lg border border-zinc-200 bg-white dark:border-zinc-700"
+            className="h-[28rem] w-full rounded-lg border border-line bg-white"
           />
         </div>
       )}
@@ -68,26 +65,26 @@ const tone = { sent: "green", error: "red", skipped: "neutral" } as const;
 
 export function DigestLog() {
   const { t } = useTranslation();
-  const { data = [], isLoading } = useQuery({ queryKey: ["settings", "digest-log"], queryFn: () => api.digest.logList(30) });
+  const { data = [], isLoading } = useQuery(q.settings.digestLog());
   if (isLoading) return null;
-  if (data.length === 0) return <p className="px-4 py-3 text-sm text-zinc-500">{t("digest.logEmpty")}</p>;
+  if (data.length === 0) return <p className="px-4 py-3 text-sm text-ink-3">{t("digest.logEmpty")}</p>;
   return (
     <div className="max-h-72 overflow-auto">
       <table className="w-full text-left text-sm">
-        <thead className="sticky top-0 bg-white text-xs text-zinc-500 dark:bg-zinc-900">
+        <thead className="sticky top-0 bg-surface text-xs text-ink-3">
           <tr>
             <th scope="col" className="px-4 py-2 font-medium">{t("digest.logDate")}</th>
             <th scope="col" className="px-2 py-2 font-medium">{t("digest.logStatus")}</th>
             <th scope="col" className="px-2 py-2 font-medium">{t("digest.logDetail")}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+        <tbody className="divide-y divide-line">
           {data.map((e) => (
             <tr key={e.id}>
-              <td className="px-4 py-2 whitespace-nowrap text-zinc-600 dark:text-zinc-400">{formatDateTime(e.sent_at)}</td>
+              <td className="px-4 py-2 whitespace-nowrap text-ink-2">{formatDateTime(e.sent_at)}</td>
               <td className="px-2 py-2"><Badge tone={tone[e.status]}>{t(`digest.status.${e.status}`)}</Badge></td>
               <td className="px-2 py-2 break-words">
-                {e.error ? <span className="text-red-700 dark:text-red-400">{e.error}</span> : <span className="text-zinc-600 dark:text-zinc-400">{e.recipient}</span>}
+                {e.error ? <span className="text-red-700 dark:text-red-400">{e.error}</span> : <span className="text-ink-2">{e.recipient}</span>}
               </td>
             </tr>
           ))}

@@ -61,15 +61,15 @@ export function AudioPlayer({ path }: { path: string }) {
         <Button variant="primary" size="sm" onClick={() => ws.current?.playPause()} aria-label={playing ? t("notes.pause") : t("notes.play")}>
           {playing ? <Pause size={14} /> : <Play size={14} />} {playing ? t("notes.pause") : t("notes.play")}
         </Button>
-        <span className="text-xs tabular-nums text-zinc-500" aria-label="timer">
+        <span className="text-xs tabular-nums text-ink-3" aria-label="timer">
           {formatDuration(time * 1000)} / {formatDuration(duration * 1000)}
         </span>
-        <label className="ml-auto flex items-center gap-1.5 text-xs text-zinc-500">
+        <label className="ml-auto flex items-center gap-1.5 text-xs text-ink-3">
           {t("notes.speed")}
           <select
             value={rate}
             onChange={(e) => setRate(Number(e.target.value))}
-            className="rounded-md border border-zinc-300 bg-white px-1.5 py-1 text-xs text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+            className="rounded-md border border-line-strong bg-surface px-1.5 py-1 text-xs text-ink"
           >
             {RATES.map((r) => <option key={r} value={r}>{r}×</option>)}
           </select>

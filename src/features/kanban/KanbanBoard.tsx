@@ -9,13 +9,13 @@ import {
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { Eye, ListChecks, MoreHorizontal, Plus } from "lucide-react";
 import { api, TASK_STATUSES, type KanbanColumn, type Task, type TaskStatus } from "../../lib/api";
-import { formatDate } from "../../lib/dates";
-import { Button, Dialog, Input, PriorityBadge, Select, toast } from "../../components/ui";
+import { Button, Dialog, Input, PriorityBadge, Select, toastError } from "../../components/ui";
 import { openNewTask, openTask } from "../tasks/bus";
 import { useAutoAccept } from "../tasks/hooks";
 import { AiBadge, DueLabel } from "../tasks/TaskRow";
 import { matchesDue, type DueFilter } from "../tasks/ProjectTasksTab";
 import { assignColumns, dropPosition, sortCards, visibleColumns, type Sort } from "./logic";
+import { q } from "../../lib/queries";
 
 export interface BoardFilters { priority: string; tag: string; due: DueFilter; origin: string; sort: Sort }
 export const NO_FILTERS: BoardFilters = { priority: "", tag: "", due: "", origin: "", sort: "manual" };
@@ -39,7 +39,7 @@ function Card({ task, overlay }: { task: Task; overlay?: boolean }) {
       aria-label={task.title}
       aria-roledescription={t("kanban.drag")}
       className={clsx(
-        "cursor-grab touch-none rounded-lg border border-zinc-200 bg-white p-2.5 text-sm select-none dark:border-zinc-700 dark:bg-zinc-900",
+        "cursor-grab touch-none rounded-lg border border-line bg-surface p-2.5 text-sm select-none",
         s.isDragging && !overlay && "opacity-40",
         overlay && "shadow-lg",
       )}
@@ -50,9 +50,9 @@ function Card({ task, overlay }: { task: Task; overlay?: boolean }) {
         {task.origin === "ai" && <AiBadge />}
         <DueLabel task={task} />
         {task.subtask_total > 0 && (
-          <span className="flex items-center gap-0.5 text-xs text-zinc-500"><ListChecks size={12} aria-hidden /> {task.subtask_done}/{task.subtask_total}</span>
+          <span className="flex items-center gap-0.5 text-xs text-ink-3"><ListChecks size={12} aria-hidden /> {task.subtask_done}/{task.subtask_total}</span>
         )}
-        {task.tags.map((x) => <span key={x} className="text-xs text-zinc-500">#{x}</span>)}
+        {task.tags.map((x) => <span key={x} className="text-xs text-ink-3">#{x}</span>)}
       </div>
     </div>
   );
@@ -62,19 +62,19 @@ function Column({ col, tasks, menu }: { col: KanbanColumn; tasks: Task[]; menu: 
   const { t } = useTranslation();
   const { setNodeRef, isOver } = useDroppable({ id: "col:" + col.id });
   return (
-    <section aria-label={colName(col, t)} className="flex w-72 shrink-0 flex-col rounded-xl bg-zinc-100/70 dark:bg-zinc-900/60">
+    <section aria-label={colName(col, t)} className="flex w-72 shrink-0 flex-col rounded-xl bg-hover">
       <header className="flex items-center gap-2 px-3 pt-2.5 pb-1.5">
-        <h3 className="truncate text-sm font-semibold">{colName(col, t)}</h3>
-        <span className="text-xs text-zinc-500">{tasks.length}</span>
-        <button type="button" aria-label={t("kanban.addTask")} title={t("kanban.addTask")} onClick={() => openNewTask({ project_id: col.project_id, status: col.status_key })} className="ml-auto rounded-md p-1 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800">
+        <h3 className="truncate text-sm font-medium">{colName(col, t)}</h3>
+        <span className="text-xs text-ink-3">{tasks.length}</span>
+        <button type="button" aria-label={t("kanban.addTask")} title={t("kanban.addTask")} onClick={() => openNewTask({ project_id: col.project_id, status: col.status_key })} className="ml-auto rounded-md p-1 text-ink-3 hover:bg-hover">
           <Plus size={14} />
         </button>
         {menu}
       </header>
       <SortableContext items={tasks.map((x) => x.id)} strategy={verticalListSortingStrategy}>
-        <div ref={setNodeRef} className={clsx("flex min-h-16 flex-1 flex-col gap-2 rounded-b-xl px-2 pb-2", isOver && "bg-indigo-50 dark:bg-indigo-950/30")}>
+        <div ref={setNodeRef} className={clsx("flex min-h-16 flex-1 flex-col gap-2 rounded-b-xl px-2 pb-2", isOver && "bg-accent-soft")}>
           {tasks.map((x) => <Card key={x.id} task={x} />)}
-          {tasks.length === 0 && <p className="px-1 py-3 text-center text-xs text-zinc-400">{t("kanban.emptyColumn")}</p>}
+          {tasks.length === 0 && <p className="px-1 py-3 text-center text-xs text-ink-3">{t("kanban.emptyColumn")}</p>}
         </div>
       </SortableContext>
     </section>
@@ -86,19 +86,19 @@ function ColumnMenu({ col, canMove, onAction }: { col: KanbanColumn; canMove: [b
   const [open, setOpen] = useState(false);
   const name = colName(col, t);
   const item = (a: Parameters<typeof onAction>[0], label: string, disabled = false) => (
-    <button type="button" role="menuitem" disabled={disabled} onClick={() => { setOpen(false); onAction(a); }} className="w-full rounded-md px-2.5 py-1.5 text-left hover:bg-zinc-100 disabled:opacity-40 dark:hover:bg-zinc-800">
+    <button type="button" role="menuitem" disabled={disabled} onClick={() => { setOpen(false); onAction(a); }} className="w-full rounded-md px-2.5 py-1.5 text-left hover:bg-hover disabled:opacity-40">
       {label}
     </button>
   );
   return (
     <div className="relative">
-      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={t("kanban.columnMenu", { name })} onClick={() => setOpen(!open)} className="rounded-md p-1 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800">
+      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={t("kanban.columnMenu", { name })} onClick={() => setOpen(!open)} className="rounded-md p-1 text-ink-3 hover:bg-hover">
         <MoreHorizontal size={14} />
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} aria-hidden />
-          <div role="menu" onKeyDown={(e) => e.key === "Escape" && setOpen(false)} className="absolute right-0 z-20 mt-1 w-48 rounded-lg border border-zinc-200 bg-white p-1 text-sm shadow-md dark:border-zinc-700 dark:bg-zinc-900">
+          <div role="menu" onKeyDown={(e) => e.key === "Escape" && setOpen(false)} className="absolute right-0 z-20 mt-1 w-48 rounded-lg border border-line bg-surface p-1 text-sm shadow-md">
             {item("rename", t("kanban.rename"))}
             {item("left", t("kanban.moveLeft"), !canMove[0])}
             {item("right", t("kanban.moveRight"), !canMove[1])}
@@ -120,16 +120,15 @@ export default function KanbanBoard({ projectId, filters = NO_FILTERS }: { proje
   const [renaming, setRenaming] = useState<KanbanColumn | null>(null);
   const [deleting, setDeleting] = useState<KanbanColumn | null>(null);
   const [adding, setAdding] = useState(false);
-  const colKey = ["kanban", "columns", projectId];
-  const taskKey = ["tasks", "board", projectId];
-  const { data: columns = [] } = useQuery({ queryKey: colKey, queryFn: () => api.kanban.listColumns(projectId) });
-  const { data: tasks = [] } = useQuery({ queryKey: taskKey, queryFn: () => api.tasks.list({ project_id: projectId, include_done: true }) });
+  const taskQuery = q.tasks.list({ project_id: projectId, include_done: true });
+  const { data: columns = [] } = useQuery(q.kanban.columns(projectId));
+  const { data: tasks = [] } = useQuery(taskQuery);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates, keyboardCodes: { start: ["Space"], cancel: ["Escape"], end: ["Space"] } }),
   );
-  const onError = (e: unknown) => toast("error", String(e));
+  const onError = toastError;
 
   const passes = (x: Task) =>
     (!filters.priority || x.priority === Number(filters.priority)) &&
@@ -170,7 +169,7 @@ export default function KanbanBoard({ projectId, filters = NO_FILTERS }: { proje
     // Tri automatique actif : seule la colonne change, la position reste automatique.
     const position = filters.sort === "manual" ? dropPosition(list, id, overCard) : undefined;
     if (sameCol && position === undefined) return;
-    qc.setQueryData<Task[]>(taskKey, (old) =>
+    qc.setQueryData(taskQuery.queryKey, (old) =>
       old?.map((x) => (x.id === id ? { ...x, column_id: target!.id, status: target!.status_key as TaskStatus, position: position ?? x.position } : x)),
     );
     move.mutate({ id, column_id: target.id, position });
@@ -212,10 +211,10 @@ export default function KanbanBoard({ projectId, filters = NO_FILTERS }: { proje
           <div className="flex w-40 shrink-0 flex-col gap-2">
             <Button size="sm" onClick={() => setAdding(true)}><Plus size={14} /> {t("kanban.addColumn")}</Button>
             {hiddenCols.length > 0 && (
-              <div className="rounded-lg border border-dashed border-zinc-300 p-2 text-xs dark:border-zinc-700">
-                <p className="mb-1 text-zinc-500">{t("kanban.hiddenColumns")}</p>
+              <div className="rounded-lg border border-dashed border-line-strong p-2 text-xs">
+                <p className="mb-1 text-ink-3">{t("kanban.hiddenColumns")}</p>
                 {hiddenCols.map((c) => (
-                  <button key={c.id} type="button" onClick={() => colMut.mutate(() => api.kanban.setColumnHidden(c.id, false))} aria-label={t("kanban.show", { name: colName(c, t) })} className="flex w-full items-center gap-1.5 rounded px-1 py-1 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                  <button key={c.id} type="button" onClick={() => colMut.mutate(() => api.kanban.setColumnHidden(c.id, false))} aria-label={t("kanban.show", { name: colName(c, t) })} className="flex w-full items-center gap-1.5 rounded px-1 py-1 text-left hover:bg-hover">
                     <Eye size={12} aria-hidden /> <span className="truncate">{colName(c, t)}</span>
                   </button>
                 ))}
@@ -277,7 +276,6 @@ export default function KanbanBoard({ projectId, filters = NO_FILTERS }: { proje
 function ColumnNameDialog({ open, title, initial, withStatus, onClose, onSubmit }: {
   open: boolean; title: string; initial: string; withStatus?: boolean; onClose: () => void; onSubmit: (name: string, status: TaskStatus) => void;
 }) {
-  const { t } = useTranslation();
   return (
     <Dialog open={open} onClose={onClose} title={title}>
       {open && <NameForm initial={initial} withStatus={withStatus} onClose={onClose} onSubmit={onSubmit} />}
@@ -299,7 +297,7 @@ function NameForm({ initial, withStatus, onClose, onSubmit }: {
           <Select label={t("kanban.linkedStatus")} value={status} onChange={(e) => setStatus(e.target.value as TaskStatus)}>
             {TASK_STATUSES.map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
           </Select>
-          <p className="mt-1 text-xs text-zinc-500">{t("kanban.linkedStatusHint")}</p>
+          <p className="mt-1 text-xs text-ink-3">{t("kanban.linkedStatusHint")}</p>
         </div>
       )}
       <div className="flex justify-end gap-2">

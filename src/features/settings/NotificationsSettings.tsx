@@ -3,10 +3,11 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Mail, Trash2 } from "lucide-react";
-import { api } from "../../lib/api";
+import { api, errMsg } from "../../lib/api";
 import { Button, Checkbox, Input, toast } from "../../components/ui";
 import { DigestLog, DigestPreviewAndSend } from "../digest/DigestPanel";
-import { FlagRow, Row, Section, SettingRow, errMsg, useSaveSetting, useSchema, useSettingEntries } from "./settingsUi";
+import { FlagRow, Row, Section, SettingRow, useSaveSetting, useSchema, useSettingEntries } from "./settingsUi";
+import { q } from "../../lib/queries";
 
 /** Formulaire e-mail reutilise par l'assistant de premier lancement. */
 export function SmtpForm() {
@@ -14,7 +15,7 @@ export function SmtpForm() {
   const qc = useQueryClient();
   const [password, setPassword] = useState("");
   const [testing, setTesting] = useState(false);
-  const { data: hasPwd } = useQuery({ queryKey: ["settings", "secret", "smtp_password"], queryFn: () => api.secrets.has("smtp_password") });
+  const { data: hasPwd } = useQuery(q.settings.hasSecret("smtp_password"));
 
   const gmail = async () => {
     try {
@@ -92,8 +93,8 @@ export function SmtpForm() {
         </form>
       </Row>
       <div className="px-4 py-3">
-        <details className="text-sm text-zinc-600 dark:text-zinc-400">
-          <summary className="cursor-pointer font-medium text-zinc-800 dark:text-zinc-200">{t("settings.smtp.gmailHelpTitle")}</summary>
+        <details className="text-sm text-ink-2">
+          <summary className="cursor-pointer font-medium text-ink">{t("settings.smtp.gmailHelpTitle")}</summary>
           <ol className="mt-2 list-decimal space-y-1 pl-5">
             {[1, 2, 3, 4].map((i) => (
               <li key={i}>{t(`settings.smtp.gmailStep${i}`)}</li>
@@ -139,7 +140,7 @@ function ProjectsChecklist() {
   const { t } = useTranslation();
   const { value } = useSettingEntries();
   const save = useSaveSetting();
-  const { data: projects = [] } = useQuery({ queryKey: ["projects", "list"], queryFn: () => api.projects.list() });
+  const { data: projects = [] } = useQuery(q.projects.list());
   const selected = value<string[]>("digest.projects", []);
   const ids = projects.map((p) => p.id);
   const included = (id: string) => selected.length === 0 || selected.includes(id);

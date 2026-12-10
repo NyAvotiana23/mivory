@@ -20,7 +20,6 @@
     "color": "Color",
     "icon": "Icon",
     "today": "Today",
-    "comingSoon": "This section is coming soon.",
     "ai": "AI",
     "notes": "Notes",
     "tasks": "Tasks"
@@ -35,7 +34,8 @@
     "projects": "Projects",
     "settings": "Settings",
     "newProject": "New project",
-    "mainNav": "Main navigation"
+    "mainNav": "Main navigation",
+    "favorite": "Favorite"
   },
   "status": {
     "proposed": "Proposed",
@@ -104,7 +104,7 @@
     "search": "Search",
     "note": "Note",
     "settings": "Settings",
-    "onboarding": "Welcome to ai-note"
+    "onboarding": "Welcome to Mivory"
   },
   "theme": {
     "system": "System",
@@ -133,7 +133,9 @@
       "audioPerLanguage": "Audio minutes per language",
       "empty": "No data yet.",
       "weekOf": "Week of {{date}}",
-      "minutes": "{{n}} min"
+      "minutes": "{{n}} min",
+      "vsLastWeek": "{{diff}} vs last week",
+      "total": "{{n}} over {{weeks}} weeks"
     },
     "day": {
       "title": "My day",
@@ -167,6 +169,7 @@
     "status": "Status",
     "priority": "Priority",
     "due": "Due date",
+    "dueTime": "Due time",
     "planned": "Planned date",
     "estimate": "Estimate (min)",
     "tags": "Tags",
@@ -314,7 +317,15 @@
     "exported": "Exported: {{path}}",
     "capturedAt": "Captured {{date}}",
     "model": "Model: {{model}}",
-    "moreActions": "More actions"
+    "moreActions": "More actions",
+    "openNote": "Open note",
+    "manualCopy": "Copy prompt",
+    "manualCopied": "Prompt copied: paste it into your AI, then paste its answer here.",
+    "manualPaste": "Paste answer",
+    "manualTitle": "AI answer",
+    "manualHint": "Paste the AI's JSON answer. Unedited AI tasks of this note are replaced.",
+    "manualApply": "Apply",
+    "manualApplied": "{{count}} task(s) created"
   },
   "trash": {
     "title": "Trash",
@@ -419,7 +430,7 @@
     },
     "update": {
       "title": "Updates",
-      "hint": "ai-note checks for new versions published on GitHub Releases.",
+      "hint": "Mivory checks for new versions published on GitHub Releases.",
       "version": "Installed version: {{version}}",
       "check": "Check for updates",
       "checking": "Checking…",
@@ -474,7 +485,25 @@
       "normal": "Normal",
       "wizard": "First-run wizard",
       "wizardHint": "Go through the setup steps again.",
-      "wizardOpen": "Open the wizard"
+      "wizardOpen": "Open the wizard",
+      "mcp": {
+        "title": "AI assistants (MCP)",
+        "hint": "Let Claude (and later ChatGPT) read and edit your notes, tasks and projects through a local MCP server. Only this computer can connect, and every request needs the access token. Assistants cannot empty the trash, delete projects, or change settings.",
+        "url": "Server address",
+        "token": "Access token",
+        "tokenHint": "Treat it like a password. Regenerate it if it leaks.",
+        "copyToken": "Copy token",
+        "regenerate": "Regenerate",
+        "regenerated": "New token created. Update your assistants.",
+        "copied": "Copied.",
+        "claudeCode": "Claude Code",
+        "claudeCodeHint": "Run this command in a terminal.",
+        "claudeDesktop": "Claude Desktop",
+        "claudeDesktopHint": "Paste into %APPDATA%\\Claude\\claude_desktop_config.json, then restart Claude Desktop. Needs Node.js.",
+        "copy": "Copy",
+        "restart": "Restart now",
+        "restartHint": "Changes to these settings apply after a restart."
+      }
     },
     "smtp": {
       "title": "E-mail",
@@ -490,7 +519,7 @@
       "passwordDelete": "Delete the password",
       "gmailHelpTitle": "How do I get a Gmail app password?",
       "gmailStep1": "On your Google account, turn on 2-step verification.",
-      "gmailStep2": "At myaccount.google.com → Security → App passwords, create a password for \"ai-note\" and copy the 16 characters.",
+      "gmailStep2": "At myaccount.google.com → Security → App passwords, create a password for \"Mivory\" and copy the 16 characters.",
       "gmailStep3": "Click \"Gmail\" above, enter your Gmail address as the username, then paste the app password.",
       "gmailStep4": "Click \"Send a test e-mail\". Your regular account password does not work.",
       "test": "Send a test e-mail",
@@ -573,7 +602,7 @@
       },
       "app_autostart": {
         "label": "Start with Windows",
-        "hint": "ai-note starts minimized in the notification area."
+        "hint": "Mivory starts minimized in the notification area."
       },
       "widget_visible": {
         "label": "Show the widget"
@@ -636,7 +665,7 @@
         "label": "Shortcut: show/hide the widget"
       },
       "hotkey_open_app": {
-        "label": "Shortcut: open ai-note"
+        "label": "Shortcut: open Mivory"
       },
       "audio_low_disk_threshold_gb": {
         "label": "Low disk space alert (GB)",
@@ -685,6 +714,14 @@
       "smtp_from": {
         "label": "Sender",
         "hint": "Empty = the username."
+      },
+      "mcp_enabled": {
+        "label": "Enable AI assistant access",
+        "hint": "Applied after restarting the app."
+      },
+      "mcp_port": {
+        "label": "Port",
+        "hint": "Applied after restarting the app."
       }
     }
   },
@@ -762,7 +799,7 @@
     "exportChoose": "Choose destination…"
   },
   "onboarding": {
-    "welcome": "Welcome to ai-note",
+    "welcome": "Welcome to Mivory",
     "progress": "Wizard progress",
     "done": "Done",
     "back": "Back",
@@ -780,7 +817,7 @@
     },
     "ai": {
       "title": "Artificial intelligence",
-      "intro": "ai-note uses Hugging Face to transcribe and analyze your notes.",
+      "intro": "Mivory uses Hugging Face to transcribe and analyze your notes.",
       "step1": "Create a token at",
       "step2": "Give it the \"Make calls to Inference Providers\" permission, then paste it below.",
       "token": "Hugging Face token",
@@ -797,7 +834,7 @@
       "voice": "Start / stop a voice note",
       "text": "New text note",
       "widget": "Show / hide the widget",
-      "app": "Open ai-note",
+      "app": "Open Mivory",
       "change": "You can change them in Settings → Capture and shortcuts."
     },
     "project": {
@@ -820,7 +857,8 @@
       "placeholder": "Write your note…  Ctrl+Enter to save, Esc to close.",
       "save": "Save",
       "close": "Close",
-      "project": "Destination project"
+      "project": "Destination project",
+      "saveKeys": "Ctrl Enter"
     },
     "hotkeys": "Global shortcuts",
     "hotkeysHint": "A modifier (Ctrl, Alt, Shift) plus a key. Changes apply immediately.",
@@ -828,7 +866,7 @@
       "voice_toggle": "Start / stop a voice note",
       "text_note": "Quick text note",
       "toggle_widget": "Show / hide the widget",
-      "open_app": "Open ai-note"
+      "open_app": "Open Mivory"
     },
     "change": "Change",
     "cancel": "Cancel",
@@ -872,7 +910,7 @@
     "language": "Note language",
     "langAuto": "Auto",
     "textNote": "Text note",
-    "openApp": "Open ai-note",
+    "openApp": "Open Mivory",
     "expand": "Expand widget",
     "collapse": "Collapse widget",
     "menu": "Widget menu",
@@ -913,7 +951,8 @@
       "hf_asr": "Hugging Face ASR",
       "openai_compatible_chat": "OpenAI-compatible API (chat)",
       "openai_compatible_stt": "OpenAI-compatible API (transcription)",
-      "anthropic": "Anthropic"
+      "anthropic": "Anthropic",
+      "local_whisper": "Local Whisper (faster-whisper, Python)"
     },
     "model": "Model",
     "baseUrl": "Base URL",
