@@ -4,13 +4,15 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
-  AppWindow, Check, ChevronDown, CircleAlert, EyeOff, Loader, LocateFixed, MicOff, MoreHorizontal, PenLine, Square, X,
+  AppWindow, Check, ChevronDown, CircleAlert, EyeOff, Loader, LocateFixed, Mic, MoreHorizontal, PenLine, Square, X,
 } from "lucide-react";
 import clsx from "clsx";
-import { api, captureApi, type NoteSummary, type Project } from "../../lib/api";
+import { api, captureApi, type NoteSummary, type Project, errMsg } from "../../lib/api";
 import { EVT, useInvalidateOnDataChanged, useTauriEvent, type NoteStatusEvent, type ToastEvent } from "../../lib/events";
 import { useAppearance, useSetting } from "../../lib/theme";
-import { formatClock, useRecording } from "./useRecording";
+import { useRecording } from "./useRecording";
+import { formatDuration } from "../../lib/dates";
+import { q } from "../../lib/queries";
 
 const LANGS = ["auto", "fr", "mg", "en"] as const;
 const CANCEL_CONFIRM_MS = 10_000;
@@ -52,7 +54,7 @@ function IconButton({ label, onClick, children, className }: { label: string; on
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={clsx("grid size-7 place-items-center rounded-md text-zinc-500 hover:bg-zinc-200/70 dark:text-zinc-400 dark:hover:bg-zinc-700/70", className)}
+      className={clsx("grid size-7 place-items-center rounded-md text-ink-3 hover:bg-hover", className)}
     >
       {children}
     </button>
@@ -62,8 +64,8 @@ function IconButton({ label, onClick, children, className }: { label: string; on
 function aiIcon(status: string) {
   if (status === "analyzed") return <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden />;
   if (status.startsWith("error")) return <CircleAlert className="size-3.5 text-amber-600 dark:text-amber-400" aria-hidden />;
-  if (status === "transcribing" || status === "analyzing") return <Loader className="size-3.5 animate-spin text-indigo-600 dark:text-indigo-400" aria-hidden />;
-  return <span aria-hidden className="mx-1 size-1.5 rounded-full bg-zinc-400" />;
+  if (status === "transcribing" || status === "analyzing") return <Loader className="size-3.5 animate-spin text-accent" aria-hidden />;
+  return <span aria-hidden className="mx-1 size-1.5 rounded-full bg-ink-3" />;
 }
 
 export function WidgetApp() {
@@ -114,9 +116,9 @@ export function WidgetApp() {
     };
   }, []);
 
-  const { data: projects = [] } = useQuery({ queryKey: ["projects", "list"], queryFn: () => api.projects.list() });
-  const { data: notes = [] } = useQuery({ queryKey: ["notes", "widget"], queryFn: () => api.notes.list({ limit: 3 }) });
-  const { data: day } = useQuery({ queryKey: ["tasks", "widget-day"], queryFn: () => api.tasks.myDay() });
+  const { data: projects = [] } = useQuery(q.projects.list());
+  const { data: notes = [] } = useQuery(q.notes.list({ limit: 3 }));
+  const { data: day } = useQuery(q.tasks.myDay());
   const nextTasks = [...(day?.overdue ?? []), ...(day?.today ?? [])].filter((x) => x.status !== "done" && x.status !== "cancelled").slice(0, 3);
 
   const favorites = projects.filter((p) => p.is_favorite).slice(0, 9);
@@ -153,7 +155,7 @@ export function WidgetApp() {
     try {
       await fn();
     } catch (e) {
-      say("error", String(e));
+      say("error", errMsg(e));
     }
   };
   const toggleRecording = () => run(() => (recording ? captureApi.stop() : captureApi.start()));
@@ -172,7 +174,7 @@ export function WidgetApp() {
   };
 
   const warn = recording && rec.warning_near_max;
-  const recLabel = `${t("widget.rec")} ${formatClock(rec.elapsed_ms)}`;
+  const recLabel = `${t("widget.rec")} ${formatDuration(rec.elapsed_ms)}`;
 
   if (!expanded) {
     return (
@@ -189,16 +191,16 @@ export function WidgetApp() {
           title={recording ? recLabel : t("widget.expand")}
           className={clsx(
             "grid size-full place-items-center rounded-full shadow-md ring-1 ring-black/10",
-            recording ? "bg-red-600 text-white" : "bg-white text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-white/10",
+            recording ? "bg-red-600 text-white" : "bg-surface text-ink-3",
           )}
         >
           {recording ? (
             <span className="flex flex-col items-center leading-none">
               <span aria-hidden className="mb-0.5 size-1.5 animate-pulse rounded-full bg-white" />
-              <span className="text-[10px] font-bold tracking-wide">{t("widget.rec")}</span>
+              <span className="text-[11px] font-medium">{t("widget.rec")}</span>
             </span>
           ) : (
-            <MicOff className="size-5" aria-hidden />
+            <Mic className="size-5" aria-hidden />
           )}
         </button>
       </div>
@@ -207,9 +209,9 @@ export function WidgetApp() {
 
   return (
     <div className="size-full p-1" style={{ opacity }} onContextMenu={openMenu}>
-      <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 text-zinc-900 shadow-lg dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
+      <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-sunken text-ink shadow-lg">
         <div data-tauri-drag-region className="flex h-9 shrink-0 items-center justify-between pr-1.5 pl-3">
-          <span className="pointer-events-none text-xs font-semibold text-zinc-500 dark:text-zinc-400">ai-note</span>
+          <span className="pointer-events-none text-xs font-medium text-ink-3">ai-note</span>
           <div className="flex">
             <IconButton label={t("widget.menu")} onClick={() => setMenu({ x: 130, y: 36 })}>
               <MoreHorizontal className="size-4" aria-hidden />
@@ -228,18 +230,18 @@ export function WidgetApp() {
               onClick={() => void toggleRecording()}
               aria-label={recording ? `${t("widget.stop")} (${recLabel})` : t("widget.record")}
               className={clsx(
-                "flex h-[76px] min-w-0 flex-1 flex-col justify-center gap-1.5 rounded-xl px-3 text-left transition-colors",
+                "flex h-19 min-w-0 flex-1 flex-col justify-center gap-1.5 rounded-xl px-3 text-left transition-colors",
                 recording
-                  ? clsx("bg-red-600 text-white hover:bg-red-500", warn && "animate-pulse")
-                  : "bg-zinc-200/70 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700/80",
+                  ? clsx("bg-red-600 text-white hover:bg-red-700", warn && "ring-2 ring-amber-300 ring-inset")
+                  : "bg-hover text-ink-2 hover:bg-hover",
               )}
             >
               {recording ? (
                 <>
                   <span className="flex items-center gap-2">
                     <span aria-hidden className="size-2.5 animate-pulse rounded-full bg-white" />
-                    <span className="text-sm font-bold tracking-wider">{t("widget.rec")}</span>
-                    <span className="ml-auto text-2xl leading-none font-semibold tabular-nums">{formatClock(rec.elapsed_ms)}</span>
+                    <span className="text-sm font-medium">{t("widget.rec")}</span>
+                    <span className="ml-auto font-mono text-2xl leading-none tabular-nums">{formatDuration(rec.elapsed_ms)}</span>
                   </span>
                   <span aria-hidden className="h-1.5 overflow-hidden rounded-full bg-white/25">
                     <span className="block h-full rounded-full bg-white transition-[width] duration-100" style={{ width: `${Math.round(rec.level * 100)}%` }} />
@@ -251,10 +253,10 @@ export function WidgetApp() {
                 </>
               ) : (
                 <span className="flex items-center gap-3">
-                  <MicOff className="size-7 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden />
+                  <Mic className="size-7 shrink-0 text-ink-3" aria-hidden />
                   <span className="min-w-0">
-                    <span className="block text-sm font-semibold">{t("widget.record")}</span>
-                    <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">{t("widget.micIdle")} · {hotkey}</span>
+                    <span className="block text-sm font-medium">{t("widget.record")}</span>
+                    <span className="block truncate text-xs text-ink-3">{t("widget.micIdle")} · {hotkey}</span>
                   </span>
                 </span>
               )}
@@ -267,7 +269,7 @@ export function WidgetApp() {
                 title={cancelArmed ? t("widget.cancelConfirm") : t("widget.cancel")}
                 className={clsx(
                   "grid w-10 shrink-0 place-items-center rounded-xl border text-xs font-medium",
-                  cancelArmed ? "border-red-600 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300" : "border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800",
+                  cancelArmed ? "border-red-600 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300" : "border-line-strong text-ink-2 hover:bg-hover",
                 )}
               >
                 {cancelArmed ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
@@ -292,7 +294,7 @@ export function WidgetApp() {
                     });
                     setChanging(false);
                   }}
-                  className="min-w-0 flex-1 rounded border border-emerald-300 bg-white px-1 py-0.5 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="min-w-0 flex-1 rounded border border-line-strong bg-surface px-1 py-0.5 text-ink"
                 >
                   {projects.map((p) => (
                     <option key={p.id} value={p.id}>{p.name}</option>
@@ -311,11 +313,11 @@ export function WidgetApp() {
 
           {/* Destination toujours visible (F-CAP-05) */}
           <label className="flex flex-col gap-1">
-            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">{t("widget.destination")}</span>
+            <span className="text-[11px] font-medium text-ink-3">{t("widget.destination")}</span>
             <select
               value={destId}
               onChange={(e) => void chooseProject(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-sm dark:border-zinc-700 dark:bg-zinc-800"
+              className="w-full rounded-lg border border-line-strong bg-surface px-2 py-1.5 text-sm"
             >
               {favorites.length > 0 && (
                 <optgroup label={t("widget.favorites")}>
@@ -332,7 +334,7 @@ export function WidgetApp() {
             </select>
           </label>
 
-          <div role="radiogroup" aria-label={t("widget.language")} className="flex gap-1 rounded-lg bg-zinc-200/60 p-0.5 dark:bg-zinc-800">
+          <div role="radiogroup" aria-label={t("widget.language")} className="flex gap-1 rounded-lg bg-hover p-0.5">
             {LANGS.map((l) => (
               <button
                 key={l}
@@ -342,7 +344,7 @@ export function WidgetApp() {
                 onClick={() => void run(() => api.settings.set("capture.forced_language", l))}
                 className={clsx(
                   "h-6 flex-1 rounded-md text-xs font-medium",
-                  lang === l ? "bg-white text-indigo-700 shadow-sm dark:bg-zinc-700 dark:text-indigo-300" : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200",
+                  lang === l ? "bg-surface text-ink shadow-[0_0_0_1px_var(--line)]" : "text-ink-3 hover:text-ink",
                 )}
               >
                 {l === "auto" ? t("widget.langAuto") : l.toUpperCase()}
@@ -351,11 +353,11 @@ export function WidgetApp() {
           </div>
 
           <div className="flex gap-2">
-            <button type="button" onClick={() => void captureApi.openQuickNote()} className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-zinc-300 text-xs font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">
+            <button type="button" onClick={() => void captureApi.openQuickNote()} className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-line-strong text-xs font-medium hover:bg-hover">
               <PenLine className="size-3.5" aria-hidden />
               {t("widget.textNote")}
             </button>
-            <button type="button" onClick={() => void captureApi.openMain()} className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-zinc-300 text-xs font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">
+            <button type="button" onClick={() => void captureApi.openMain()} className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-line-strong text-xs font-medium hover:bg-hover">
               <AppWindow className="size-3.5" aria-hidden />
               {t("widget.openApp")}
             </button>
@@ -363,21 +365,21 @@ export function WidgetApp() {
 
           {/* Etat IA des dernieres notes (F-WID-05) */}
           <section aria-label={t("widget.aiStatus")} className="flex flex-col gap-1">
-            <h2 className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">{t("widget.aiStatus")}</h2>
-            {notes.length === 0 && <p className="text-xs text-zinc-400">{t("widget.noNotes")}</p>}
+            <h2 className="text-[11px] font-medium text-ink-3">{t("widget.aiStatus")}</h2>
+            {notes.length === 0 && <p className="text-xs text-ink-3">{t("widget.noNotes")}</p>}
             {notes.slice(0, 2).map((n: NoteSummary) => (
               <p key={n.id} className="flex items-center gap-1.5 text-xs">
                 {aiIcon(n.status)}
                 <span className="min-w-0 flex-1 truncate">{n.title || t("widget.untitled")}</span>
-                <span className="shrink-0 text-zinc-500 dark:text-zinc-400">{t(`widget.status.${n.status}`)}</span>
+                <span className="shrink-0 text-ink-3">{t(`widget.status.${n.status}`)}</span>
               </p>
             ))}
           </section>
 
           {/* Prochaines taches du jour (F-WID-06) */}
           <section aria-label={t("widget.nextTasks")} className="flex flex-col gap-1">
-            <h2 className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">{t("widget.nextTasks")}</h2>
-            {nextTasks.length === 0 && <p className="text-xs text-zinc-400">{t("widget.noTasks")}</p>}
+            <h2 className="text-[11px] font-medium text-ink-3">{t("widget.nextTasks")}</h2>
+            {nextTasks.length === 0 && <p className="text-xs text-ink-3">{t("widget.noTasks")}</p>}
             {nextTasks.map((task) => (
               <p key={task.id} className="flex items-center gap-1.5 text-xs">
                 <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: task.project_color }} />
@@ -387,7 +389,7 @@ export function WidgetApp() {
           </section>
 
           {flash && (
-            <p role="status" className={clsx("rounded-lg px-2.5 py-1.5 text-xs", flash.kind === "error" ? "bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200" : "bg-zinc-200/70 dark:bg-zinc-800")}>
+            <p role="status" className={clsx("rounded-lg px-2.5 py-1.5 text-xs", flash.kind === "error" ? "bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200" : "bg-hover")}>
               {flash.message}
             </p>
           )}
@@ -400,7 +402,7 @@ export function WidgetApp() {
               role="menu"
               aria-label={t("widget.menu")}
               style={{ left: menu.x, top: menu.y }}
-              className="absolute z-20 w-44 rounded-lg border border-zinc-200 bg-white p-1 text-xs shadow-lg dark:border-zinc-700 dark:bg-zinc-800"
+              className="absolute z-20 w-44 rounded-lg border border-line bg-surface p-1 text-xs shadow-lg"
             >
               <MenuItem icon={<EyeOff className="size-3.5" />} label={t("widget.hide")} onClick={() => { setMenu(null); void captureApi.widget.hide(); }} />
               <MenuItem icon={<LocateFixed className="size-3.5" />} label={t("widget.resetPosition")} onClick={() => { setMenu(null); void captureApi.widget.resetPosition(); }} />
@@ -416,7 +418,7 @@ export function WidgetApp() {
                   onChange={(e) => setOpacity(Number(e.target.value))}
                   onMouseUp={() => void run(() => api.settings.set("widget.opacity", opacity))}
                   onKeyUp={() => void run(() => api.settings.set("widget.opacity", opacity))}
-                  className="accent-indigo-600"
+                  className="accent-accent"
                 />
               </label>
             </div>
@@ -429,7 +431,7 @@ export function WidgetApp() {
 
 function MenuItem({ icon, label, onClick }: { icon: ReactNode; label: string; onClick: () => void }) {
   return (
-    <button type="button" role="menuitem" onClick={onClick} className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-zinc-100 dark:hover:bg-zinc-700">
+    <button type="button" role="menuitem" onClick={onClick} className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-hover">
       {icon}
       {label}
     </button>

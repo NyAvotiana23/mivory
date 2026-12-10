@@ -20,7 +20,6 @@
     "color": "Color",
     "icon": "Icon",
     "today": "Today",
-    "comingSoon": "This section is coming soon.",
     "ai": "AI",
     "notes": "Notes",
     "tasks": "Tasks"
@@ -35,7 +34,8 @@
     "projects": "Projects",
     "settings": "Settings",
     "newProject": "New project",
-    "mainNav": "Main navigation"
+    "mainNav": "Main navigation",
+    "favorite": "Favorite"
   },
   "status": {
     "proposed": "Proposed",
@@ -133,7 +133,9 @@
       "audioPerLanguage": "Audio minutes per language",
       "empty": "No data yet.",
       "weekOf": "Week of {{date}}",
-      "minutes": "{{n}} min"
+      "minutes": "{{n}} min",
+      "vsLastWeek": "{{diff}} vs last week",
+      "total": "{{n}} over {{weeks}} weeks"
     },
     "day": {
       "title": "My day",
@@ -167,6 +169,7 @@
     "status": "Status",
     "priority": "Priority",
     "due": "Due date",
+    "dueTime": "Due time",
     "planned": "Planned date",
     "estimate": "Estimate (min)",
     "tags": "Tags",
@@ -314,7 +317,15 @@
     "exported": "Exported: {{path}}",
     "capturedAt": "Captured {{date}}",
     "model": "Model: {{model}}",
-    "moreActions": "More actions"
+    "moreActions": "More actions",
+    "openNote": "Open note",
+    "manualCopy": "Copy prompt",
+    "manualCopied": "Prompt copied: paste it into your AI, then paste its answer here.",
+    "manualPaste": "Paste answer",
+    "manualTitle": "AI answer",
+    "manualHint": "Paste the AI's JSON answer. Unedited AI tasks of this note are replaced.",
+    "manualApply": "Apply",
+    "manualApplied": "{{count}} task(s) created"
   },
   "trash": {
     "title": "Trash",
@@ -846,7 +857,8 @@
       "placeholder": "Write your note…  Ctrl+Enter to save, Esc to close.",
       "save": "Save",
       "close": "Close",
-      "project": "Destination project"
+      "project": "Destination project",
+      "saveKeys": "Ctrl Enter"
     },
     "hotkeys": "Global shortcuts",
     "hotkeysHint": "A modifier (Ctrl, Alt, Shift) plus a key. Changes apply immediately.",
@@ -939,7 +951,8 @@
       "hf_asr": "Hugging Face ASR",
       "openai_compatible_chat": "OpenAI-compatible API (chat)",
       "openai_compatible_stt": "OpenAI-compatible API (transcription)",
-      "anthropic": "Anthropic"
+      "anthropic": "Anthropic",
+      "local_whisper": "Local Whisper (faster-whisper, Python)"
     },
     "model": "Model",
     "baseUrl": "Base URL",

@@ -2,10 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Mic, RotateCcw } from "lucide-react";
-import { api, captureApi } from "../../lib/api";
+import { api, captureApi, errMsg } from "../../lib/api";
 import { useTauriEvent } from "../../lib/events";
 import { useSetting } from "../../lib/theme";
 import { Button, Checkbox, Input, Select } from "../../components/ui";
+import { q } from "../../lib/queries";
 
 const HOTKEYS = ["voice_toggle", "text_note", "toggle_widget", "open_app"] as const;
 
@@ -35,7 +36,7 @@ function HotkeyField({ name }: { name: (typeof HOTKEYS)[number] }) {
         await api.settings.set(key, norm);
         setMsg({ ok: true, text: t("capture.hotkeyApplied", { combo: norm }) });
       } catch (e) {
-        setMsg({ ok: false, text: String(e) });
+        setMsg({ ok: false, text: errMsg(e) });
       }
     },
     [key, t],
@@ -62,7 +63,7 @@ function HotkeyField({ name }: { name: (typeof HOTKEYS)[number] }) {
     <div className="flex flex-col gap-1">
       <div className="flex items-center gap-2">
         <span className="min-w-0 flex-1 text-sm">{t(`capture.hk.${name}`)}</span>
-        <kbd className="rounded-md border border-zinc-300 bg-zinc-50 px-2 py-1 font-mono text-xs dark:border-zinc-700 dark:bg-zinc-800">
+        <kbd className="rounded-md border border-line-strong bg-sunken px-2 py-1 font-mono text-xs">
           {listening ? t("capture.pressKeys") : current}
         </kbd>
         <Button size="sm" onClick={() => { setMsg(null); setListening((v) => !v); }} aria-pressed={listening}>
@@ -78,7 +79,7 @@ function HotkeyField({ name }: { name: (typeof HOTKEYS)[number] }) {
               await api.settings.reset(key);
               setMsg({ ok: true, text: t("capture.hotkeyReset") });
             } catch (e) {
-              setMsg({ ok: false, text: String(e) });
+              setMsg({ ok: false, text: errMsg(e) });
             }
           }}
         >
@@ -115,7 +116,7 @@ export function MicTest() {
       await captureApi.levelTestStart();
       setOn(true);
     } catch (e) {
-      setError(String(e));
+      setError(errMsg(e));
     }
   }, []);
 
@@ -123,7 +124,7 @@ export function MicTest() {
   // Changer de micro pendant le test : on redemarre sur le nouveau.
   useEffect(() => {
     if (!on) return;
-    captureApi.levelTestStop().then(() => captureApi.levelTestStart()).catch((e) => { setError(String(e)); setOn(false); });
+    captureApi.levelTestStop().then(() => captureApi.levelTestStart()).catch((e) => { setError(errMsg(e)); setOn(false); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [device]);
 
@@ -140,12 +141,12 @@ export function MicTest() {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(level * 100)}
-          className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
+          className="h-2 flex-1 overflow-hidden rounded-full bg-hover"
         >
-          <div className="h-full rounded-full bg-indigo-500 transition-[width] duration-75" style={{ width: `${Math.round(level * 100)}%` }} />
+          <div className="h-full rounded-full bg-accent transition-[width] duration-75" style={{ width: `${Math.round(level * 100)}%` }} />
         </div>
       </div>
-      <p className="text-xs text-zinc-500 dark:text-zinc-400">{on ? t("capture.micTestHint") : t("capture.micTestIdle")}</p>
+      <p className="text-xs text-ink-3">{on ? t("capture.micTestHint") : t("capture.micTestIdle")}</p>
       {error && <p role="alert" className="text-xs text-amber-700 dark:text-amber-300">{error}</p>}
     </div>
   );
@@ -154,7 +155,7 @@ export function MicTest() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="text-sm font-semibold">{title}</h3>
+      <h3 className="text-sm font-medium">{title}</h3>
       {children}
     </section>
   );
@@ -173,13 +174,13 @@ export function CaptureSettings() {
   const [err, setErr] = useState("");
   useEffect(() => setMax(String(maxMin)), [maxMin]);
 
-  const { data: devices = [], refetch } = useQuery({ queryKey: ["audio", "devices"], queryFn: captureApi.listDevices, staleTime: 0 });
-  const set = (k: string, v: unknown) => api.settings.set(k, v).then(() => setErr(""), (e) => setErr(String(e)));
+  const { data: devices = [], refetch } = useQuery(q.settings.audioDevices());
+  const set = (k: string, v: unknown) => api.settings.set(k, v).then(() => setErr(""), (e) => setErr(errMsg(e)));
 
   return (
     <div className="flex flex-col gap-6">
       <Section title={t("capture.hotkeys")}>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("capture.hotkeysHint")}</p>
+        <p className="text-xs text-ink-3">{t("capture.hotkeysHint")}</p>
         {HOTKEYS.map((h) => <HotkeyField key={h} name={h} />)}
       </Section>
 

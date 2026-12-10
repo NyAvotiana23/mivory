@@ -20,14 +20,14 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: desktop
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx vitest run --passWithNoTests
       # Construit le frontend : tauri::generate_context! exige que ../dist existe.
       - run: npm run build
       - run: cargo test
-        working-directory: src-tauri
+        working-directory: desktop
 
   hygiene:
     runs-on: ubuntu-latest
@@ -42,5 +42,5 @@ jobs:
       # Licences des dependances Rust compatibles MIT (PRD 17).
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
-          manifest-path: src-tauri/Cargo.toml
+          manifest-path: desktop/Cargo.toml
           command: check licenses

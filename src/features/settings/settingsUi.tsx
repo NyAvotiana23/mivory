@@ -8,20 +8,17 @@ import clsx from "clsx";
 import { RotateCcw } from "lucide-react";
 import { api } from "../../lib/api";
 import type { SettingDef, SettingEntry } from "../../lib/api";
-import { Card, Select, fieldClass, toast } from "../../components/ui";
+import { Card, Select, fieldClass, toast, toastError } from "../../components/ui";
+import { q } from "../../lib/queries";
 
 export function useSchema() {
-  return useQuery({ queryKey: ["settings", "schema"], queryFn: api.settings.schema, staleTime: Infinity });
+  return useQuery(q.settings.schema());
 }
 
 export function useSettingEntries() {
-  const q = useQuery({ queryKey: ["settings", "all"], queryFn: api.settings.getAll });
-  const map = new Map<string, SettingEntry>((q.data ?? []).map((e) => [e.key, e]));
-  return { ...q, map, value: <T,>(key: string, fallback: T) => (map.get(key)?.value ?? fallback) as T };
-}
-
-export function errMsg(e: unknown): string {
-  return typeof e === "string" ? e : e instanceof Error ? e.message : JSON.stringify(e);
+  const query = useQuery(q.settings.all());
+  const map = new Map<string, SettingEntry>((query.data ?? []).map((e) => [e.key, e]));
+  return { ...query, map, value: <T,>(key: string, fallback: T) => (map.get(key)?.value ?? fallback) as T };
 }
 
 /** Enregistre un parametre ; toast succes/erreur (l'erreur du backend sert de validation). */
@@ -34,34 +31,34 @@ export function useSaveSetting() {
       qc.invalidateQueries({ queryKey: ["settings"] });
       toast("success", t("settings.saved"));
     },
-    onError: (e) => toast("error", errMsg(e)),
+    onError: toastError,
   });
 }
 
 export function useFlags() {
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: ["settings", "flags"], queryFn: api.flags.getAll });
+  const query = useQuery(q.settings.flags());
   const set = useMutation({
     mutationFn: ({ key, enabled }: { key: string; enabled: boolean }) => api.flags.set(key, enabled),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["settings"] }),
-    onError: (e) => toast("error", errMsg(e)),
+    onError: toastError,
   });
   const reset = useMutation({
     mutationFn: (key: string) => api.flags.reset(key),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["settings"] }),
-    onError: (e) => toast("error", errMsg(e)),
+    onError: toastError,
   });
-  return { flags: q.data ?? [], flag: (key: string) => q.data?.find((f) => f.key === key)?.enabled ?? false, set, reset };
+  return { flags: query.data ?? [], flag: (key: string) => query.data?.find((f) => f.key === key)?.enabled ?? false, set, reset };
 }
 
 export function Section({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
       <div>
-        <h2 className="text-sm font-semibold">{title}</h2>
-        {description && <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">{description}</p>}
+        <h2 className="text-sm font-medium">{title}</h2>
+        {description && <p className="mt-0.5 text-sm text-ink-3">{description}</p>}
       </div>
-      <Card className="divide-y divide-zinc-100 p-0 dark:divide-zinc-800">{children}</Card>
+      <Card className="divide-y divide-line p-0">{children}</Card>
     </section>
   );
 }
@@ -71,7 +68,7 @@ export function Row({ label, hint, children, stacked }: { label: string; hint?: 
     <div className={clsx("flex gap-4 px-4 py-3", stacked ? "flex-col" : "flex-col sm:flex-row sm:items-center sm:justify-between")}>
       <div className="min-w-0 sm:max-w-md">
         <div className="text-sm font-medium">{label}</div>
-        {hint && <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{hint}</div>}
+        {hint && <div className="mt-0.5 text-xs text-ink-3">{hint}</div>}
       </div>
       {children && <div className={clsx("flex shrink-0 items-center gap-2", stacked && "w-full")}>{children}</div>}
     </div>
@@ -88,8 +85,8 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={clsx(
-        "relative h-5 w-9 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-50",
-        checked ? "bg-indigo-600" : "bg-zinc-300 dark:bg-zinc-700",
+        "relative h-5 w-9 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50",
+        checked ? "bg-accent" : "bg-line-strong",
       )}
     >
       <span className={clsx("absolute top-0.5 left-0.5 size-4 rounded-full bg-white transition-transform", checked && "translate-x-4")} />
@@ -105,7 +102,7 @@ export function ResetButton({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       title={t("settings.reset")}
       aria-label={t("settings.reset")}
-      className="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:hover:bg-zinc-800"
+      className="rounded-md p-1 text-ink-3 hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
     >
       <RotateCcw size={14} />
     </button>
@@ -146,7 +143,7 @@ function Control({ def, entry, onSave, disabled }: { def: SettingDef; entry: Set
     case "float":
       return (
         <input
-          type="range" aria-label={label} className="w-44 accent-indigo-600"
+          type="range" aria-label={label} className="w-44 accent-accent"
           min={kind.min} max={kind.max} step={0.05} value={Number(server)} disabled={disabled}
           onChange={(e) => setDraft(e.target.value)}
           onPointerUp={() => onSave(Number(draft))}

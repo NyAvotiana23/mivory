@@ -78,20 +78,20 @@ export function CommandPalette() {
               aria-selected={i === cursor}
               onMouseEnter={() => setCursor(i)}
               onClick={() => pick(it)}
-              className={clsx("flex cursor-pointer items-start gap-2.5 rounded-lg px-2.5 py-2", i === cursor && "bg-indigo-50 dark:bg-indigo-950/60")}
+              className={clsx("flex cursor-pointer items-start gap-2.5 rounded-lg px-2.5 py-2", i === cursor && "bg-accent-soft")}
             >
-              {it.type === "task" ? <CheckSquare size={15} className="mt-0.5 shrink-0 text-zinc-400" aria-hidden /> : it.note.kind === "voice" ? <Mic size={15} className="mt-0.5 shrink-0 text-zinc-400" aria-hidden /> : <FileText size={15} className="mt-0.5 shrink-0 text-zinc-400" aria-hidden />}
+              {it.type === "task" ? <CheckSquare size={15} className="mt-0.5 shrink-0 text-ink-3" aria-hidden /> : it.note.kind === "voice" ? <Mic size={15} className="mt-0.5 shrink-0 text-ink-3" aria-hidden /> : <FileText size={15} className="mt-0.5 shrink-0 text-ink-3" aria-hidden />}
               <div className="min-w-0">
                 <p className="truncate">{it.type === "note" ? it.note.title || t("notes.untitled") : it.task.title}</p>
-                <p className="line-clamp-1 text-xs text-zinc-500">
+                <p className="line-clamp-1 text-xs text-ink-3">
                   {it.type === "note" ? <Snippet text={it.note.snippet} /> : it.task.project_name}
                 </p>
               </div>
             </li>
           ))}
-          {q && items.length === 0 && <li className="px-2 py-4 text-sm text-zinc-500">{t("search.empty", { q })}</li>}
+          {q && items.length === 0 && <li className="px-2 py-4 text-sm text-ink-3">{t("search.empty", { q })}</li>}
         </ul>
-        <p className="text-xs text-zinc-400">{t("search.hintKeys")}</p>
+        <p className="text-xs text-ink-3">{t("search.hintKeys")}</p>
       </div>
     </Dialog>
   );

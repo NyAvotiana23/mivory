@@ -2,11 +2,12 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
-import { api, TASK_STATUSES, type Task, type TaskFilters, type TaskStatus } from "../../lib/api";
+import { TASK_STATUSES, type Task, type TaskFilters, type TaskStatus } from "../../lib/api";
 import { addDays, todayISO } from "../../lib/dates";
 import { Button, Checkbox, EmptyState, Select } from "../../components/ui";
 import { openNewTask } from "./bus";
 import { TaskRow } from "./TaskRow";
+import { q } from "../../lib/queries";
 
 export type DueFilter = "" | "overdue" | "today" | "week" | "none";
 
@@ -38,7 +39,7 @@ export default function ProjectTasksTab({ projectId }: { projectId: string }) {
     ...(priority ? { priority: Number(priority) } : {}),
     ...(origin ? { origin: origin as "ai" | "manual" } : {}),
   };
-  const { data: all = [], isLoading } = useQuery({ queryKey: ["tasks", "list", filters], queryFn: () => api.tasks.list(filters) });
+  const { data: all = [], isLoading } = useQuery(q.tasks.list(filters));
   const tags = useMemo(() => [...new Set(all.flatMap((x) => x.tags))].sort(), [all]);
   const tasks = all.filter((x) => (!tag || x.tags.includes(tag)) && matchesDue(x, due));
   const dirty = priority || origin || status || tag || due;
@@ -77,7 +78,7 @@ export default function ProjectTasksTab({ projectId }: { projectId: string }) {
           </Button>
         )}
         <div className="ml-auto flex items-center gap-3">
-          <span className="text-xs text-zinc-500">{t("tasks.count", { count: tasks.length })}</span>
+          <span className="text-xs text-ink-3">{t("tasks.count", { count: tasks.length })}</span>
           <Button variant="primary" size="sm" onClick={() => openNewTask({ project_id: projectId })}>
             <Plus size={14} /> {t("tasks.new")}
           </Button>
@@ -85,7 +86,7 @@ export default function ProjectTasksTab({ projectId }: { projectId: string }) {
       </div>
 
       {isLoading ? (
-        <div className="flex flex-col gap-1" aria-busy>{[0, 1, 2, 3].map((i) => <div key={i} className="h-9 animate-pulse rounded-lg bg-zinc-100 dark:bg-zinc-800" />)}</div>
+        <div className="flex flex-col gap-1" aria-busy>{[0, 1, 2, 3].map((i) => <div key={i} className="h-9 animate-pulse rounded-lg bg-hover" />)}</div>
       ) : tasks.length === 0 ? (
         <EmptyState
           title={t("tasks.empty")}

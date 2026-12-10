@@ -2,18 +2,19 @@ import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import type { Priority } from "../../lib/api";
 
+// Seules P1 et P2 se signalent : une ligne de tache reste calme par defaut.
 const styles: Record<number, string> = {
-  1: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300",
-  2: "bg-orange-100 text-orange-900 dark:bg-orange-950 dark:text-orange-300",
-  3: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
-  4: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
+  1: "text-red-700 dark:text-red-400",
+  2: "text-amber-700 dark:text-amber-400",
+  3: "text-ink-3",
+  4: "text-ink-3",
 };
 
 /** P1..P4 : le texte porte l'information, la couleur n'est qu'un renfort. */
 export function PriorityBadge({ priority }: { priority: Priority | number }) {
   const { t } = useTranslation();
   return (
-    <span title={t(`priority.${priority}`)} className={clsx("inline-flex rounded-md px-1.5 py-0.5 text-xs font-semibold", styles[priority])}>
+    <span title={t(`priority.${priority}`)} className={clsx("inline-flex w-5 justify-end font-mono text-xs tabular-nums", styles[priority])}>
       P{priority}
     </span>
   );

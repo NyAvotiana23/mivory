@@ -2,13 +2,13 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { open, save } from "@tauri-apps/plugin-dialog";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { Archive, FolderOpen, HardDriveDownload, RotateCcw } from "lucide-react";
-import { api } from "../../lib/api";
-import { Button, Checkbox, Dialog, toast } from "../../components/ui";
+import { api, errMsg } from "../../lib/api";
+import { Button, Checkbox, Dialog, toast, toastError } from "../../components/ui";
 import { formatDateTime } from "../../lib/dates";
-import { Row, Section, errMsg, useSettingEntries } from "./settingsUi";
+import { Row, Section, useSettingEntries } from "./settingsUi";
+import { q } from "../../lib/queries";
 
 type Pending = { kind: "restore"; path: string } | { kind: "move"; path: string } | null;
 
@@ -16,7 +16,7 @@ export function DataSection() {
   const { t } = useTranslation();
   const qc = useQueryClient();
   const { value } = useSettingEntries();
-  const { data: info } = useQuery({ queryKey: ["settings", "runtime"], queryFn: api.app.runtimeInfo });
+  const { data: info } = useQuery(q.settings.runtime());
   const [includeAudio, setIncludeAudio] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [pending, setPending] = useState<Pending>(null);
@@ -42,19 +42,19 @@ export function DataSection() {
   const zipBackup = () =>
     run("zip", async () => {
       const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-      const path = await save({ defaultPath: `ai-note-backup-${stamp}.zip`, filters: [{ name: "ZIP", extensions: ["zip"] }] });
+      const path = await api.dialog.save(`ai-note-backup-${stamp}.zip`, { name: "ZIP", extensions: ["zip"] });
       if (!path) return;
       await api.data.backupCreate(path, includeAudio);
       toast("success", t("settings.data.zipDone"));
     });
 
   const pickRestore = async () => {
-    const path = await open({ multiple: false, filters: [{ name: "ZIP", extensions: ["zip"] }] });
-    if (typeof path === "string") setPending({ kind: "restore", path });
+    const path = await api.dialog.open({ name: "ZIP", extensions: ["zip"] });
+    if (path) setPending({ kind: "restore", path });
   };
   const pickMove = async () => {
-    const path = await open({ directory: true, multiple: false });
-    if (typeof path === "string") setPending({ kind: "move", path });
+    const path = await api.dialog.folder();
+    if (path) setPending({ kind: "move", path });
   };
 
   const confirm = () => {
@@ -102,7 +102,7 @@ export function DataSection() {
       <Section title={t("settings.data.folders")}>
         {(["data", "logs", "audio", "backups"] as const).map((k) => (
           <Row key={k} label={t(`settings.data.folder.${k}`)}>
-            <Button onClick={() => api.app.openFolder(k).catch((e) => toast("error", errMsg(e)))}>
+            <Button onClick={() => api.app.openFolder(k).catch(toastError)}>
               <FolderOpen size={14} aria-hidden /> {t("settings.data.open")}
             </Button>
           </Row>
@@ -121,7 +121,7 @@ export function DataSection() {
         }
       >
         <p className="text-sm">{pending?.kind === "restore" ? t("settings.data.restoreConfirm") : t("settings.data.moveConfirm")}</p>
-        <p className="mt-2 font-mono text-xs break-all text-zinc-500">{pending?.path}</p>
+        <p className="mt-2 font-mono text-xs break-all text-ink-3">{pending?.path}</p>
       </Dialog>
     </>
   );

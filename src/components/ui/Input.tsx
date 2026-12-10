@@ -3,14 +3,14 @@ import { useId } from "react";
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 export const fieldClass =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-900 placeholder:text-zinc-400 " +
-  "focus-visible:outline-indigo-500 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+  "w-full rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink placeholder:text-ink-3 " +
+  "focus-visible:outline-accent disabled:opacity-60";
 
 function Field({ label, id, children }: { label?: string; id: string; children: ReactNode }) {
   if (!label) return <>{children}</>;
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+      <label htmlFor={id} className="text-xs font-medium text-ink-2">
         {label}
       </label>
       {children}

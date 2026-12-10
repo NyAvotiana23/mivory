@@ -18,10 +18,10 @@ export default function SearchPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 pt-5 pb-8">
-      <h1 className="mb-3 text-xl font-semibold">{t("search.title")}</h1>
+      <h1 className="mb-3 text-xl font-medium">{t("search.title")}</h1>
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Search size={14} aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400" />
+          <Search size={14} aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-3" />
           <Input autoFocus aria-label={t("search.title")} placeholder={t("search.placeholder")} value={query} onChange={(e) => setQuery(e.target.value)} className="pl-8" />
         </div>
         <Select aria-label={t("search.scope")} className="w-48!" value={project} onChange={(e) => setProject(e.target.value)}>
@@ -38,13 +38,13 @@ export default function SearchPage() {
           <div className="flex flex-col gap-5">
             {notes.length > 0 && (
               <section aria-label={t("search.notes")}>
-                <h2 className="mb-1 px-2 text-xs font-semibold tracking-wide text-zinc-500 uppercase">{t("search.notes")}</h2>
+                <h2 className="mb-1 px-2 text-xs font-medium text-ink-3">{t("search.notes")}</h2>
                 {notes.map((n) => <NoteRow key={n.id} note={n} highlight />)}
               </section>
             )}
             {tasks.length > 0 && (
               <section aria-label={t("search.tasks")}>
-                <h2 className="mb-1 px-2 text-xs font-semibold tracking-wide text-zinc-500 uppercase">{t("search.tasks")}</h2>
+                <h2 className="mb-1 px-2 text-xs font-medium text-ink-3">{t("search.tasks")}</h2>
                 {tasks.map((x) => <TaskRow key={x.id} task={x} showProject />)}
               </section>
             )}

@@ -1,5 +1,4 @@
-// Fenetre principale. Les chantiers ajoutent leurs routes ICI (edition additive) et remplacent les
-// pages placeholder des dossiers src/features/*.
+// Fenetre principale : shell (Sidebar + routes) et hotes globaux (taches, palette, toasts).
 import { HashRouter, Navigate, Route, Routes, useNavigate } from "react-router";
 import { ToastContainer } from "../../components/ui";
 import { EVT, useInvalidateOnDataChanged, useTauriEvent } from "../../lib/events";
@@ -10,7 +9,7 @@ import DashboardPage from "../../features/dashboard/DashboardPage";
 import PlanningPage from "../../features/planning/PlanningPage";
 import KanbanPage from "../../features/kanban/KanbanPage";
 import AudioLibraryPage from "../../features/audio-library/AudioLibraryPage";
-import SearchPage from "../../features/notes/SearchPage";
+import SearchPage from "../../features/search/SearchPage";
 import NotePage from "../../features/notes/NotePage";
 import SettingsPage from "../../features/settings/SettingsPage";
 import OnboardingPage from "../../features/onboarding/OnboardingPage";

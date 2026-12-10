@@ -11,13 +11,14 @@ import interactionPlugin from "@fullcalendar/interaction";
 import frLocale from "@fullcalendar/core/locales/fr";
 import type { DatesSetArg, EventClickArg, EventDropArg } from "@fullcalendar/core";
 import { ChevronLeft, ChevronRight, Mic } from "lucide-react";
-import { api, type Task } from "../../lib/api";
+import { api, type Task, errMsg } from "../../lib/api";
 import { addDays, formatDate, parseISODate, toISODate, todayISO } from "../../lib/dates";
 import i18n from "../../i18n";
 import { Button, Checkbox, EmptyState, ProjectDot, Tabs, toast } from "../../components/ui";
 import { openTask } from "../tasks/bus";
 import { useProjects } from "../tasks/hooks";
 import { buildEvents, type Layers } from "./events";
+import { q } from "../../lib/queries";
 
 type Mode = "calendar" | "timeline";
 const DEFAULT_LAYERS: Layers = { notes: true, due: true, planned: true, done: false };
@@ -44,11 +45,10 @@ export default function PlanningCalendar({ projectId }: { projectId?: string }) 
   const notesTo = addDays(range.to, 1);
   const [notesQ, plannedQ, dueQ, doneQ] = useQueries({
     queries: [
-      { queryKey: ["notes", "planning", projectId, notesFrom, notesTo], queryFn: () => api.notes.list({ project_id: projectId, from: notesFrom, to: notesTo, limit: 2000 }) },
-      { queryKey: ["tasks", "planning", "planned", projectId, range.from, range.to], queryFn: () => api.tasks.list({ project_id: projectId, planned_from: range.from, planned_to: range.to }) },
-      { queryKey: ["tasks", "planning", "due", projectId, range.from, range.to], queryFn: () => api.tasks.list({ project_id: projectId, due_from: range.from, due_to: range.to }) },
-      // ponytail: pas de filtre SQL sur completed_at ; plafonne aux 500 derniers termines, a affiner si besoin.
-      { queryKey: ["tasks", "planning", "done", projectId], queryFn: () => api.tasks.list({ project_id: projectId, status: ["done"], include_done: true, limit: 500 }), enabled: layers.done },
+      q.notes.list({ project_id: projectId, from: notesFrom, to: notesTo, limit: 2000 }),
+      q.tasks.list({ project_id: projectId, planned_from: range.from, planned_to: range.to }),
+      q.tasks.list({ project_id: projectId, due_from: range.from, due_to: range.to }),
+      { ...q.tasks.list({ project_id: projectId, status: ["done"], completed_from: range.from, completed_to: range.to }), enabled: layers.done },
     ],
   });
 
@@ -86,7 +86,7 @@ export default function PlanningCalendar({ projectId }: { projectId?: string }) 
       toast("success", t("planning.moved"));
     } catch (e) {
       a.revert();
-      toast("error", String(e));
+      toast("error", errMsg(e));
     }
   };
 
@@ -96,8 +96,9 @@ export default function PlanningCalendar({ projectId }: { projectId?: string }) 
   return (
     <div className="flex flex-col gap-3 py-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div className="w-60">
+        <div>
           <Tabs
+            variant="segmented"
             label={t("planning.title")}
             value={mode}
             onChange={setMode}
@@ -140,7 +141,7 @@ export default function PlanningCalendar({ projectId }: { projectId?: string }) 
               eventDidMount={(a) => a.el.setAttribute("title", a.event.title)}
             />
           </div>
-          <p className="text-xs text-zinc-500">{t("planning.dragHint")}</p>
+          <p className="text-xs text-ink-3">{t("planning.dragHint")}</p>
         </>
       ) : (
         <Timeline events={events} anchor={anchor} setAnchor={setAnchor} global={!projectId} />
@@ -166,7 +167,7 @@ function Timeline({ events, anchor, setAnchor, global }: { events: ReturnType<ty
     <div>
       <div className="mb-3 flex items-center gap-1">
         <Button variant="ghost" size="sm" aria-label={t("planning.prev")} onClick={() => shift(-1)}><ChevronLeft size={16} /></Button>
-        <h2 className="min-w-40 text-center text-sm font-semibold capitalize" aria-live="polite">{month}</h2>
+        <h2 className="min-w-40 text-center text-sm font-medium capitalize" aria-live="polite">{month}</h2>
         <Button variant="ghost" size="sm" aria-label={t("planning.next")} onClick={() => shift(1)}><ChevronRight size={16} /></Button>
       </div>
       {days.length === 0 ? (
@@ -174,25 +175,25 @@ function Timeline({ events, anchor, setAnchor, global }: { events: ReturnType<ty
       ) : (
         days.map((d) => (
           <section key={d} aria-label={formatDate(d)} className="mb-4">
-            <h3 className="mb-1 border-b border-zinc-200 pb-1 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:border-zinc-800">{formatDate(d)}</h3>
+            <h3 className="mb-1 border-b border-line pb-1 text-xs font-medium text-ink-3">{formatDate(d)}</h3>
             {sorted.filter((e) => day(e) === d).map((e) => (
               <button
                 key={e.id}
                 type="button"
                 onClick={() => (e.kind === "note" ? navigate(`/notes/${e.refId}`) : openTask(e.refId))}
-                className="grid w-full grid-cols-[3.5rem_1fr_auto] items-start gap-3 rounded-lg px-2 py-2 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
+                className="grid w-full grid-cols-[3.5rem_1fr_auto] items-start gap-3 rounded-lg px-2 py-2 text-left hover:bg-hover"
               >
-                <span className="pt-0.5 text-xs tabular-nums text-zinc-500">{e.allDay ? "—" : time(e.start)}</span>
+                <span className="pt-0.5 text-xs tabular-nums text-ink-3">{e.allDay ? "—" : time(e.start)}</span>
                 <span className="min-w-0">
                   <span className="flex items-center gap-2">
-                    {e.kind === "note" && <Mic size={13} className="shrink-0 text-zinc-400" aria-hidden />}
+                    {e.kind === "note" && <Mic size={13} className="shrink-0 text-ink-3" aria-hidden />}
                     <ProjectDot color={e.color} />
                     <span className="truncate font-medium">{e.title}</span>
                   </span>
-                  {e.summary && <span className="mt-0.5 line-clamp-2 block text-zinc-500">{e.summary}</span>}
-                  {global && e.projectName && <span className="text-xs text-zinc-400">{e.projectName}</span>}
+                  {e.summary && <span className="mt-0.5 line-clamp-2 block text-ink-3">{e.summary}</span>}
+                  {global && e.projectName && <span className="text-xs text-ink-3">{e.projectName}</span>}
                 </span>
-                <span className="flex items-center gap-2 text-xs text-zinc-500">
+                <span className="flex items-center gap-2 text-xs text-ink-3">
                   {e.language && <span className="uppercase">{e.language}</span>}
                   <span>{e.kind === "note" ? t("planning.typeNote") : t("planning.typeTask")}</span>
                 </span>

@@ -3,16 +3,17 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { Copy, RefreshCw, RotateCcw } from "lucide-react";
-import { api } from "../../lib/api";
-import { Button, toast } from "../../components/ui";
-import { Row, Section, SettingRow, errMsg, useSettingEntries } from "./settingsUi";
+import { api, errMsg } from "../../lib/api";
+import { Button, toast, toastError } from "../../components/ui";
+import { Row, Section, SettingRow, useSettingEntries } from "./settingsUi";
+import { q } from "../../lib/queries";
 
 export function McpSection() {
   const { t } = useTranslation();
   const qc = useQueryClient();
   const { value } = useSettingEntries();
   const enabled = value<boolean>("mcp.enabled", false);
-  const { data: token } = useQuery({ queryKey: ["settings", "mcp-token"], queryFn: api.mcp.tokenGet, enabled });
+  const { data: token } = useQuery({ ...q.settings.mcpToken(), enabled });
 
   const url = `http://127.0.0.1:${value<number>("mcp.port", 7878)}/mcp`;
   const auth = `Authorization: Bearer ${token ?? ""}`;
@@ -22,12 +23,12 @@ export function McpSection() {
   const copy = (text: string) =>
     navigator.clipboard.writeText(text).then(
       () => toast("success", t("settings.advanced.mcp.copied")),
-      (e) => toast("error", errMsg(e)),
+      toastError,
     );
   const regenerate = async () => {
     try {
       await api.mcp.tokenRegenerate();
-      qc.invalidateQueries({ queryKey: ["settings", "mcp-token"] });
+      qc.invalidateQueries(q.settings.mcpToken());
       toast("success", t("settings.advanced.mcp.regenerated"));
     } catch (e) {
       toast("error", errMsg(e));

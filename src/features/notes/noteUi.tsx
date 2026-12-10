@@ -19,7 +19,7 @@ export function Snippet({ text }: { text: string }) {
   return (
     <>
       {parseSnippet(text).map((s, i) =>
-        s.match ? <mark key={i} className="rounded bg-amber-200 px-0.5 text-inherit dark:bg-amber-500/30">{s.text}</mark> : <span key={i}>{s.text}</span>,
+        s.match ? <mark key={i} className="rounded-sm bg-amber-200/70 px-0.5 text-inherit dark:bg-amber-500/25">{s.text}</mark> : <span key={i}>{s.text}</span>,
       )}
     </>
   );
@@ -31,23 +31,23 @@ export function NoteRow({ note, highlight, trailing }: { note: NoteSummary; high
   const Icon = note.kind === "voice" ? Mic : FileText;
   const body = highlight ? note.snippet : (note.summary ?? note.snippet.replace(/\s+/g, " "));
   return (
-    <div className="flex items-start gap-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800/60">
+    <div className="flex items-start gap-1 rounded-lg hover:bg-hover">
       <Link to={`/notes/${note.id}`} className="flex min-w-0 flex-1 items-start gap-3 px-2 py-2">
-        <Icon size={16} className="mt-0.5 shrink-0 text-zinc-400" aria-label={t(`notes.kind.${note.kind}`)} />
+        <Icon size={16} className="mt-0.5 shrink-0 text-ink-3" aria-label={t(`notes.kind.${note.kind}`)} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="truncate font-medium">{note.title || t("notes.untitled")}</span>
-            {note.transcript_verified && <CheckCheck size={14} className="shrink-0 text-emerald-600" aria-label={t("notes.verifiedBadge")} />}
+            {note.transcript_verified && <CheckCheck size={14} className="shrink-0 text-emerald-700 dark:text-emerald-400" aria-label={t("notes.verifiedBadge")} />}
             {note.status !== "analyzed" && <NoteStatusBadge status={note.status} />}
           </div>
           {body && (
-            <p className="mt-0.5 line-clamp-2 text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 line-clamp-2 text-ink-3">
               {highlight ? <Snippet text={body} /> : body}
             </p>
           )}
-          <p className="mt-1 flex flex-wrap gap-x-2 text-xs text-zinc-500">
-            <span>{formatDateTime(note.captured_at)}</span>
-            {note.duration_ms != null && <span>{formatDuration(note.duration_ms)}</span>}
+          <p className="mt-1 flex flex-wrap gap-x-3 text-xs text-ink-3">
+            <span className="font-mono tabular-nums">{formatDateTime(note.captured_at)}</span>
+            {note.duration_ms != null && <span className="font-mono tabular-nums">{formatDuration(note.duration_ms)}</span>}
             {note.language && <span className="uppercase">{note.language}</span>}
             {note.category && <span>{note.category}</span>}
           </p>

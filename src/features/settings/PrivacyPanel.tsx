@@ -1,9 +1,9 @@
 // « Où vont mes données » : ce qui sort du poste, vers qui, et ce qui reste local.
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { aiApi, api } from "../../lib/api";
 import { Badge } from "../../components/ui";
 import { Section, useSettingEntries } from "./settingsUi";
+import { q } from "../../lib/queries";
 
 function host(url: string | null | undefined, fallback: string): string {
   if (!url) return fallback;
@@ -17,8 +17,8 @@ function host(url: string | null | undefined, fallback: string): string {
 export function PrivacyPanel() {
   const { t } = useTranslation();
   const { value } = useSettingEntries();
-  const { data: profiles = [] } = useQuery({ queryKey: ["settings", "ai-profiles"], queryFn: aiApi.profiles.list });
-  const { data: info } = useQuery({ queryKey: ["settings", "runtime-info"], queryFn: api.app.runtimeInfo });
+  const { data: profiles = [] } = useQuery(q.settings.aiProfiles());
+  const { data: info } = useQuery(q.settings.runtime());
   const stt = profiles.find((p) => p.id === value("ai.stt_profile", ""));
   const llm = profiles.find((p) => p.id === value("ai.llm_profile", ""));
   const smtp = value<string>("smtp.host", "");
@@ -33,7 +33,7 @@ export function PrivacyPanel() {
 
   return (
     <Section title={t("ai.privacy.title")} description={t("ai.privacy.intro")}>
-      <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
+      <ul className="divide-y divide-line">
         {rows.map((r) => (
           <li key={r.what} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-sm">{r.what}</span>
@@ -44,7 +44,7 @@ export function PrivacyPanel() {
           </li>
         ))}
       </ul>
-      <p className="px-4 py-3 text-xs text-zinc-500 dark:text-zinc-400">{t("ai.privacy.never")}</p>
+      <p className="px-4 py-3 text-xs text-ink-3">{t("ai.privacy.never")}</p>
     </Section>
   );
 }

@@ -12,6 +12,11 @@ import { toast } from "../../components/ui";
 type SaveState = "idle" | "dirty" | "saving" | "saved" | "error";
 const DEBOUNCE_MS = 800;
 
+let inflight: Promise<unknown> = Promise.resolve();
+/** Se resout quand la sauvegarde automatique en cours est terminee. A attendre avant de restaurer une version,
+ *  sinon cette sauvegarde arrive apres la restauration et l'ecrase. */
+export const noteSavesSettled = () => inflight;
+
 /** Redaction : TipTap + Markdown, sauvegarde automatique avec debounce (F-NOTE-03). A remonter (key) pour recharger le contenu. */
 export function NoteEditor({ noteId, initial, onSavedState }: { noteId: string; initial: string; onSavedState?: (s: SaveState) => void }) {
   const { t } = useTranslation();
@@ -29,7 +34,7 @@ export function NoteEditor({ noteId, initial, onSavedState }: { noteId: string; 
     if (content === null) return;
     pending.current = null;
     setState("saving");
-    api.notes
+    inflight = api.notes
       .updateContent(noteId, content)
       .then(() => setState(pending.current === null ? "saved" : "dirty"))
       .catch((e) => {
@@ -72,15 +77,15 @@ export function NoteEditor({ noteId, initial, onSavedState }: { noteId: string; 
       title={label}
       aria-pressed={on}
       onClick={run}
-      className={clsx("rounded-md p-1.5", on ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300" : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800")}
+      className={clsx("rounded-md p-1.5", on ? "bg-accent-soft text-accent" : "text-ink-2 hover:bg-hover")}
     >
       {icon}
     </button>
   );
 
   return (
-    <div className="rounded-lg border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900">
-      <div className="flex items-center gap-0.5 border-b border-zinc-200 px-1.5 py-1 dark:border-zinc-800">
+    <div className="rounded-lg border border-line-strong bg-surface">
+      <div className="flex items-center gap-0.5 border-b border-line px-1.5 py-1">
         {editor && (
           <>
             {btn(active?.bold ?? false, t("notes.bold"), () => editor.chain().focus().toggleBold().run(), <Bold size={14} />)}
@@ -90,7 +95,7 @@ export function NoteEditor({ noteId, initial, onSavedState }: { noteId: string; 
             {btn(active?.ol ?? false, t("notes.orderedList"), () => editor.chain().focus().toggleOrderedList().run(), <ListOrdered size={14} />)}
           </>
         )}
-        <span className="ml-auto pr-2 text-xs text-zinc-500" role="status" aria-live="polite">
+        <span className="ml-auto pr-2 text-xs text-ink-3" role="status" aria-live="polite">
           {state === "saving" || state === "dirty" ? t("notes.saving") : state === "saved" ? t("notes.saved") : state === "error" ? t("notes.saveError") : ""}
         </span>
       </div>

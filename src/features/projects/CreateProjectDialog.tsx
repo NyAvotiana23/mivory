@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { api } from "../../lib/api";
-import { Button, Dialog, Input, Textarea, toast } from "../../components/ui";
+import { Button, Dialog, Input, Textarea, toastError } from "../../components/ui";
 import { ColorPicker, PROJECT_COLORS } from "./projectUi";
 
 export function CreateProjectDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -23,7 +23,7 @@ export function CreateProjectDialog({ open, onClose }: { open: boolean; onClose:
       onClose();
       navigate(`/projects/${p.id}`);
     },
-    onError: (e) => toast("error", String(e)),
+    onError: toastError,
   });
 
   return (
@@ -49,7 +49,7 @@ export function CreateProjectDialog({ open, onClose }: { open: boolean; onClose:
       >
         <Input label={t("common.name")} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("projects.create.namePlaceholder")} autoFocus maxLength={80} />
         <div className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">{t("common.color")}</span>
+          <span className="text-xs font-medium text-ink-2">{t("common.color")}</span>
           <ColorPicker value={color} onChange={setColor} label={t("common.color")} />
         </div>
         <Textarea label={t("common.description")} value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />

@@ -9,10 +9,11 @@ import { WebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Check, CheckCircle2, XCircle } from "lucide-react";
 import clsx from "clsx";
-import { api } from "../../lib/api";
+import { api, errMsg } from "../../lib/api";
 import { Button, Card, Input, toast } from "../../components/ui";
-import { SettingRow, errMsg, useSettingEntries } from "../settings/settingsUi";
+import { SettingRow, useSettingEntries } from "../settings/settingsUi";
 import { SmtpForm } from "../settings/NotificationsSettings";
+import { q } from "../../lib/queries";
 
 const STEPS = ["languages", "mic", "ai", "hotkeys", "project", "email"] as const;
 type Step = (typeof STEPS)[number];
@@ -35,7 +36,7 @@ export default function OnboardingPage() {
   const last = i === STEPS.length - 1;
   const [projectName, setProjectName] = useState<string | null>(null);
   const [finishing, setFinishing] = useState(false);
-  const { data: project } = useQuery({ queryKey: ["projects", "default"], queryFn: api.projects.getDefault });
+  const { data: project } = useQuery(q.projects.getDefault());
 
   const finish = async () => {
     setFinishing(true);
@@ -67,9 +68,9 @@ export default function OnboardingPage() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6 p-6 py-10">
       <header>
-        <p className="text-xs font-semibold tracking-wide text-indigo-600 uppercase dark:text-indigo-400">{t("onboarding.welcome")}</p>
-        <h1 className="mt-1 text-2xl font-semibold">{t(`onboarding.${step}.title`)}</h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t(`onboarding.${step}.intro`)}</p>
+        <p className="text-xs font-medium text-accent">{t("onboarding.welcome")}</p>
+        <h1 className="mt-1 text-2xl font-medium">{t(`onboarding.${step}.title`)}</h1>
+        <p className="mt-1 text-sm text-ink-3">{t(`onboarding.${step}.intro`)}</p>
       </header>
 
       <ol className="flex items-center gap-2" aria-label={t("onboarding.progress")}>
@@ -78,20 +79,20 @@ export default function OnboardingPage() {
             <span
               className={clsx(
                 "flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium",
-                n < i && "bg-indigo-600 text-white",
-                n === i && "bg-indigo-100 text-indigo-800 ring-2 ring-indigo-500 dark:bg-indigo-950 dark:text-indigo-200",
-                n > i && "bg-zinc-100 text-zinc-500 dark:bg-zinc-800",
+                n < i && "bg-accent text-on-accent",
+                n === i && "bg-accent-soft text-accent ring-2 ring-accent",
+                n > i && "bg-hover text-ink-3",
               )}
             >
               {n < i ? <Check size={12} aria-label={t("onboarding.done")} /> : n + 1}
             </span>
-            {n < STEPS.length - 1 && <span className={clsx("h-px flex-1", n < i ? "bg-indigo-500" : "bg-zinc-200 dark:bg-zinc-800")} />}
+            {n < STEPS.length - 1 && <span className={clsx("h-px flex-1", n < i ? "bg-accent" : "bg-hover")} />}
           </li>
         ))}
       </ol>
 
       <Card className="p-0">
-        <div className="divide-y divide-zinc-100 dark:divide-zinc-800">{Content}</div>
+        <div className="divide-y divide-line">{Content}</div>
       </Card>
 
       <footer className="flex items-center justify-between">
@@ -129,7 +130,7 @@ function MicStep() {
           <MicTest />
         </Suspense>
       ) : (
-        <p className="text-sm text-zinc-500">{t("onboarding.mic.later")}</p>
+        <p className="text-sm text-ink-3">{t("onboarding.mic.later")}</p>
       )}
     </div>
   );
@@ -152,7 +153,7 @@ function AiStep() {
   const [token, setToken] = useState("");
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState<{ stt: TestResult; llm: TestResult } | null>(null);
-  const { data: hasToken } = useQuery({ queryKey: ["settings", "secret", "hf_token"], queryFn: () => api.secrets.has("hf_token") });
+  const { data: hasToken } = useQuery(q.settings.hasSecret("hf_token"));
   const qc = useQueryClient();
 
   const run = async () => {
@@ -174,12 +175,12 @@ function AiStep() {
 
   return (
     <div className="flex flex-col gap-4 px-4 py-4">
-      <ol className="list-decimal space-y-1 pl-5 text-sm text-zinc-600 dark:text-zinc-400">
+      <ol className="list-decimal space-y-1 pl-5 text-sm text-ink-2">
         <li>
           {t("onboarding.ai.step1")}{" "}
           <button
             type="button"
-            className="font-medium text-indigo-600 underline dark:text-indigo-400"
+            className="font-medium text-accent underline"
             onClick={() => openUrl("https://huggingface.co/settings/tokens").catch(() => {})}
           >
             huggingface.co/settings/tokens
@@ -213,7 +214,7 @@ function AiStep() {
           ))}
         </ul>
       )}
-      <p className="text-xs text-zinc-500">{t("onboarding.ai.privacy")}</p>
+      <p className="text-xs text-ink-3">{t("onboarding.ai.privacy")}</p>
     </div>
   );
 }
@@ -222,7 +223,7 @@ function Kbd({ children }: { children: string }) {
   return (
     <span className="flex gap-1">
       {children.split("+").map((k) => (
-        <kbd key={k} className="rounded-md border border-zinc-300 bg-zinc-50 px-1.5 py-0.5 font-mono text-xs dark:border-zinc-700 dark:bg-zinc-800">{k}</kbd>
+        <kbd key={k} className="rounded-md border border-line-strong bg-sunken px-1.5 py-0.5 font-mono text-xs">{k}</kbd>
       ))}
     </span>
   );
@@ -248,7 +249,7 @@ function HotkeysStep() {
           <Kbd>{value<string>(key, def)}</Kbd>
         </div>
       ))}
-      <p className="px-4 py-3 text-xs text-zinc-500">{t("onboarding.hotkeys.change")}</p>
+      <p className="px-4 py-3 text-xs text-ink-3">{t("onboarding.hotkeys.change")}</p>
     </>
   );
 }
@@ -258,7 +259,7 @@ function ProjectStep({ name, onChange }: { name: string; onChange: (v: string) =
   return (
     <div className="flex flex-col gap-2 px-4 py-4">
       <Input label={t("onboarding.project.name")} value={name} maxLength={80} onChange={(e) => onChange(e.target.value)} />
-      <p className="text-xs text-zinc-500">{t("onboarding.project.hint")}</p>
+      <p className="text-xs text-ink-3">{t("onboarding.project.hint")}</p>
     </div>
   );
 }

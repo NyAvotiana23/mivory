@@ -762,7 +762,7 @@ ai-note/
 │  │  └─ dates.ts
 │  ├─ stores/                        # Zustand
 │  └─ i18n/{fr.json, en.json}
-├─ src-tauri/                        # Backend Rust
+├─ desktop/                          # Backend Rust
 │  ├─ Cargo.toml
 │  ├─ tauri.conf.json                # Fenêtres, bundle NSIS, updater
 │  ├─ capabilities/                  # Permissions par fenêtre

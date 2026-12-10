@@ -1,9 +1,62 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
-  --color-accent: var(--color-indigo-600);
+/*
+ * Tokens de theme. Les composants n'utilisent QUE ces couleurs (bg-surface, text-ink-2, border-line,
+ * bg-accent...) : jamais zinc-* / indigo-* bruts, jamais de variante dark: pour les neutres.
+ * Le mode sombre est porte ici, par les variables. Les couleurs semantiques (red, amber, emerald)
+ * restent celles de Tailwind et ne servent qu'a porter un sens (REC, erreur, retard, valide).
+ * Direction : dictaphone / carnet de terrain. Graphite chaud, encre bleu-gris, rouge reserve a REC.
+ */
+:root {
+  --canvas: #fbfaf9; /* fond de page */
+  --sunken: #f3f2f0; /* sidebar, colonnes kanban */
+  --surface: #ffffff; /* panneaux, dialogues, champs */
+  --hover: #ecebe8; /* survol de ligne, pastilles neutres */
+  --line: #e3e1dd; /* filets */
+  --line-strong: #cfccc7; /* bord des champs */
+  --ink: #1c1b1a; /* texte principal */
+  --ink-2: #57534e; /* texte secondaire */
+  --ink-3: #75706a; /* meta, icones (4.5:1 sur surface) */
+  --accent: #2f5577; /* encre */
+  --accent-hover: #3a668c;
+  --accent-soft: #e6edf3; /* selection */
+  --on-accent: #ffffff;
+}
+
+.dark {
+  --canvas: #161615;
+  --sunken: #1b1a19;
+  --surface: #201f1e;
+  --hover: #2a2927;
+  --line: #312f2d;
+  --line-strong: #43403d;
+  --ink: #ecebe9;
+  --ink-2: #b4b0ab;
+  --ink-3: #8f8a84;
+  --accent: #a3bfda;
+  --accent-hover: #b8cee4;
+  --accent-soft: #24303b;
+  --on-accent: #12171c;
+}
+
+@theme inline {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  /* Signature « compteur de bande » : durees, heures et dates en chasse fixe. */
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --color-canvas: var(--canvas);
+  --color-sunken: var(--sunken);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
 }
 
 html,
@@ -13,7 +66,7 @@ body,
 }
 
 body {
-  @apply bg-white text-sm text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  @apply bg-canvas text-sm text-ink antialiased;
 }
 
 /* Fenetres transparentes (widget, bandeau REC) : classe posee par main.tsx */
@@ -23,7 +76,7 @@ html.transparent body {
 }
 
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-indigo-500;
+  @apply outline-2 outline-offset-2 outline-accent;
 }
 
 /* Tauri : zone de glisser-deposer de fenetre sans bordure */

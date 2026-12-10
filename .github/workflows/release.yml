@@ -21,7 +21,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: desktop
       - run: npm ci
       - uses: tauri-apps/tauri-action@v0
         env:
@@ -35,5 +35,7 @@ jobs:
           releaseDraft: false
           prerelease: false
           includeUpdaterJson: true
+          # F-DIST-01 : installeur publie sous le nom ai-note-setup-x.y.z.exe.
+          assetNamePattern: ai-note-setup-[version][ext]
           # createUpdaterArtifacts est false dans tauri.conf.json tant qu'aucune cle n'existe ; on l'active ici.
           args: --config "{\"bundle\":{\"createUpdaterArtifacts\":true}}"

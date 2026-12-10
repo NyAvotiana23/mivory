@@ -3,20 +3,20 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { open, save } from "@tauri-apps/plugin-dialog";
 import { Download, Upload } from "lucide-react";
-import { api } from "../../lib/api";
+import { api, errMsg } from "../../lib/api";
 import type { IntegrityIssue } from "../../lib/api";
 import { Badge, Button, toast } from "../../components/ui";
-import { Row, Section, SettingRow, Switch, ResetButton, FlagRow, Plugged, errMsg, useFlags, useSchema, hasPlugged } from "./settingsUi";
+import { Row, Section, SettingRow, Switch, ResetButton, FlagRow, Plugged, useFlags, useSchema, hasPlugged } from "./settingsUi";
 import { McpSection } from "./McpSettings";
 import { checkForUpdate, installAndRestart } from "./updater";
 import type { UpdateCheck } from "./updater";
 import { formatBytes } from "./format";
+import { q } from "../../lib/queries";
 
 export function GeneralSection() {
   const { t } = useTranslation();
-  const { data: info } = useQuery({ queryKey: ["settings", "runtime"], queryFn: api.app.runtimeInfo });
+  const { data: info } = useQuery(q.settings.runtime());
   const [state, setState] = useState<UpdateCheck | "checking" | "installing" | null>(null);
 
   const run = async () => {
@@ -134,7 +134,7 @@ export function LanguagesSection() {
 export function AudioSection() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { data: stats } = useQuery({ queryKey: ["notes", "audio-stats"], queryFn: api.audio.stats });
+  const { data: stats } = useQuery(q.notes.audioStats());
   const [issues, setIssues] = useState<IntegrityIssue[] | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -166,11 +166,11 @@ export function AudioSection() {
           <Button onClick={check} disabled={busy}>{busy ? t("common.loading") : t("settings.audio.check")}</Button>
         </Row>
         {issues && issues.length > 0 && (
-          <ul className="max-h-56 divide-y divide-zinc-100 overflow-auto px-4 text-sm dark:divide-zinc-800">
+          <ul className="max-h-56 divide-y divide-line overflow-auto px-4 text-sm">
             {issues.map((i) => (
               <li key={i.note_id} className="flex items-center gap-2 py-2">
                 <Badge tone={i.problem === "missing" ? "amber" : "red"}>{t(`settings.audio.problem.${i.problem}`)}</Badge>
-                <button type="button" className="truncate text-left text-indigo-600 hover:underline dark:text-indigo-400" onClick={() => navigate(`/notes/${i.note_id}`)}>
+                <button type="button" className="truncate text-left text-accent hover:underline" onClick={() => navigate(`/notes/${i.note_id}`)}>
                   {i.path}
                 </button>
               </li>
@@ -187,10 +187,10 @@ export function AdvancedSection() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const { flags, set, reset } = useFlags();
-  const { data: info } = useQuery({ queryKey: ["settings", "runtime"], queryFn: api.app.runtimeInfo });
+  const { data: info } = useQuery(q.settings.runtime());
 
   const exportSettings = async () => {
-    const path = await save({ defaultPath: "ai-note-settings.json", filters: [{ name: "JSON", extensions: ["json"] }] });
+    const path = await api.dialog.save("ai-note-settings.json", { name: "JSON", extensions: ["json"] });
     if (!path) return;
     try {
       await api.settings.exportTo(path);
@@ -200,8 +200,8 @@ export function AdvancedSection() {
     }
   };
   const importSettings = async () => {
-    const path = await open({ multiple: false, filters: [{ name: "JSON", extensions: ["json"] }] });
-    if (typeof path !== "string") return;
+    const path = await api.dialog.open({ name: "JSON", extensions: ["json"] });
+    if (!path) return;
     try {
       const r = await api.settings.importFrom(path);
       qc.invalidateQueries({ queryKey: ["settings"] });
@@ -236,11 +236,11 @@ export function AdvancedSection() {
       <Section title={t("settings.advanced.about")}>
         <div className="px-4 py-3 text-sm">
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
-            <dt className="text-zinc-500">{t("settings.advanced.version")}</dt>
+            <dt className="text-ink-3">{t("settings.advanced.version")}</dt>
             <dd>{info?.version}</dd>
-            <dt className="text-zinc-500">{t("settings.advanced.dataDir")}</dt>
+            <dt className="text-ink-3">{t("settings.advanced.dataDir")}</dt>
             <dd className="font-mono text-xs break-all">{info?.data_dir}</dd>
-            <dt className="text-zinc-500">{t("settings.advanced.mode")}</dt>
+            <dt className="text-ink-3">{t("settings.advanced.mode")}</dt>
             <dd>{info?.safe_mode ? <Badge tone="amber">--safe-mode</Badge> : t("settings.advanced.normal")}</dd>
           </dl>
         </div>

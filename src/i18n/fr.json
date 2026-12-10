@@ -20,7 +20,6 @@
     "color": "Couleur",
     "icon": "Icône",
     "today": "Aujourd'hui",
-    "comingSoon": "Cette section arrive bientôt.",
     "ai": "IA",
     "notes": "Notes",
     "tasks": "Tâches"
@@ -35,7 +34,8 @@
     "projects": "Projets",
     "settings": "Paramètres",
     "newProject": "Nouveau projet",
-    "mainNav": "Navigation principale"
+    "mainNav": "Navigation principale",
+    "favorite": "Favori"
   },
   "status": {
     "proposed": "Proposée",
@@ -133,7 +133,9 @@
       "audioPerLanguage": "Minutes d'audio par langue",
       "empty": "Pas encore de données.",
       "weekOf": "Semaine du {{date}}",
-      "minutes": "{{n}} min"
+      "minutes": "{{n}} min",
+      "vsLastWeek": "{{diff}} vs semaine dernière",
+      "total": "{{n}} sur {{weeks}} semaines"
     },
     "day": {
       "title": "Ma journée",
@@ -167,6 +169,7 @@
     "status": "Statut",
     "priority": "Priorité",
     "due": "Échéance",
+    "dueTime": "Heure d'échéance",
     "planned": "Date planifiée",
     "estimate": "Durée estimée (min)",
     "tags": "Étiquettes",
@@ -314,7 +317,15 @@
     "exported": "Exporté : {{path}}",
     "capturedAt": "Capturée le {{date}}",
     "model": "Modèle : {{model}}",
-    "moreActions": "Plus d'actions"
+    "moreActions": "Plus d'actions",
+    "openNote": "Ouvrir la note",
+    "manualCopy": "Copier le prompt",
+    "manualCopied": "Prompt copié : collez-le dans votre IA, puis collez sa réponse ici.",
+    "manualPaste": "Coller la réponse",
+    "manualTitle": "Réponse de l'IA",
+    "manualHint": "Collez la réponse JSON de l'IA. Les tâches IA non modifiées de cette note sont remplacées.",
+    "manualApply": "Appliquer",
+    "manualApplied": "{{count}} tâche(s) créée(s)"
   },
   "trash": {
     "title": "Corbeille",
@@ -846,7 +857,8 @@
       "placeholder": "Écrivez votre note…  Ctrl+Entrée pour enregistrer, Échap pour fermer.",
       "save": "Enregistrer",
       "close": "Fermer",
-      "project": "Projet de destination"
+      "project": "Projet de destination",
+      "saveKeys": "Ctrl Entrée"
     },
     "hotkeys": "Raccourcis globaux",
     "hotkeysHint": "Un modificateur (Ctrl, Alt, Maj) plus une touche. Le changement s'applique immédiatement.",
@@ -939,7 +951,8 @@
       "hf_asr": "Hugging Face ASR",
       "openai_compatible_chat": "API compatible OpenAI (chat)",
       "openai_compatible_stt": "API compatible OpenAI (transcription)",
-      "anthropic": "Anthropic"
+      "anthropic": "Anthropic",
+      "local_whisper": "Whisper local (faster-whisper, Python)"
     },
     "model": "Modèle",
     "baseUrl": "URL de base",

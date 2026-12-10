@@ -14,6 +14,12 @@ export function addDays(iso: string, n: number): string {
   return toISODate(d);
 }
 
+/** Lundi de la semaine contenant `iso`. */
+export function weekStart(iso: string): string {
+  const dow = (parseISODate(iso).getDay() + 6) % 7;
+  return addDays(iso, -dow);
+}
+
 /** 'YYYY-MM-DD' -> Date locale (midi, evite les decalages DST). */
 export function parseISODate(iso: string): Date {
   const [y, m, d] = iso.split("-").map(Number);
@@ -42,4 +48,9 @@ export function formatDuration(ms: number): string {
 export function trashDaysLeft(deletedAt: string, days = 30): number {
   const elapsed = (Date.now() - new Date(deletedAt).getTime()) / 86_400_000;
   return Math.max(0, Math.ceil(days - elapsed));
+}
+
+/** Date courte pour les axes et les compteurs : « 3 nov. ». */
+export function formatDayShort(iso: string): string {
+  return parseISODate(iso).toLocaleDateString(loc(), { day: "numeric", month: "short" });
 }

@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "quick-note",
+  "description": "Permissions for the quick note window (hide on Esc/close; events via core:default)",
+  "windows": ["quick-note"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-hide"
+  ]
+}

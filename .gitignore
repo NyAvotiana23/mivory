@@ -1,7 +1,7 @@
 node_modules
 dist
 target
-src-tauri/gen
+desktop/gen
 *.db
 *.db-wal
 *.db-shm

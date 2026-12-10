@@ -14,7 +14,3 @@ export function useRecording(): RecordingState {
   return s;
 }
 
-export function formatClock(ms: number): string {
-  const s = Math.floor(ms / 1000);
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-}

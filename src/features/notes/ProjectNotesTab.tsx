@@ -2,10 +2,11 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Download } from "lucide-react";
-import { api, type NoteFilters, type NoteKind, type NoteStatus } from "../../lib/api";
+import { type NoteFilters, type NoteKind, type NoteStatus } from "../../lib/api";
 import { Button, Checkbox, EmptyState, Input, Select } from "../../components/ui";
 import { exportMarkdown } from "./exportMd";
 import { NoteRow } from "./noteUi";
+import { q } from "../../lib/queries";
 
 const STATUSES: NoteStatus[] = ["saved", "transcribing", "transcribed", "analyzing", "analyzed", "error_stt", "error_llm"];
 const LANGS = ["fr", "mg", "en"];
@@ -25,9 +26,9 @@ export default function ProjectNotesTab({ projectId }: { projectId: string }) {
     ...(f.kind && { kind: f.kind as NoteKind }),
     ...(f.status && { status: f.status as NoteStatus }),
   };
-  const { data: notes = [], isLoading } = useQuery({ queryKey: ["notes", "list", filters], queryFn: () => api.notes.list(filters) });
+  const { data: notes = [], isLoading } = useQuery(q.notes.list(filters));
   // Categories proposees = celles vues dans le projet (sans les autres filtres).
-  const { data: base = [] } = useQuery({ queryKey: ["notes", "list", { project_id: projectId }], queryFn: () => api.notes.list({ project_id: projectId }) });
+  const { data: base = [] } = useQuery(q.notes.list({ project_id: projectId }));
   const categories = [...new Set(base.map((n) => n.category).filter((c): c is string => !!c))].sort();
   const dirty = Object.entries(f).some(([k, v]) => (k === "archived" ? v : !!v));
 
@@ -61,7 +62,7 @@ export default function ProjectNotesTab({ projectId }: { projectId: string }) {
         </Button>
       </div>
       {isLoading ? (
-        <div className="flex flex-col gap-1" aria-busy>{[0, 1, 2].map((i) => <div key={i} className="h-16 animate-pulse rounded-lg bg-zinc-100 dark:bg-zinc-800" />)}</div>
+        <div className="flex flex-col gap-1" aria-busy>{[0, 1, 2].map((i) => <div key={i} className="h-16 animate-pulse rounded-lg bg-hover" />)}</div>
       ) : notes.length === 0 ? (
         <EmptyState title={t("notes.empty")} hint={t("notes.emptyHint")} />
       ) : (
